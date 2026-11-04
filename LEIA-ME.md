@@ -38,3 +38,7 @@ Só o `config.js` precisa ser editado. Se algo der errado, o site mostra o erro 
 ## Propostas personalizadas (novo)
 No menu ☰ > **Propostas**. Para montar a partir de uma resposta do questionário: Preferências > Abrir > **Montar proposta personalizada**.
 Lá você vê as marmitas do cardápio que combinam com o que o cliente pediu, monta marmitas personalizadas (proteína, acompanhamento, legume, peso e preço), vê o total com desconto por quantidade e frete, e gera o **PDF** para enviar ao cliente ou copia o texto formatado para o WhatsApp. As propostas ficam salvas no sistema.
+
+## Aprovação da proposta (novo)
+Na proposta: **📲 Marcar como enviada** (aguardando aprovação) > quando o cliente aprovar, **✅ Cliente aprovou: criar pedido**. O pedido vai para a Cozinha com as marmitas, os detalhes e o desconto combinados, e dá baixa no estoque das marmitas do cardápio usadas como base.
+Descontos e frete são editáveis em cada proposta (automático por quantidade, personalizado em % ou em R$, e frete personalizado ou grátis).

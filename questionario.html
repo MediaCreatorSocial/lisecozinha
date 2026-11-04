@@ -58,13 +58,14 @@ const WHATS='';
 const SEC=[
  {k:'alg',ic:'🚫',t:'Alergias ou restrições?',q:'Possui alguma alergia ou restrição médica?',chips:['Glúten','Lactose','Amendoim','Frutos do mar'],other:'Outra'},
  {k:'pro',ic:'🍗',t:'Proteínas',q:'Marque as que você mais gosta e como prefere o preparo.',g:[
-  ['Filé de frango',['Grelhado','Desfiado','Ao molho']],['Sobrecoxa',['Assada','Ao molho']],['Carne moída',['Ao molho','Refogada com temperos']],
+  ['Filé de frango',['Grelhado','Desfiado','Ao molho']],['Sobrecoxa',['Assada','Ao molho']],['Carne moída',['Ao molho','Refogada com temperos']],['Almôndega de carne moída',['Assada','Ao molho']],
   ['Carne bovina',['Em tiras grelhada com cebola','Em tiras grelhada sem cebola','Ao molho','Desfiada ao molho']],['Carne suína',['Grelhada com cebola','Grelhada sem cebola']],['Peixe',['Filé grelhado']]],not:'Não come alguma? Qual?'},
  {k:'car',ic:'🍚',t:'Carboidratos & acompanhamentos',q:'Escolha os que gosta e o modo de preparo.',g:[
   ['Arroz',['Branco','Integral','Parboilizado']],['Batata inglesa',['Purê','Batata rústica']],['Batata doce',['Cozida','Assada']],['Aipim (mandioca)',['Só cozido','Purê de aipim']],['Macarrão',['Branco sem molho, só com azeite','Com molho']]],not:'Não gosta de algum? Qual?'},
  {k:'leg',ic:'🥦',t:'Legumes, verduras & saladas',q:'Marque os que você mais gosta.',chips:['Brócolis','Cenoura','Abobrinha','Couve-flor','Vagem','Abóbora','Couve','Folhas verdes'],not:'Não gosta de algum? Qual?'},
  {k:'tmp',ic:'🌿',t:'Temperos & observações',q:'Evita algum tempero específico?',chips:['Coentro','Pimenta','Alho','Cebola'],other:'Outro'}];
-const st={nome:'',tel:'',alg:[],algO:'',pro:{},proN:'',car:{},carN:'',leg:[],legN:'',tmp:[],tmpO:'',plano:'',obs:'',site:''};
+SEC.forEach(s=>{if(['pro','car','leg'].includes(s.k))s.x=1});
+const st={nome:'',tel:'',alg:[],algO:'',pro:{},proN:'',car:{},carN:'',leg:[],legN:'',tmp:[],tmpO:'',plano:'',obs:'',proX:'',carX:'',legX:'',site:''};
 let sb=null;try{if(window.SUPABASE_URL&&window.SUPABASE_KEY)sb=window.supabase.createClient(window.SUPABASE_URL.trim(),window.SUPABASE_KEY.trim())}catch(e){}
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const ci=(k,v)=>`<button class="chip" data-a="chip" data-k="${k}" data-v="${esc(v)}">${esc(v)}</button>`;
@@ -73,19 +74,19 @@ $('f').innerHTML=`<div class="card"><div class="ti"><div class="ic">👋</div><h
 SEC.map(s=>`<div class="card"><div class="ti"><div class="ic">${s.ic}</div><h2>${s.t}</h2></div><p class="q">${s.q}</p>`+
  (s.chips?`<div class="chips">${s.chips.map(c=>ci(s.k,c)).join('')}</div>`:'')+
  (s.g?s.g.map(([n,o])=>`<div class="grp" data-k="${s.k}" data-n="${esc(n)}"><button class="gh" data-a="grp"><i></i>${n}</button><div class="opts">${o.map(x=>`<button class="opt" data-a="opt" data-v="${esc(x)}">${x}</button>`).join('')}</div></div>`).join(''):'')+
- (s.other?`<label>${s.other}:</label>${tx(s.k+'O','Escreva aqui')}`:'')+(s.not?`<label>${s.not}</label>${tx(s.k+'N','Escreva aqui')}`:'')+
+ (s.other?`<label>${s.other}:</label>${tx(s.k+'O','Escreva aqui')}`:'')+(s.not?`<label>${s.not}</label>${tx(s.k+'N','Escreva aqui')}`:'')+(s.x?`<label>Quer algo que não está na lista? Escreva aqui:</label>${tx(s.k+'X','Ex.: almôndega de frango assada, purê de abóbora...')}`:'')+
  (s.k=='tmp'?`<label>Observações</label><textarea data-t="obs" placeholder="Algo mais que devemos saber?"></textarea>`:'')+`</div>`).join('')+
 `<div class="card"><label class="ck"><input type="checkbox" id="ok"> Autorizo a Lise Cozinha a usar estas informações, inclusive alergias e restrições, para preparar minhas marmitas.</label></div>`;
 const tog=(a,v)=>{const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1)};
 function secoes(s){const j=a=>a.join(', '),gp=o=>Object.keys(o).map(n=>n+(o[n].length?' ('+j(o[n]).toLowerCase()+')':'')),L=a=>a.length?a:['—'];
  const al=s.alg.concat(s.algO?['Outra: '+s.algO]:[]),tp=s.tmp.concat(s.tmpO?[s.tmpO]:[]);
  return [{ic:'🚫',t:'Alergias ou restrições',items:al.length?al:['Nenhuma informada']},
- {ic:'🍗',t:'Proteínas que gosta',items:L(gp(s.pro)),note:s.proN&&'Não come: '+s.proN},
- {ic:'🍚',t:'Acompanhamentos',items:L(gp(s.car)),note:s.carN&&'Não gosta: '+s.carN},
- {ic:'🥦',t:'Legumes e saladas',items:L(s.leg),note:s.legN&&'Não gosta: '+s.legN},
+ {ic:'🍗',t:'Proteínas que gosta',items:L(gp(s.pro)),note:s.proN&&'Não come: '+s.proN,extra:s.proX},
+ {ic:'🍚',t:'Acompanhamentos',items:L(gp(s.car)),note:s.carN&&'Não gosta: '+s.carN,extra:s.carX},
+ {ic:'🥦',t:'Legumes e saladas',items:L(s.leg),note:s.legN&&'Não gosta: '+s.legN,extra:s.legX},
  {ic:'🌿',t:'Temperos a evitar',items:tp.length?tp:['Nenhum']}]
  .concat(s.plano?[{ic:'📋',t:'Plano alimentar',items:[s.plano]}]:[]).concat(s.obs?[{ic:'💬',t:'Observações',items:[s.obs]}]:[])}
-function prefTxt(s){return secoes(s).map(x=>x.t+': '+x.items.join('; ')+(x.note?' ('+x.note+')':'')).join('\n')}
+function prefTxt(s){return secoes(s).map(x=>x.t+': '+x.items.join('; ')+(x.note?' ('+x.note+')':'')+(x.extra?' [Pedido especial: '+x.extra+']':'')).join('\n')}
 function prefPDF(nome,tel,s,data,logo,ratio){const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'}),OR=[240,104,56],GR=[37,116,68];let y=0;
  const head=()=>{doc.setFillColor(254,250,241).rect(0,0,210,46,'F');doc.addImage(logo,'PNG',75,7,60,60*ratio);doc.setFillColor(...OR).rect(0,46,210,2.2,'F')};
  head();doc.setFont('helvetica','bold').setFontSize(17).setTextColor(...OR).text('PREFERÊNCIAS ALIMENTARES',105,60,{align:'center'});
@@ -97,13 +98,13 @@ function prefPDF(nome,tel,s,data,logo,ratio){const {jsPDF}=window.jspdf,doc=new 
   doc.setFillColor(...OR).roundedRect(20,y-4.4,2.6,6,1,1,'F');doc.setFont('helvetica','bold').setFontSize(11.5).setTextColor(...GR).text(c.t.toUpperCase(),25,y);y+=3.2;doc.setDrawColor(232,222,198).setLineWidth(.3).line(20,y,190,y);y+=7.6;x=22;
   if(c.t=='Plano alimentar'||c.t=='Observações'){doc.setFont('helvetica','normal').setFontSize(10.5).setTextColor(50);const ls=doc.splitTextToSize(c.items[0],164);doc.text(ls,22,y-1);y+=ls.length*5}
   else c.items.forEach(i=>{const m=i.match(/^(.*) \(([^()]*)\)$/);if(m){pl(m[1],1);m[2].split(', ').forEach(p=>pl(p,0))}else pl(i,0)});
-  if(c.note){y+=8;doc.setFont('helvetica','italic').setFontSize(10).setTextColor(130,50,30).text(c.note,22,y)}
+  if(c.extra){y+=8;doc.setFont('helvetica','bold').setFontSize(10).setTextColor(...OR);const ls=doc.splitTextToSize('Pedido especial: '+c.extra,164);doc.text(ls,22,y);y+=(ls.length-1)*4.6}if(c.note){y+=8;doc.setFont('helvetica','italic').setFontSize(10).setTextColor(130,50,30).text(c.note,22,y)}
   y+=13});
  const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal').setFontSize(8.5).setTextColor(140).text('Lise Cozinha  ·  comida saudável entregue na sua porta',105,291,{align:'center'})}
  return doc}
 
 function wpp(s){const L=['*🧡 PREFERÊNCIAS ALIMENTARES*','_Lise Cozinha_','','*Cliente:* '+s.nome];if(s.tel)L.push('*WhatsApp:* '+s.tel);
- secoes(s).forEach(x=>{L.push('','*'+x.ic+' '+x.t+'*');x.items.forEach(i=>L.push('• '+i));if(x.note)L.push('_'+x.note+'_')});L.push('','_Enviado pelo formulário da Lise Cozinha_');return L.join('\n')}
+ secoes(s).forEach(x=>{L.push('','*'+x.ic+' '+x.t+'*');x.items.forEach(i=>L.push('• '+i));if(x.extra)L.push('✨ *Pedido especial:* '+x.extra);if(x.note)L.push('_'+x.note+'_')});L.push('','_Enviado pelo formulário da Lise Cozinha_');return L.join('\n')}
 function msg(t){const e=$('ts');e.textContent=t;e.classList.add('s');setTimeout(()=>e.classList.remove('s'),2400)}
 const logo=()=>document.querySelector('.hd img').src,RATIO=0.4634,hoje=()=>new Date().toLocaleDateString('pt-BR');
 function pdf(){if(!st.nome.trim()){msg('Digite seu nome primeiro');document.querySelector('[data-t=nome]').focus();return}prefPDF(st.nome.trim(),st.tel.trim(),st,hoje(),logo(),RATIO).save('preferencias-lise-cozinha.pdf')}
