@@ -62,8 +62,8 @@ const SEC=[
   ['Carne bovina',['Em tiras grelhada com cebola','Em tiras grelhada sem cebola','Ao molho','Desfiada ao molho']],['Carne suína',['Grelhada com cebola','Grelhada sem cebola']],['Peixe',['Filé grelhado']]],not:'Não come alguma? Qual?'},
  {k:'car',ic:'🍚',t:'Carboidratos & acompanhamentos',q:'Escolha os que gosta e o modo de preparo.',g:[
   ['Arroz',['Branco','Integral','Parboilizado']],['Batata inglesa',['Purê','Batata rústica']],['Batata doce',['Cozida','Assada']],['Aipim (mandioca)',['Só cozido','Purê de aipim']],['Macarrão',['Branco sem molho, só com azeite','Com molho']]],not:'Não gosta de algum? Qual?'},
- {k:'leg',ic:'🥦',t:'Legumes, verduras & saladas',q:'Marque os que você mais gosta.',chips:['Brócolis','Cenoura','Abobrinha','Couve-flor','Vagem','Abóbora','Couve','Folhas verdes'],not:'Não gosta de algum? Qual?'},
- {k:'tmp',ic:'🌿',t:'Temperos & observações',q:'Evita algum tempero específico?',chips:['Coentro','Pimenta','Alho','Cebola'],other:'Outro'}];
+ {k:'leg',ic:'🥦',t:'Legumes, grãos & saladas',q:'Marque os que você mais gosta.',chips:['Brócolis','Cenoura','Abobrinha','Couve-flor','Vagem','Abóbora','Couve','Folhas verdes','Grão de bico','Lentilha'],not:'Não gosta de algum? Qual?'},
+ {k:'tmp',ic:'💬',t:'Observações',q:'Algo mais que devemos saber? Escreva aqui.'}];
 SEC.forEach(s=>{if(['pro','car','leg'].includes(s.k))s.x=1});
 const st={nome:'',tel:'',alg:[],algO:'',pro:{},proN:'',car:{},carN:'',leg:[],legN:'',tmp:[],tmpO:'',plano:'',obs:'',proX:'',carX:'',legX:'',site:''};
 let sb=null;try{if(window.SUPABASE_URL&&window.SUPABASE_KEY)sb=window.supabase.createClient(window.SUPABASE_URL.trim(),window.SUPABASE_KEY.trim())}catch(e){}
@@ -75,7 +75,7 @@ SEC.map(s=>`<div class="card"><div class="ti"><div class="ic">${s.ic}</div><h2>$
  (s.chips?`<div class="chips">${s.chips.map(c=>ci(s.k,c)).join('')}</div>`:'')+
  (s.g?s.g.map(([n,o])=>`<div class="grp" data-k="${s.k}" data-n="${esc(n)}"><button class="gh" data-a="grp"><i></i>${n}</button><div class="opts">${o.map(x=>`<button class="opt" data-a="opt" data-v="${esc(x)}">${x}</button>`).join('')}</div></div>`).join(''):'')+
  (s.other?`<label>${s.other}:</label>${tx(s.k+'O','Escreva aqui')}`:'')+(s.not?`<label>${s.not}</label>${tx(s.k+'N','Escreva aqui')}`:'')+(s.x?`<label>Quer algo que não está na lista? Escreva aqui:</label>${tx(s.k+'X','Ex.: almôndega de frango assada, purê de abóbora...')}`:'')+
- (s.k=='tmp'?`<label>Observações</label><textarea data-t="obs" placeholder="Algo mais que devemos saber?"></textarea>`:'')+`</div>`).join('')+
+ (s.k=='tmp'?`<textarea data-t="obs" placeholder="Ex.: sem pimenta, preferências de horário..."></textarea>`:'')+`</div>`).join('')+
 `<div class="card"><label class="ck"><input type="checkbox" id="ok"> Autorizo a Lise Cozinha a usar estas informações, inclusive alergias e restrições, para preparar minhas marmitas.</label></div>`;
 const tog=(a,v)=>{const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1)};
 function secoes(s){const j=a=>a.join(', '),gp=o=>Object.keys(o).map(n=>n+(o[n].length?' ('+j(o[n]).toLowerCase()+')':'')),L=a=>a.length?a:['—'];
@@ -83,9 +83,8 @@ function secoes(s){const j=a=>a.join(', '),gp=o=>Object.keys(o).map(n=>n+(o[n].l
  return [{ic:'🚫',t:'Alergias ou restrições',items:al.length?al:['Nenhuma informada']},
  {ic:'🍗',t:'Proteínas que gosta',items:L(gp(s.pro)),note:s.proN&&'Não come: '+s.proN,extra:s.proX},
  {ic:'🍚',t:'Acompanhamentos',items:L(gp(s.car)),note:s.carN&&'Não gosta: '+s.carN,extra:s.carX},
- {ic:'🥦',t:'Legumes e saladas',items:L(s.leg),note:s.legN&&'Não gosta: '+s.legN,extra:s.legX},
- {ic:'🌿',t:'Temperos a evitar',items:tp.length?tp:['Nenhum']}]
- .concat(s.plano?[{ic:'📋',t:'Plano alimentar',items:[s.plano]}]:[]).concat(s.obs?[{ic:'💬',t:'Observações',items:[s.obs]}]:[])}
+ {ic:'🥦',t:'Legumes, grãos e saladas',items:L(s.leg),note:s.legN&&'Não gosta: '+s.legN,extra:s.legX}]
+ .concat(tp.length?[{ic:'🌿',t:'Temperos a evitar',items:tp}]:[]).concat(s.plano?[{ic:'📋',t:'Plano alimentar',items:[s.plano]}]:[]).concat(s.obs?[{ic:'💬',t:'Observações',items:[s.obs]}]:[])}
 function prefTxt(s){return secoes(s).map(x=>x.t+': '+x.items.join('; ')+(x.note?' ('+x.note+')':'')+(x.extra?' [Pedido especial: '+x.extra+']':'')).join('\n')}
 function prefPDF(nome,tel,s,data,logo,ratio){const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'}),OR=[240,104,56],GR=[37,116,68];let y=0;
  const head=()=>{doc.setFillColor(254,250,241).rect(0,0,210,46,'F');doc.addImage(logo,'PNG',75,7,60,60*ratio);doc.setFillColor(...OR).rect(0,46,210,2.2,'F')};

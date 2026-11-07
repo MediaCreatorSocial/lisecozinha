@@ -42,3 +42,8 @@ Lá você vê as marmitas do cardápio que combinam com o que o cliente pediu, m
 ## Aprovação da proposta (novo)
 Na proposta: **📲 Marcar como enviada** (aguardando aprovação) > quando o cliente aprovar, **✅ Cliente aprovou: criar pedido**. O pedido vai para a Cozinha com as marmitas, os detalhes e o desconto combinados, e dá baixa no estoque das marmitas do cardápio usadas como base.
 Descontos e frete são editáveis em cada proposta (automático por quantidade, personalizado em % ou em R$, e frete personalizado ou grátis).
+
+## Cardápio online animado (novo)
+1. Suba o `cardapio.html` e a pasta `img` (com as fotos) para o GitHub, junto com os outros arquivos. O link para os clientes é `seusite.pages.dev/cardapio.html` (também aparece em Preferências, no sistema).
+2. No começo do código do `cardapio.html`, na linha `const WHATS=''`, coloque o WhatsApp da Lise (55 + DDD + número, só números). É para esse número que o pedido do cliente é enviado.
+3. Os preços e pratos ficam dentro do próprio arquivo. Se mudar um preço no sistema, o cardápio online ainda não muda sozinho.

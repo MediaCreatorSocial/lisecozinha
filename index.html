@@ -310,9 +310,8 @@ function secoes(s){const j=a=>a.join(', '),gp=o=>Object.keys(o).map(n=>n+(o[n].l
  return [{ic:'🚫',t:'Alergias ou restrições',items:al.length?al:['Nenhuma informada']},
  {ic:'🍗',t:'Proteínas que gosta',items:L(gp(s.pro)),note:s.proN&&'Não come: '+s.proN,extra:s.proX},
  {ic:'🍚',t:'Acompanhamentos',items:L(gp(s.car)),note:s.carN&&'Não gosta: '+s.carN,extra:s.carX},
- {ic:'🥦',t:'Legumes e saladas',items:L(s.leg),note:s.legN&&'Não gosta: '+s.legN,extra:s.legX},
- {ic:'🌿',t:'Temperos a evitar',items:tp.length?tp:['Nenhum']}]
- .concat(s.plano?[{ic:'📋',t:'Plano alimentar',items:[s.plano]}]:[]).concat(s.obs?[{ic:'💬',t:'Observações',items:[s.obs]}]:[])}
+ {ic:'🥦',t:'Legumes, grãos e saladas',items:L(s.leg),note:s.legN&&'Não gosta: '+s.legN,extra:s.legX}]
+ .concat(tp.length?[{ic:'🌿',t:'Temperos a evitar',items:tp}]:[]).concat(s.plano?[{ic:'📋',t:'Plano alimentar',items:[s.plano]}]:[]).concat(s.obs?[{ic:'💬',t:'Observações',items:[s.obs]}]:[])}
 function prefTxt(s){return secoes(s).map(x=>x.t+': '+x.items.join('; ')+(x.note?' ('+x.note+')':'')+(x.extra?' [Pedido especial: '+x.extra+']':'')).join('\n')}
 function prefPDF(nome,tel,s,data,logo,ratio){const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'}),OR=[240,104,56],GR=[37,116,68];let y=0;
  const head=()=>{doc.setFillColor(254,250,241).rect(0,0,210,46,'F');doc.addImage(logo,'PNG',75,7,60,60*ratio);doc.setFillColor(...OR).rect(0,46,210,2.2,'F')};
@@ -333,7 +332,7 @@ function prefPDF(nome,tel,s,data,logo,ratio){const {jsPDF}=window.jspdf,doc=new 
 let resp=[];const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'),unseen=()=>resp.filter(r=>!r.visto).length;
 async function loadResp(){const {data,error}=await sb.from('respostas').select('*').order('created_at',{ascending:false}).limit(300);if(!error&&data){resp=data;if(tab=='pref'&&!busy())render();else if(tab=='home')render()}}
 function prefs(){const lk=location.origin+'/questionario.html';
- return `<div class="card"><b>Link do questionário</b><div class="mut" style="word-break:break-all;margin:4px 0 8px">${esc(lk)}</div><button class="sm sec" onclick="navigator.clipboard&&navigator.clipboard.writeText('${esc(lk)}').then(()=>alert('Link copiado!'))">Copiar link</button></div>
+ return `<div class="card"><b>Link do cardápio online</b><div class="mut" style="word-break:break-all;margin:4px 0 8px">${esc(location.origin+'/cardapio.html')}</div><button class="sm sec" onclick="navigator.clipboard&&navigator.clipboard.writeText('${esc(location.origin+'/cardapio.html')}').then(()=>alert('Link copiado!'))">Copiar link</button></div><div class="card"><b>Link do questionário</b><div class="mut" style="word-break:break-all;margin:4px 0 8px">${esc(lk)}</div><button class="sm sec" onclick="navigator.clipboard&&navigator.clipboard.writeText('${esc(lk)}').then(()=>alert('Link copiado!'))">Copiar link</button></div>
  <div class="g2" style="margin-bottom:12px"><button class="sec" onclick="loadResp()">🔄 Atualizar</button><button class="sec" onclick="csvR()">⬇️ Planilha (CSV)</button></div>`+
  (resp.length?resp.map(r=>{const p=Object.keys((r.dados||{}).pro||{});return `<div class="card"><div class="row"><b>${esc(r.nome)}</b>${r.visto?'':'<span class="chip a">Nova</span>'}</div><div class="mut">${esc(r.tel||'sem telefone')} · ${new Date(r.created_at).toLocaleDateString('pt-BR')}</div>${p.length?`<div class="tags">${p.map(x=>`<span class="chip n">${esc(x)}</span>`).join('')}</div>`:''}<button class="sm" style="margin-top:10px" onclick="prefDet(${r.id})">Abrir</button></div>`}).join(''):`<div class="card mut">Nenhuma resposta ainda. Mande o link do questionário para os clientes.</div>`);
 }
@@ -352,10 +351,10 @@ function csvR(){const c=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',H=['D
 
 const PRO=[['Filé de frango',['Grelhado','Desfiado','Ao molho']],['Sobrecoxa',['Assada','Ao molho']],['Carne moída',['Ao molho','Refogada com temperos']],['Almôndega de carne moída',['Assada','Ao molho']],['Carne bovina',['Em tiras grelhada com cebola','Em tiras grelhada sem cebola','Ao molho','Desfiada ao molho']],['Carne suína',['Grelhada com cebola','Grelhada sem cebola']],['Peixe',['Filé grelhado']]];
 const CAR=[['Arroz',['Branco','Integral','Parboilizado']],['Batata inglesa',['Purê','Batata rústica']],['Batata doce',['Cozida','Assada']],['Aipim (mandioca)',['Só cozido','Purê de aipim']],['Macarrão',['Branco sem molho, só com azeite','Com molho']]];
-const LEGS=['Brócolis','Cenoura','Abobrinha','Couve-flor','Vagem','Abóbora','Couve','Folhas verdes'];
+const LEGS=['Brócolis','Cenoura','Abobrinha','Couve-flor','Vagem','Abóbora','Couve','Folhas verdes','Grão de bico','Lentilha'];
 const KWP={'Filé de frango':['frango'],'Sobrecoxa':['sobrecoxa'],'Carne moída':['carne moída'],'Almôndega de carne moída':['almôndega de carne'],'Carne bovina':['carne de panela','carne desfiada','carne em tiras','bovina'],'Carne suína':['suíno','suína','calabresa','bacon','feijoada'],'Peixe':['tilápia','peixe']};
 const KWC={'Arroz':['arroz'],'Batata inglesa':['batata inglesa'],'Batata doce':['batata doce'],'Aipim (mandioca)':['aipim'],'Macarrão':['macarrão']};
-const KWL={'Brócolis':['brócolis'],'Cenoura':['cenoura'],'Abobrinha':['abobrinha'],'Couve-flor':['couve-flor'],'Vagem':['vagem'],'Abóbora':['abóbora'],'Couve':['couve'],'Folhas verdes':['salada','folhas']};
+const KWL={'Brócolis':['brócolis'],'Cenoura':['cenoura'],'Abobrinha':['abobrinha'],'Couve-flor':['couve-flor'],'Vagem':['vagem'],'Abóbora':['abóbora'],'Couve':['couve'],'Folhas verdes':['salada','folhas'],'Grão de bico':['grão de bico','grão-de-bico'],'Lentilha':['lentilha']};
 const BASE={'Filé de frango':23.9,'Sobrecoxa':23.9,'Carne moída':24.9,'Almôndega de carne moída':24.9,'Carne bovina':24.9,'Carne suína':22,'Peixe':32};
 const LBL={'Batata inglesa|Purê':'Purê de batata inglesa','Peixe|Filé grelhado':'Filé de peixe grelhado','Macarrão|Com molho':'Macarrão com molho','Macarrão|Branco sem molho, só com azeite':'Macarrão branco sem molho, só com azeite'};
 const props=[];let pf=null,pb={pro:0,car:0,leg:'',w:300,p:null,n:null};
