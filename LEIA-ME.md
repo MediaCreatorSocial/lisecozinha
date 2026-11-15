@@ -1,49 +1,28 @@
-# Lise Cozinha: passo a passo
+# Lise Cozinha: arquivos do site e do sistema
 
-## 1) Supabase (o banco de dados)
-1. Crie uma conta gratuita em supabase.com e um projeto novo (guarde a senha do banco).
-2. Menu **SQL Editor** > New query > cole o conteúdo de `schema.sql` > **Run**.
-3. Menu **Authentication > Users > Add user**: crie uma conta (e-mail + senha) para cada usuária. Marque "Auto Confirm User".
-4. IMPORTANTE: em **Authentication > Sign In / Providers** (ou Settings), DESLIGUE a opção de permitir novos cadastros (Allow new users to sign up). Sem isso, qualquer pessoa que conheça o endereço do site poderia criar conta e ver os dados.
-5. Em **Project Settings > API** copie a **Project URL** e a chave pública (anon / publishable). NUNCA use a chave secreta (service_role).
+## O que é cada arquivo
+- `index.html`: página inicial pública (a Lise Cozinha, novidades, categorias, como pedir, entregas, dúvidas).
+- `cardapio.html`: loja. O cliente monta o pedido, se identifica pelo telefone (busca o cadastro e repete o pedido anterior) e o pedido fica salvo no banco antes de abrir o WhatsApp.
+- `questionario.html`: questionário de preferências alimentares (marmitas personalizadas).
+- `sistema.html`: o sistema da equipe (login). ATENÇÃO: ele mudou de `index.html` para `sistema.html`.
+- `config.js`: dados públicos do Supabase.
+- `schema.sql`: tabelas e funções do banco.
+- pasta `img`, `logo.png`, ícones, `manifest.webmanifest`, `sw.js`.
 
-## 2) Configurar o arquivo
-Abra `config.js` em um editor de texto (Bloco de Notas serve) e cole, ENTRE AS ASPAS:
-- `SUPABASE_URL`: a Project URL (https://....supabase.co, sem nada depois)
-- `SUPABASE_KEY`: a chave pública (sb_publishable_...)
-Só o `config.js` precisa ser editado. Se algo der errado, o site mostra o erro na tela.
+## Passo a passo para publicar
+1. **Supabase:** abra o SQL Editor, apague o que estiver lá, cole TODO o `schema.sql` e clique em Run. Pode rodar de novo quantas vezes quiser (não apaga nada). Ele cria as tabelas de clientes e pedidos do site e as funções que o site usa.
+2. **GitHub:** envie TODOS os arquivos e a pasta `img` (Add file > Upload files). Se já existia um `index.html` antigo (o sistema), ele será substituído pela página inicial, e o sistema passa a ficar em `sistema.html`.
+3. **Cloudflare:** espera cerca de um minuto e abra o site. Ctrl + F5 para ignorar a versão guardada.
+4. **Equipe:** o sistema agora abre em `seusite.pages.dev/sistema.html`. Quem tinha instalado o ícone na tela inicial deve remover e instalar de novo a partir desse endereço.
 
-## 3) Cloudflare Pages (publicar)
-1. Em dash.cloudflare.com: **Workers & Pages > Create > Pages > Upload assets**.
-2. Dê um nome ao projeto e envie esta pasta inteira (ou o zip).
-3. Abra o endereço gerado (algo como nome.pages.dev) e entre com o e-mail e a senha criados no passo 3 do Supabase.
+## Preencha dois dados
+- Em `index.html` e `cardapio.html`, no começo do script: `const WHATS=''` com o WhatsApp da Lise (55 + DDD + número, só números). Sem isso, o cliente escolhe para quem enviar a mensagem.
+- Em `index.html`: `INSTAGRAM=''` com o @ da Lise (sem o @). Ele ativa o botão "Seguir no Instagram".
 
-## 4) Instalar no celular
-- Android (Chrome): menu ⋮ > Instalar app / Adicionar à tela inicial.
-- iPhone (Safari): botão Compartilhar > Adicionar à Tela de Início.
+## Pedidos do site no sistema
+Menu ☰ > **Pedidos online**: chegam com aviso de novos. Abra o pedido para ver tudo, falar com o cliente pelo WhatsApp, **confirmar e levar para a Cozinha** (vira pedido normal, com baixa de estoque) ou cancelar.
 
-## Observações
-- Na primeira abertura as 18 marmitas já vêm cadastradas, sem preço. Preencha em Cozinha > Marmitas > Preço e lucro.
-- Cada tela salva sozinha; o selo no topo mostra "Salvo ✓".
-- Se alguém editar a mesma coisa nos dois celulares ao mesmo tempo, vale a última gravação.
-- Projetos gratuitos do Supabase podem ser pausados após um período sem uso; se acontecer, é só reativar no painel.
-- Para atualizar o sistema no futuro, envie os arquivos novos pelo mesmo projeto do Cloudflare.
-
-## Questionário de preferências (novo)
-1. No Supabase, abra o SQL Editor e rode o `schema.sql` de novo (ele cria a tabela `respostas` sem apagar nada do que já existe).
-2. Suba o `questionario.html` para o GitHub junto com os outros arquivos. O link para os clientes é `seusite.pages.dev/questionario.html` (também aparece no menu Preferências do aplicativo).
-3. As respostas aparecem em **Preferências** no menu, com aviso de novas, PDF, CSV para planilha e botão para salvar no cadastro do cliente.
-4. Opcional: coloque o WhatsApp da Lise na linha `const WHATS=''` do `questionario.html` (55 + DDD + número).
-
-## Propostas personalizadas (novo)
-No menu ☰ > **Propostas**. Para montar a partir de uma resposta do questionário: Preferências > Abrir > **Montar proposta personalizada**.
-Lá você vê as marmitas do cardápio que combinam com o que o cliente pediu, monta marmitas personalizadas (proteína, acompanhamento, legume, peso e preço), vê o total com desconto por quantidade e frete, e gera o **PDF** para enviar ao cliente ou copia o texto formatado para o WhatsApp. As propostas ficam salvas no sistema.
-
-## Aprovação da proposta (novo)
-Na proposta: **📲 Marcar como enviada** (aguardando aprovação) > quando o cliente aprovar, **✅ Cliente aprovou: criar pedido**. O pedido vai para a Cozinha com as marmitas, os detalhes e o desconto combinados, e dá baixa no estoque das marmitas do cardápio usadas como base.
-Descontos e frete são editáveis em cada proposta (automático por quantidade, personalizado em % ou em R$, e frete personalizado ou grátis).
-
-## Cardápio online animado (novo)
-1. Suba o `cardapio.html` e a pasta `img` (com as fotos) para o GitHub, junto com os outros arquivos. O link para os clientes é `seusite.pages.dev/cardapio.html` (também aparece em Preferências, no sistema).
-2. No começo do código do `cardapio.html`, na linha `const WHATS=''`, coloque o WhatsApp da Lise (55 + DDD + número, só números). É para esse número que o pedido do cliente é enviado.
-3. Os preços e pratos ficam dentro do próprio arquivo. Se mudar um preço no sistema, o cardápio online ainda não muda sozinho.
+## Como funciona o cadastro por telefone (privacidade)
+- Quem digita o telefone vê o nome, a cidade e o bairro salvos e pode repetir o último pedido. A rua e o número NÃO são devolvidos: o cliente digita de novo (o navegador dele lembra sozinho).
+- A busca é limitada (20 por hora por conexão) para ninguém varrer telefones. Os dados completos só aparecem para a equipe logada.
+- Os preços e pratos do cardápio ficam dentro do próprio arquivo. Se mudar um preço no sistema, o cardápio online ainda não muda sozinho.

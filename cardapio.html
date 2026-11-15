@@ -9,6 +9,8 @@
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js"></script>
 <style>
 :root{color-scheme:light;--or:#f06838;--od:#d9531f;--gr:#257444;--gd:#1b5a35;--cr:#fefaf1;--ln:#efe5cf;--ink:#2b3a2f;--mut:#7b8470;--yl:#e3e65a;--sy:0;--sh:0 8px 26px rgba(150,90,30,.13)}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:128px}
@@ -66,6 +68,10 @@ footer{margin-top:50px;background:var(--gd);color:#e8f3ea;padding:34px 0 20px;fo
 .sm{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:12px 14px;margin:6px 0 14px}.sm .r{display:flex;justify-content:space-between;padding:3px 0}.sm .r.tt{font:700 24px Fredoka,sans-serif;color:var(--or);border-top:1px dashed var(--ln);margin-top:6px;padding-top:8px}.in2{color:var(--gr)}
 .send{width:100%;background:#25a244;color:#fff;border-radius:16px;min-height:56px;font-weight:800;font-size:17px;box-shadow:0 8px 20px rgba(37,162,68,.35)}.send:disabled{background:#b9c6bc;box-shadow:none}.warn{background:#fff3df;border:1px solid #f0d9ad;border-radius:12px;padding:10px 12px;font-weight:700;color:#8a5a12;margin:8px 0}
 .fly{position:fixed;z-index:90;width:18px;height:18px;border-radius:50%;background:var(--or);pointer-events:none;box-shadow:0 0 0 4px rgba(240,104,56,.3)}.cf{position:fixed;z-index:95;pointer-events:none;font-size:22px}
+.intro{padding:26px 0 8px;background:radial-gradient(110% 120% at 100% -20%,#ffd9c5 0,transparent 55%),radial-gradient(80% 90% at 0 120%,#dff0d8 0,transparent 55%),var(--cr)}.intro h1{font-size:clamp(32px,8vw,52px);color:var(--or);line-height:1.05}.intro h1 em{color:var(--gr);font-style:normal}.intro .sub{color:var(--mut);margin:6px 0 10px;font-size:17px}.back{display:inline-block;font-weight:800;color:var(--gr);text-decoration:none;margin-bottom:8px}
+.rpb{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fff;border:1.5px dashed var(--or);border-radius:16px;padding:10px 14px;margin:6px 0 4px;animation:up .6s}.rpb button,.rp{background:var(--or);color:#fff;border-radius:12px;padding:9px 14px;font-weight:800}.rp{width:100%;margin:2px 0 10px;min-height:44px}
+.okb{background:#e6f3ea;border:1px solid #bfe0c9;border-radius:14px;padding:10px 12px;margin:2px 0 10px;font-weight:700;color:var(--gd)}.okb small{display:block;font-weight:600;color:#4a6a55;margin-top:2px}
+.toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,20px);background:var(--gd);color:#fff;padding:11px 18px;border-radius:14px;font-weight:800;opacity:0;pointer-events:none;transition:.35s;z-index:99;max-width:90%;text-align:center}.toast.s{opacity:1;transform:translate(-50%,0)}
 @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}@keyframes wd{to{opacity:1;transform:none}}@keyframes flt{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1deg)}}@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(26px,-22px)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes pop{0%{transform:scale(.5)}70%{transform:scale(1.25)}100%{transform:scale(1)}}@keyframes bump{0%,100%{transform:scale(1)}40%{transform:scale(1.2)}}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 @media(min-width:760px){.nav{display:flex}.grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}.collage{height:420px}.bd h3{font-size:16px}}
 @media(min-width:900px){.hero{padding:56px 0 70px}.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;column-gap:48px;align-items:center}.collage{margin:0;height:480px}.hero .lead{margin-bottom:20px}}
@@ -73,33 +79,19 @@ footer{margin-top:50px;background:var(--gd);color:#e8f3ea;padding:34px 0 20px;fo
 </style>
 </head>
 <body>
-<header><div class="wrap hb"><a href="#top"><img src="logo.png" alt="Lise Cozinha"></a><nav class="nav"><a href="#menu">Cardápio</a><a href="#como">Como pedir</a><a href="#entrega">Entregas</a><a href="#faq">Dúvidas</a></nav><button id="hc" aria-label="Abrir pedido">🛒 <span>Pedido</span> <b id="hn">0</b></button></div></header>
-<section class="hero" id="top"><i class="blob" style="width:260px;height:260px;background:#ffcfb4;right:-70px;top:60px"></i><i class="blob" style="width:200px;height:200px;background:#cfe9c9;left:-60px;bottom:30px;animation-delay:-5s"></i>
-<div class="wrap"><div class="tx"><h1 id="h1"></h1><p class="lead">Marmitas fit, prontas e cheias de sabor, feitas com carinho e pensadas por nutricionista.</p>
-<div class="pills"><span>🌾 Sem glúten</span><span>🥛 Sem lactose</span><span>🚚 Entrega na região</span></div>
-<div class="cta"><a class="b1" href="#menu">Escolher minhas marmitas</a><a class="b2" href="questionario.html">Tenho plano alimentar</a></div>
-</div><div class="collage"><div class="par" style="left:0;top:36px;width:56%;height:62%;--k:-.04"><div class="ph" style="width:100%;height:100%"><img src="img/hero-1.jpg" alt="Marmita com frango desfiado, purê de aipim e legumes" width="900" height="620"></div></div>
-<div class="par" style="right:0;top:0;width:42%;height:46%;--k:-.09"><div class="ph" style="width:100%;height:100%;animation-delay:-2s"><img src="img/hero-2.jpg" alt="Carne desfiada com purê de abóbora e couve" width="700" height="520"></div></div>
-<div class="par" style="right:6%;top:52%;width:38%;height:44%;--k:-.02"><div class="ph" style="width:100%;height:100%;animation-delay:-4s"><img src="img/hero-3.jpg" alt="Prato com arroz integral, feijão e abóbora" width="640" height="520"></div></div>
-<div class="sticker" style="left:47%;top:1%;background:var(--or)">Sem<br>glúten</div><div class="sticker" style="left:3%;bottom:-4px;width:78px;height:78px;animation-direction:reverse">Sem<br>lactose</div></div></div></section>
+<header><div class="wrap hb"><a href="index.html"><img src="logo.png" alt="Lise Cozinha"></a><nav class="nav"><a href="index.html">Início</a><a href="#menu">Cardápio</a><a href="#entrega">Entregas</a><a href="questionario.html">Personalizar</a></nav><button id="hc" aria-label="Abrir pedido">🛒 <span>Pedido</span> <b id="hn">0</b></button></div></header>
+<section class="intro" id="top"><div class="wrap"><a class="back" href="index.html">← Voltar ao início</a><h1>Monte seu <em>pedido</em></h1><p class="sub">Escolha as marmitas, veja o desconto crescer e finalize em poucos toques.</p><div id="rep"></div><div id="lad0"></div><div class="hint" id="hint0"></div></div></section>
 <main class="wrap">
-<section class="sec rv" id="desc"><h2>Quanto mais você pede, mais economiza</h2><p class="sub">O desconto entra sozinho no seu pedido. Misture os sabores como quiser!</p><div id="lad0"></div><div class="hint" id="hint0"></div></section>
+
 <section class="sec" id="menu"><h2 class="rv">Cardápio</h2><p class="sub rv">44 opções para você escolher. Toque para adicionar ao pedido.</p></section>
 <div class="tb"><input id="q" type="search" placeholder="🔍 Buscar prato ou número" autocomplete="off"><div class="chips" id="cats"></div></div>
 <div class="grid" id="grid"></div>
-<section class="sec" id="como"><h2 class="rv">Como pedir</h2><p class="sub rv">Simples, rápido e sem complicação.</p>
-<div class="g4"><div class="step rv"><div class="n">1</div><h3>Escolha</h3><p>Monte seu pedido com as marmitas que você mais gosta.</p></div><div class="step rv" style="--d:1"><div class="n">2</div><h3>Envie pelo WhatsApp</h3><p>Preencha seus dados e o pedido já vai pronto na conversa.</p></div><div class="step rv" style="--d:2"><div class="n">3</div><h3>Confirmamos</h3><p>Nossa equipe confirma o pedido, o valor com desconto e o pagamento.</p></div><div class="step rv" style="--d:3"><div class="n">4</div><h3>Receba</h3><p>Você recebe a data, o horário e o local de retirada ou entrega.</p></div></div></section>
+
 <section class="sec" id="entrega"><h2 class="rv">Retirada e entregas</h2><p class="sub rv">Pedido mínimo de 6 unidades para entrega.</p>
 <div class="g4"><div class="box rv"><h3>🏠 Retirada em Armazém</h3><p>De segunda a sexta, das 8h às 19h.</p><p><b>Rua Antônio David Filet, 64, Centro.</b></p></div><div class="box rv" style="--d:1"><h3>🚚 Entrega em Armazém</h3><p>Realizada conforme a rota da semana.</p><div class="row"><span>Taxa</span><b>R$ 3,00</b></div></div><div class="box rv" style="--d:2"><h3>📍 Entrega na região</h3><div id="fl"></div><p style="font-size:13px;color:var(--mut);margin-top:6px">Entregas conforme a rota da semana. Capivari de Baixo, Orleans e Pedras Grandes: consulte.</p></div></div></section>
-<section class="sec" id="faq"><h2 class="rv">Dúvidas frequentes</h2><div style="height:14px"></div>
-<details class="rv"><summary>Posso misturar sabores?</summary><p>Sim! Você pode escolher sabores variados e o desconto vale pelo total de marmitas.</p></details>
-<details class="rv"><summary>Preciso pedir com antecedência?</summary><p>Sim, recomendamos pedir antes para garantir a disponibilidade.</p></details>
-<details class="rv"><summary>Tem pedido mínimo para entrega?</summary><p>Sim, são 6 unidades. Para retirada em Armazém não há mínimo.</p></details>
-<details class="rv"><summary>As marmitas têm tabela nutricional?</summary><p>Sim! Elas foram cuidadosamente criadas por um nutricionista, e você pode solicitar a tabela pelo WhatsApp.</p></details>
-<details class="rv"><summary>Quais formas de pagamento?</summary><p>Dinheiro, Pix, cartão e vale alimentação Sicoob.</p></details>
-<div class="pers rv"><h2>Tem plano alimentar?</h2><p>Conte o que você gosta e o que não come. A Lise monta marmitas personalizadas para o seu plano e envia uma proposta para você aprovar.</p><a class="b1" href="questionario.html">Quero marmitas personalizadas</a></div></section>
+
 </main>
-<footer><div class="wrap"><img src="logo.png" alt="Lise Cozinha"><p>Comida saudável entregue na sua porta.</p><p>Retirada: Rua Antônio David Filet, 64, Centro, Armazém · segunda a sexta, 8h às 19h.</p><p style="opacity:.7;margin-top:10px">Todas as marmitas são sem glúten e sem lactose.</p></div></footer>
+<footer><div class="wrap"><p style="margin-bottom:10px"><a href="index.html" style="color:#fff;font-weight:800">← Voltar para o início</a> · <a href="questionario.html" style="color:#fff;font-weight:800">Marmitas personalizadas</a></p><img src="logo.png" alt="Lise Cozinha"><p>Comida saudável entregue na sua porta.</p><p>Retirada: Rua Antônio David Filet, 64, Centro, Armazém · segunda a sexta, 8h às 19h.</p><p style="opacity:.7;margin-top:10px">Todas as marmitas são sem glúten e sem lactose.</p></div></footer>
 <div id="cb" role="button" tabindex="0"><div class="l"><b id="cbn"></b><small id="cbh"></small><div class="cbp"><i id="cbf"></i></div></div><div class="t" id="cbt"></div></div>
 <div id="sh"><div class="bg"></div><div class="pn" id="pn"></div></div>
 <script>
@@ -113,10 +105,9 @@ const FR={'Gravatal':10,'Armazém':3,'Tubarão':15,'Braço do Norte':15,'São Lu
 const DIAS={'Gravatal':'segundas e quartas','Armazém':'conforme a rota da semana','Tubarão':'segundas e quartas','Braço do Norte':'segundas e quartas','São Ludgero':'segundas e quartas','São Martinho':'segundas e quartas'};
 const $=s=>document.querySelector(s),R=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const tier=n=>n>=30?10:n>=20?8:n>=10?5:n>=6?3:0,esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-let cart={},co={ent:'entrega',cid:'Tubarão',b:'',end:'',nome:'',pay:'Pix',obs:''},cat='todos',q='',lastT=0;
+let cart={},co={ent:'entrega',cid:'Tubarão',b:'',end:'',nome:'',tel:'',pay:'Pix',obs:''},cat='todos',q='',lastT=0;
 try{cart=JSON.parse(localStorage.getItem('lise_cart')||'{}');co=Object.assign(co,JSON.parse(localStorage.getItem('lise_co')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('lise_cart',JSON.stringify(cart));localStorage.setItem('lise_co',JSON.stringify(co))}catch(e){}};
-$('#h1').innerHTML='Comida <em>saudável</em> entregue na sua porta'.split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${w}</span>`).join(' ');
 function tot(){let u=0,sub=0;P.forEach(p=>{const n=cart[p.id]||0;u+=n;sub+=n*p.p});const pct=tier(u),dv=Math.round(sub*pct)/100;return{u,sub,pct,dv}}
 function fre(T){if(co.ent=='retirada'||T.u>=30)return 0;return FR[co.cid]===undefined?null:FR[co.cid]}
 function lad(u){return `<div class="lad"><i style="width:${Math.min(100,u/30*100)}%"></i>${[[6,3],[10,5],[20,8],[30,10]].map(([n,p],i)=>`<span class="${u>=n?'on':''}" style="left:${n/30*100}%"><b>${p}%${n==30?'+🚚':''}</b><small>${n} un</small></span>`).join('')}</div>`}
@@ -137,29 +128,53 @@ function upCart(){const T=tot();$('#hn').textContent=T.u;const cb=$('#cb');cb.cl
 function add(id,d,btn){const o=cart[id]||0,n=Math.max(0,o+d);n?cart[id]=n:delete cart[id];save();if(d>0&&btn)fly(btn);const c=document.querySelector(`.card[data-id="${id}"] .ctl`);if(c)c.innerHTML=ctl(P.find(p=>p.id==id));if(d>0){const h=$('#hc');h.classList.remove('bump');void h.offsetWidth;h.classList.add('bump')}upCart()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){const c=b.closest('[data-id]');if(c)add(+c.dataset.id,b.dataset.a=='+'?1:-1,b)}
  const k=e.target.closest('.chip');if(k){cat=k.dataset.k;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x==k));grid()}
- if(e.target.closest('#hc,#cb'))openCart();if(e.target.closest('.bg,.x'))closeCart()});
+ const rp=e.target.closest('[data-rp]');if(rp){repetir(lastItems());openCart()}if(e.target.closest('#hc,#cb'))openCart();if(e.target.closest('.bg,.x'))closeCart()});
 $('#q').addEventListener('input',e=>{q=e.target.value;grid()});
 let ct=0;const openCart=()=>{cartUI();$('#sh').classList.add('on');document.body.style.overflow='hidden'},closeCart=()=>{$('#sh').classList.remove('on');document.body.style.overflow=''};
-function msg(){const T=tot(),f=fre(T),ret=co.ent=='retirada',L=['*🧡 PEDIDO · Lise Cozinha*','','*Cliente:* '+co.nome.trim(),ret?'*Retirada em Armazém* (segunda a sexta, 8h às 19h)':'*Entrega:* '+co.b+', '+co.cid+' · '+co.end.trim()+(DIAS[co.cid]?' _('+DIAS[co.cid]+')_':''),'*Pagamento:* '+co.pay,'','*Marmitas ('+T.u+')*'];
+const dg=s=>String(s||'').replace(/\D/g,''),pn=s=>(s||'').trim().split(/\s+/)[0],nomeOk=s=>(s||'').trim().split(/\s+/).filter(x=>x.length>1).length>=2;
+const fmtTel=v=>{const d=dg(v).slice(0,11),k=d.length>10?7:6;return d.length>k?`(${d.slice(0,2)}) ${d.slice(2,k)}-${d.slice(k)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d};
+let sb=null;try{if(window.SUPABASE_URL&&window.SUPABASE_KEY)sb=window.supabase.createClient(window.SUPABASE_URL.trim(),window.SUPABASE_KEY.trim())}catch(e){}
+let me={st:'idle'},lt=0;
+function lastItems(){if(me.ultimo&&me.ultimo.length)return me.ultimo;try{return(JSON.parse(localStorage.getItem('lise_last')||'null')||{}).items||[]}catch(e){return[]}}
+function toast(t){let e=$('#ts');if(!e){e=document.createElement('div');e.id='ts';e.className='toast';document.body.appendChild(e)}e.textContent=t;e.classList.add('s');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('s'),2600)}
+function repUI(){const L=lastItems(),b=$('#rep');if(!b)return;b.innerHTML=L.length&&co.nome?`<div class="rpb"><span>Olá, <b>${esc(pn(co.nome))}</b>! 🧡</span><button data-rp="1">🔁 Repetir meu último pedido</button></div>`:''}
+function repetir(L){cart={};L.forEach(i=>{if(P.some(p=>p.id==i.id))cart[i.id]=i.q});save();grid();upCart();toast('Pedido anterior adicionado! Confira as quantidades.');if($('#sh').classList.contains('on'))cartUI()}
+function msg(id){const T=tot(),f=fre(T),ret=co.ent=='retirada',L=['*🧡 PEDIDO'+(id?' nº '+id:'')+' · Lise Cozinha*','','*Cliente:* '+co.nome.trim(),'*Telefone:* '+co.tel,ret?'*Retirada em Armazém* (segunda a sexta, 8h às 19h)':'*Entrega:* '+co.b+', '+co.cid+' · '+co.end.trim()+(DIAS[co.cid]?' _('+DIAS[co.cid]+')_':''),'*Pagamento:* '+co.pay,'','*Marmitas ('+T.u+')*'];
  P.filter(p=>cart[p.id]).forEach(p=>L.push('• '+cart[p.id]+'x '+(p.nov?'':'nº '+p.cod+' — ')+p.n+' _('+R(cart[p.id]*p.p)+')_'));L.push('','*Subtotal:* '+R(T.sub));if(T.dv)L.push('*Desconto '+T.pct+'%:* - '+R(T.dv));
  L.push('*'+(ret?'Retirada':'Frete')+':* '+(ret?'sem taxa':f===null?'a confirmar':f?R(f):'grátis'),'*TOTAL: '+R(T.sub-T.dv+(f||0))+'*'+(f===null?' _(+ frete a confirmar)_':''));if(co.obs.trim())L.push('','_Observações:_ '+co.obs.trim());return L.join('\n')}
-function cartUI(){const T=tot(),f=fre(T),ret=co.ent=='retirada',bs=GEO[co.cid]||[],items=P.filter(p=>cart[p.id]);if(!bs.includes(co.b))co.b=bs[0]||'';
- const miss=!T.u?'Adicione marmitas ao pedido.':!co.nome.trim()?'Digite seu nome.':(!ret&&T.u<6)?`A entrega exige no mínimo 6 marmitas (faltam ${6-T.u}). Ou escolha retirada.`:(!ret&&!co.end.trim())?'Digite seu endereço para a entrega.':'';
+function missMsg(){const T=tot(),ret=co.ent=='retirada',td=dg(co.tel);return !T.u?'Adicione marmitas ao pedido.':(td.length<10||td.length>11)?'Digite seu telefone com DDD.':!nomeOk(co.nome)?'Digite seu nome completo (nome e sobrenome).':(!ret&&T.u<6)?`A entrega exige no mínimo 6 marmitas (faltam ${6-T.u}). Ou escolha retirada.`:(!ret&&!co.end.trim())?'Digite seu endereço para a entrega.':''}
+function upMiss(){const m=missMsg(),w=$('#wn'),s=$('#sd');if(w)w.innerHTML=m?`<div class="warn">${m}</div>`:'';if(s)s.disabled=!!m}
+function lkHTML(){const L=lastItems(),n=L.reduce((a,i)=>a+i.q,0);return me.st=='busy'?'<p class="sub" style="font-size:14px">Buscando seu cadastro…</p>':me.st=='found'?`<div class="okb">Que bom te ver de novo, <b>${esc(pn(co.nome))}</b>! 🧡 Preenchemos o que já sabíamos.${me.dica?`<small>Endereço salvo: ${esc(me.dica)}. Digite o endereço completo abaixo para esta entrega.</small>`:''}</div>${n?`<button class="rp" data-rp="1">🔁 Repetir meu último pedido (${n} marmitas)</button>`:''}`:me.st=='new'?'<p class="sub" style="font-size:14px">Primeira vez por aqui? Preencha seus dados, vamos guardar para os próximos pedidos. 🧡</p>':me.st=='limit'?'<p class="sub" style="font-size:14px">Muitas buscas seguidas. Preencha seus dados manualmente.</p>':''}
+async function buscar(d){if(!sb){me={st:'new'};return cartUI()}me={st:'busy'};if($('#lk'))$('#lk').innerHTML=lkHTML();
+ try{const {data,error}=await sb.rpc('web_buscar_cliente',{p_tel:d});if(error||!data)throw 0;if(!data.ok){me={st:data.erro=='limite'?'limit':'idle'}}else if(!data.achou){me={st:'new'}}else{me={st:'found',dica:data.dica,ultimo:data.ultimo};if(!nomeOk(co.nome)||co.nome!=data.nome)co.nome=data.nome;if(data.cidade&&GEO[data.cidade]){co.cid=data.cidade;if(data.bairro&&GEO[data.cidade].includes(data.bairro))co.b=data.bairro}save();repUI()}}catch(e){me={st:'idle'}}
+ cartUI()}
+function cartUI(){const ae=document.activeElement,fid=ae&&ae.id,sel=ae&&ae.selectionStart,T=tot(),f=fre(T),ret=co.ent=='retirada',bs=GEO[co.cid]||[],items=P.filter(p=>cart[p.id]);if(!bs.includes(co.b))co.b=bs[0]||'';const m=missMsg();
  $('#pn').innerHTML=`<h2>Meu pedido <button class="x" aria-label="Fechar">✕</button></h2>`+(items.length?items.map(p=>`<div class="it" data-id="${p.id}"><div class="in">${esc(p.n)}<small>${R(p.p)} cada</small></div><div class="st"><button data-a="-">−</button><b>${cart[p.id]}</b><button data-a="+">+</button></div></div>`).join(''):'<p class="sub">Seu pedido está vazio.</p>')+
  `<div style="margin:14px 0 4px">${lad(T.u)}</div><div class="hint" style="margin-bottom:6px">${T.u?hint(T.u):''}</div>
+ <h3 class="fd" style="color:var(--gr);margin:10px 0 2px">Seu cadastro</h3><label>Telefone / WhatsApp (com DDD)</label><input class="fld" id="ft" inputmode="tel" autocomplete="tel" value="${esc(co.tel)}" placeholder="(48) 99999-9999"><div id="lk">${lkHTML()}</div>
+ <label>Nome completo</label><input class="fld" id="fn" value="${esc(co.nome)}" placeholder="Nome e sobrenome" autocomplete="name">
  <div class="sg"><button class="${!ret?'on':''}" data-e="entrega">🚚 Entrega</button><button class="${ret?'on':''}" data-e="retirada">🏠 Retirada</button></div>
  ${ret?'<p class="sub" style="font-size:15px">Retirada em Armazém: segunda a sexta, 8h às 19h · Rua Antônio David Filet, 64, Centro.</p>':`<label>Cidade</label><select class="fld" id="fc">${Object.keys(GEO).map(c=>`<option ${c==co.cid?'selected':''}>${c}</option>`).join('')}</select><label>Bairro</label><select class="fld" id="fb">${bs.map(b=>`<option ${b==co.b?'selected':''}>${esc(b)}</option>`).join('')}</select><label>Rua, número e complemento</label><input class="fld" id="fe" value="${esc(co.end)}" placeholder="Ex.: Rua das Flores, 120, casa"><p class="sub" style="font-size:14px;margin:-4px 0 10px">${DIAS[co.cid]?'Entrega: '+DIAS[co.cid]+'. ':''}${FR[co.cid]===undefined?'Taxa de entrega a confirmar.':'Taxa: '+(T.u>=30?'grátis 🎉':R(FR[co.cid]))+'.'}</p>`}
- <label>Seu nome</label><input class="fld" id="fn" value="${esc(co.nome)}" placeholder="Nome completo" autocomplete="name"><label>Pagamento</label><div class="pay">${['Pix','Cartão','Dinheiro','Vale Sicoob'].map(m=>`<button class="${co.pay==m?'on':''}" data-p="${m}">${m}</button>`).join('')}</div>
+ <label>Pagamento</label><div class="pay">${['Pix','Cartão','Dinheiro','Vale Sicoob'].map(x=>`<button class="${co.pay==x?'on':''}" data-p="${x}">${x}</button>`).join('')}</div>
  <label>Observações (opcional)</label><input class="fld" id="fo" value="${esc(co.obs)}" placeholder="Ex.: sem cebola, entregar à tarde">
  <div class="sm"><div class="r"><span>Subtotal (${T.u})</span><b>${R(T.sub)}</b></div>${T.dv?`<div class="r in2"><span>Desconto ${T.pct}%</span><b>- ${R(T.dv)}</b></div>`:''}<div class="r"><span>${ret?'Retirada':'Frete'}</span><b>${ret?'sem taxa':f===null?'a confirmar':f?R(f):'grátis'}</b></div><div class="r tt"><span>Total</span><span>${R(T.sub-T.dv+(f||0))}</span></div></div>
- ${miss?`<div class="warn">${miss}</div>`:''}<button class="send" id="sd" ${miss?'disabled':''}>📲 Enviar pedido pelo WhatsApp</button><p class="sub" style="font-size:13px;text-align:center;margin:10px 0 0">Nossa equipe confirma o valor final e o pagamento pelo WhatsApp.</p>`}
+ <div id="wn">${m?`<div class="warn">${m}</div>`:''}</div><button class="send" id="sd" ${m?'disabled':''}>🛍️ Enviar meu pedido</button><p class="sub" style="font-size:13px;text-align:center;margin:10px 0 0">Seu pedido fica registrado e você confirma com a Lise pelo WhatsApp.</p>`;
+ if(fid){const e=document.getElementById(fid);if(e){e.focus();try{e.setSelectionRange(sel,sel)}catch(x){}}}}
+async function enviar(){const T=tot(),f=fre(T),ret=co.ent=='retirada',items=P.filter(p=>cart[p.id]).map(p=>({id:p.id,cod:p.cod,n:p.n,q:cart[p.id],p:p.p})),r2=v=>Math.round(v*100)/100,total=r2(T.sub-T.dv+(f||0)),b=$('#sd');b.disabled=true;b.textContent='Enviando…';let id=null;
+ try{if(sb){const {data,error}=await sb.rpc('web_criar_pedido',{p_nome:co.nome.trim(),p_tel:dg(co.tel),p_entrega:co.ent,p_cidade:ret?null:co.cid,p_bairro:ret?null:co.b,p_endereco:ret?null:co.end.trim(),p_pagamento:co.pay,p_obs:co.obs.trim()||null,p_itens:items,p_subtotal:r2(T.sub),p_desconto:r2(T.dv),p_frete:f,p_total:total,p_resumo:msg()});if(!error&&data&&data.ok)id=data.id}}catch(e){}
+ const text=msg(id);try{localStorage.setItem('lise_last',JSON.stringify({id,items}))}catch(e){}
+ const url='https://wa.me/'+WHATS+'?text='+encodeURIComponent(text);cart={};save();grid();upCart();repUI();me={st:'idle'};
+ $('#pn').innerHTML=`<div style="text-align:center;padding:14px 4px"><div style="font-size:56px;animation:pop .6s">${id?'🎉':'📲'}</div><h2 style="justify-content:center;margin:6px 0">${id?'Pedido nº '+id+' registrado!':'Quase lá!'}</h2><p class="sub" style="margin-bottom:16px">${id?'Falta só um passo: toque no botão abaixo para enviar o pedido para a Lise pelo WhatsApp e confirmar.':'Não conseguimos registrar online agora, mas você pode enviar o pedido pelo WhatsApp:'}</p><a class="send" href="${url}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none">📲 Enviar pelo WhatsApp</a><button class="b2" style="margin-top:12px;width:100%" data-novo="1">Fazer outro pedido</button></div>`}
 $('#pn').addEventListener('click',e=>{const b=e.target.closest('[data-e],[data-p]');if(b){if(b.dataset.e)co.ent=b.dataset.e;else co.pay=b.dataset.p;save();cartUI()}
- if(e.target.closest('#sd')){window.open('https://wa.me/'+WHATS+'?text='+encodeURIComponent(msg()),'_blank')}});
-$('#pn').addEventListener('input',e=>{const m={fe:'end',fn:'nome',fo:'obs'}[e.target.id];if(m){co[m]=e.target.value;save()}});
-$('#pn').addEventListener('change',e=>{if(e.target.id=='fc'){co.cid=e.target.value;co.b='';save();cartUI()}if(e.target.id=='fb'){co.b=e.target.value;save()}if(['fn','fe'].includes(e.target.id))cartUI()});
+ if(e.target.closest('#sd'))enviar();if(e.target.closest('[data-novo]')){closeCart();scrollTo({top:0,behavior:'smooth'})}});
+$('#pn').addEventListener('input',e=>{const id=e.target.id;if(id=='ft'){co.tel=fmtTel(e.target.value);e.target.value=co.tel;save();clearTimeout(lt);me={st:'idle'};if($('#lk'))$('#lk').innerHTML='';const d=dg(co.tel);if(d.length>=10&&d.length<=11)lt=setTimeout(()=>buscar(d),500)}
+ else{const m={fe:'end',fn:'nome',fo:'obs'}[id];if(m){co[m]=e.target.value;save();if(id=='fn')repUI()}}upMiss()});
+$('#pn').addEventListener('change',e=>{if(e.target.id=='fc'){co.cid=e.target.value;co.b='';save();cartUI()}if(e.target.id=='fb'){co.b=e.target.value;save()}});
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(x=>io.observe(x));
 let tk=false;addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{document.documentElement.style.setProperty('--sy',Math.min(scrollY,900));tk=false})}},{passive:true});
-grid();upCart();lastT=tier(tot().u);
+const U=new URLSearchParams(location.search);if(U.get('cat')&&CATS.some(c=>c[0]==U.get('cat'))){cat=U.get('cat');document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.k==cat))}
+if(U.get('add')&&P.some(p=>p.id==+U.get('add'))&&!cart[+U.get('add')]){cart[+U.get('add')]=1;save()}
+grid();upCart();lastT=tier(tot().u);repUI();if(U.get('cat')||U.get('add'))setTimeout(()=>$('#menu').scrollIntoView(),300);
 </script>
 </body>
 </html>

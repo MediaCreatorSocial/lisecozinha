@@ -1,7 +1,7 @@
 {
  "name": "Lise Cozinha",
  "short_name": "Lise Cozinha",
- "start_url": "./",
+ "start_url": "sistema.html",
  "scope": "./",
  "display": "standalone",
  "background_color": "#fefaf1",
