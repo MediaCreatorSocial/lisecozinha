@@ -1,7 +1,7 @@
 # Lise Cozinha: arquivos do site e do sistema
 
 ## O que é cada arquivo
-- `index.html`: página inicial pública (a Lise Cozinha, novidades, categorias, como pedir, entregas, dúvidas).
+- `index.html`: página inicial pública focada em venda (oferta, calculadora de economia, kits de 6/10/20/30, categorias, novidades, entrega e preços, dúvidas).
 - `cardapio.html`: loja. O cliente monta o pedido, se identifica pelo telefone (busca o cadastro e repete o pedido anterior) e o pedido fica salvo no banco antes de abrir o WhatsApp.
 - `questionario.html`: questionário de preferências alimentares (marmitas personalizadas).
 - `sistema.html`: o sistema da equipe (login). ATENÇÃO: ele mudou de `index.html` para `sistema.html`.
@@ -26,3 +26,10 @@ Menu ☰ > **Pedidos online**: chegam com aviso de novos. Abra o pedido para ver
 - Quem digita o telefone vê o nome, a cidade e o bairro salvos e pode repetir o último pedido. A rua e o número NÃO são devolvidos: o cliente digita de novo (o navegador dele lembra sozinho).
 - A busca é limitada (20 por hora por conexão) para ninguém varrer telefones. Os dados completos só aparecem para a equipe logada.
 - Os preços e pratos do cardápio ficam dentro do próprio arquivo. Se mudar um preço no sistema, o cardápio online ainda não muda sozinho.
+
+## Página de vendas e loja: o que vende
+- **Kits e calculadora** na página inicial: o cliente escolhe quantas marmitas quer, vê o preço e a economia e cai na loja já no "modo kit" (`cardapio.html?kit=10`), com barra de progresso e o botão "Misturar para mim".
+- **Na loja:** incentivo no carrinho ("adicione mais 2 e ganhe 5% OFF"), preço por marmita, aviso de pedido salvo para quem volta, repetir último pedido.
+- **Próxima rota de entrega** calculada pela data (segundas e quartas).
+- **Depoimentos:** em `index.html`, preencha `DEPOIMENTOS=[{nome:'Maria, Tubarão',texto:'...'}]` só com falas reais de clientes (com autorização). Sem isso, a seção não aparece.
+- **Busca no Google:** a página inicial já tem os dados do negócio (endereço, horário, cidades) para o Google. Crie e preencha o Perfil da Empresa no Google com as mesmas informações e fotos.
