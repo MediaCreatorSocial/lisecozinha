@@ -390,3 +390,6 @@ label{font-size:14px;color:var(--mut);font-weight:700}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .hero [data-enter],.rv,.card{opacity:1!important;transform:none!important}
 }
+
+/* Selo ATENÇÃO — foto/prato a confirmar com a Lise (catálogo de fotos 2026-12-07) */
+.att{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;background:var(--lime);color:var(--green-dark);font:700 11px/1.35 Sora,sans-serif;text-align:center;padding:7px 8px;border-radius:9px;transform:rotate(-1deg);box-shadow:0 2px 8px rgba(0,0,0,.18)}

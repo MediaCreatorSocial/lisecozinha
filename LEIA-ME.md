@@ -17,7 +17,7 @@
 
 ## Preencha dois dados
 - Em `index.html` e `cardapio.html`, no começo do script: `const WHATS=''` com o WhatsApp da Lise (55 + DDD + número, só números). Sem isso, o cliente escolhe para quem enviar a mensagem.
-- Em `index.html`: `INSTAGRAM=''` com o @ da Lise (sem o @). Ele ativa o botão "Seguir no Instagram".
+- Em `index.html`: `INSTAGRAM='lisecozinhafit'` — já preenchido (perfil confirmado: @lisecozinhafit). Ele alimenta o link do Instagram no rodapé.
 
 ## Pedidos do site no sistema
 Menu ☰ > **Pedidos online**: chegam com aviso de novos. Abra o pedido para ver tudo, falar com o cliente pelo WhatsApp, **confirmar e levar para a Cozinha** (vira pedido normal, com baixa de estoque) ou cancelar.

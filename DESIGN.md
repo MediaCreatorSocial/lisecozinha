@@ -135,3 +135,17 @@ Supabase (`web_buscar_cliente`, limite e `dica`); repetir último pedido
 foram só de **texto visível** (remoção de emojis da interface) e de
 **template** (ondinha, card destaque, `catHero`, foto do Porco, fotos das
 novidades) — nenhum fluxo foi alterado.
+
+## 8. Fotos novas (2026-12-07) — catálogo e selo ATENÇÃO
+
+- 60 fotos recebidas por WhatsApp (WA0038–WA0097) foram vistas uma a uma e
+  catalogadas em `CATALOGO-FOTOS.md` (+ página visual `catalogo-fotos.html`).
+- Fotos aplicadas: `img/prato-<código>.jpg` (ex.: `prato-06.jpg`, `prato-N1.jpg`),
+  corte 4:3 (900×675) — mesmo aspect-ratio dos cards (`.im`/`.cim` usam
+  `object-fit: cover`). Fotos antigas `p-01..p-14.jpg` e `hero-*.jpg` foram mantidas.
+- 26 pratos ganharam foto nova real (17 com confiança ALTA, 9 com MÉDIA).
+- Selo `.att` (lima `#E2DB56`, texto verde-escuro): aparece sobre o card de todo
+  prato cuja foto é incerta ou inexistente — 27 cards. Texto exato:
+  "ATENÇÃO — confirmar foto/prato com a Lise". Remover o selo é só tirar o
+  código do prato do objeto `ATENCAO` em `index.html` e `cardapio.html`.
+- WhatsApp da Lise preenchido nas 3 páginas públicas: `WHATS='554898591226'`.
