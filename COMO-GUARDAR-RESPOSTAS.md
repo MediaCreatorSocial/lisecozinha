@@ -44,14 +44,23 @@ estão dentro do arquivo, não dependem de nenhuma pasta.
   **Adicionar foto**: no iPhone abre “Tirar foto / Biblioteca de fotos”.
   Ela pode fotografar na hora ou escolher da galeria. A foto é comprimida
   no celular antes de guardar.
-- No final ela toca em **Enviar respostas**: abre o WhatsApp com um resumo
-  pronto, curto e legível, por exemplo:
+- No final ela toca em **Enviar respostas**: abre o compartilhamento do
+  celular (no iPhone, a tela de compartilhar). Ela escolhe o **WhatsApp** e
+  depois escolhe **o Lucas** na lista de conversas — o resumo pronto, curto
+  e legível, vai como mensagem dela na conversa de vocês, por exemplo:
   `CERTO: 12, 04… / TROCAR: 24 -> 23… / FOTOS NOVAS: 01…`
-- **Importante:** o resumo de texto do WhatsApp **não carrega as imagens**.
-  As fotos novas que ela adicionar ficam guardadas no botão
-  **Baixar respostas (.json)** — peça para ela baixar e te mandar esse
-  arquivo também, **e** mandar as fotos novas no chat do WhatsApp.
-  Com o `.json` você vê tudo: respostas + fotos embutidas.
+  (A página NÃO manda sozinha para um número fixo: ela mostra a tela de
+  compartilhar e a Lise escolhe para quem enviar. Se o compartilhamento
+  não aparecer, abre o WhatsApp sem contato definido e ela escolhe o Lucas.)
+- **As fotos novas vão junto:** o resumo de texto do WhatsApp **não
+  carrega as imagens**, mas logo depois dele aparece sozinha uma tela
+  "Só faltam as fotos!", com um botão só — **"Enviar as fotos no
+  WhatsApp"**. Ela toca e as fotos chegam no mesmo chat, na mesma ordem
+  da lista "FOTOS NOVAS" do resumo. Se o celular não deixar compartilhar
+  as fotos, aparece o plano B: cada foto com "Salvar no celular", e ela
+  manda as fotos no chat do jeito normal. O botão **Baixar respostas
+  (.json)** continua lá, só como reserva — com ele você vê tudo:
+  respostas + fotos embutidas.
 
 ### 4) O que você faz quando a resposta chegar
 1. Abra o `.json` (ou leia o resumo do WhatsApp).

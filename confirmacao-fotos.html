@@ -58,6 +58,9 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidde
 .upbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:14px;border:2px dashed var(--orange);background:#fff;color:var(--orange);font:700 16px Sora,sans-serif;cursor:pointer;text-align:center;padding:10px}
 .upbtn.has{border-style:solid;border-color:var(--green);color:var(--green-dk)}
 .prev{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-top:10px;display:block}
+.thumbs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.thumb img{margin-top:0}
+.thumb span{display:block;font-size:13px;font-weight:700;text-align:center;margin-top:4px}
 .note{background:var(--surface);border:1px solid var(--orange-bd);border-radius:14px;padding:12px 14px;font-size:14px;margin:12px 0}
 .note b{color:var(--green-dk)}
 .status{margin:12px 0;padding:12px 14px;border-radius:14px;background:#e7f3ea;color:var(--green-dk);font-weight:600;display:none}
@@ -76,7 +79,7 @@ footer{margin-top:26px;color:var(--mut);font-size:13px;text-align:center}
 <header>
 <h1>Confirmar as <b>fotos do cardápio</b></h1>
 <p class="sub">Oi! O site novo está quase pronto. Antes de publicar, confirma pra gente se cada foto é mesmo daquele prato. É rapidinho: só tocar em “Sim”, “Não” ou “Não sei”.</p>
-<div class="note"><b>Como funciona:</b> suas respostas ficam salvas neste celular — pode fechar e voltar depois. No final, toque em <b>Enviar respostas</b>: vai abrir o WhatsApp com o resumo pronto para o Lucas. <b>As fotos novas que você adicionar aqui também precisam ser mandadas no chat do WhatsApp</b>, porque o resumo de texto não carrega as imagens.</div>
+<div class="note"><b>Como funciona:</b> suas respostas ficam salvas neste celular — pode fechar e voltar depois. No final, toque em <b>Enviar respostas</b>: vai abrir o compartilhamento do celular — escolha o Lucas no WhatsApp para enviar o resumo. <b>As fotos novas que você adicionar aqui também precisam ser mandadas no chat do WhatsApp</b>, porque o resumo de texto não carrega as imagens.</div>
 <label for="nome">Seu nome (quem está confirmando)</label>
 <input type="text" id="nome" placeholder="Ex.: Lise" autocomplete="name">
 </header>
@@ -103,11 +106,12 @@ footer{margin-top:26px;color:var(--mut);font-size:13px;text-align:center}
 <button type="button" class="sec" id="btnClear">Recomeçar (apagar tudo)</button>
 </div>
 <div class="parts" id="sendParts"></div>
+<div id="photoShare"></div>
 <footer>Lise Cozinha · Marmitas sem glúten e sem lactose · Armazém/SC<br>Arquivo único — funciona sozinho ou publicado no site.</footer>
 </main>
 <script>
 
-const WHATS='554898591226';
+const WHATS=''; /* destino das respostas: NÃO é o número da Lise. Quem responde escolhe o Lucas no compartilhamento do celular (navigator.share / wa.me sem número). */
 /* Supabase OPCIONAL (deixe vazio = só WhatsApp + JSON, funciona hoje).
    Para ativar depois: copie SUPABASE_URL e a chave publishable de config.js. */
 const SUPABASE_URL='';
@@ -198,7 +202,7 @@ function buildSummary(){
   if(trocar.length)L.push('TROCAR: '+trocar.join('; '));
   if(nsei.length)L.push('NÃO SEI: '+nsei.join(', '));
   if(p.duvidas.length)L.push('DÚVIDAS: '+p.duvidas.map(d=>{if(d.id==='D5')return 'D5 = '+d.resposta; if(d.resposta==='sim')return d.id+' sim'; if(d.resposta==='nao')return d.id+' não -> '+(d.correto||'outro'); return d.id+' não sei';}).join('; '));
-  if(p.fotos.length)L.push('FOTOS NOVAS: '+p.fotos.map(f=>f.slot).join(', ')+' (fotos no arquivo .json — mandar também aqui no chat)');
+  if(p.fotos.length)L.push('FOTOS NOVAS: '+p.fotos.map(f=>f.slot).join(', '));
   p.fora.forEach(f=>{L.push((f.id==='macarrao'?'MACARRÃO: ':'PARMEGIANA: ')+(f.entra==='sim'?('entra — '+(f.nome||'')+(f.g?', '+f.g+'g':'')+(f.preco?', R$ '+f.preco:'')):'não entra'));});
   if(p.obs_geral)L.push('OBS: '+p.obs_geral);
   L.push('— enviado pelo questionário de confirmação');
@@ -208,6 +212,40 @@ function splitParts(text,max){const lines=text.split('\n'); const parts=[]; let 
   lines.forEach(l=>{if((cur+'\n'+l).length>max&&cur){parts.push(cur); cur=l;}else{cur=cur?cur+'\n'+l:l;}});
   if(cur)parts.push(cur); return parts;}
 function dataURLtoBlob(u){const b=u.split(','), m=b[0].match(/:(.*?);/)[1], bin=atob(b[1]); const a=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i); return new Blob([a],{type:m});}
+function photoFileNameOld(slot){return slot==='tilapia'?'tilapia-foto-nova.jpg':'prato-'+slot+'-foto-nova.jpg';}
+function photoTitleOld(slot){const m=MISSING.find(x=>x.slot===slot); return m?m.titulo:slot;}
+function showPhotoShare(fotos){
+  const box=$('#photoShare'); if(!box)return;
+  const n=fotos.length;
+  box.innerHTML='<h2><span class="n">✓</span> Só faltam as fotos!</h2>'
+    +'<p class="sub">Você mandou '+n+(n===1?' foto nova.':' fotos novas.')+' Agora envie as fotos para o Lucas, no mesmo lugar onde foi o resumo.</p>'
+    +'<div class="thumbs">'+fotos.map(f=>'<div class="thumb"><img class="prev" src="'+f.foto+'" alt="Foto nova: '+esc(photoTitleOld(f.slot))+'"><span>'+esc(photoTitleOld(f.slot))+'</span></div>').join('')+'</div>'
+    +'<div class="btns"><button type="button" class="big" id="btnPhotos">Enviar '+(n===1?'a foto':'as '+n+' fotos')+' no WhatsApp →</button></div>'
+    +'<div class="status" id="photoStatus"></div><div id="planB"></div>';
+  $('#btnPhotos').addEventListener('click',async()=>{
+    const st=$('#photoStatus'); st.className='status show';
+    const files=fotos.map(f=>new File([dataURLtoBlob(f.foto)],photoFileNameOld(f.slot),{type:'image/jpeg'}));
+    let shared=false;
+    try{
+      if(navigator.canShare && navigator.canShare({files})){ await navigator.share({files}); shared=true; }
+    }catch(e){
+      if(e && e.name==='AbortError'){ st.textContent='Você cancelou — sem problema. Toque no botão de novo quando quiser enviar as fotos.'; return; }
+      shared=false;
+    }
+    if(shared){ $('#btnPhotos').style.display='none'; st.textContent='Fotos enviadas! Muito obrigada! 🎉'; return; }
+    showPlanBOld(fotos);
+  });
+}
+function showPlanBOld(fotos){
+  const box=$('#planB');
+  box.innerHTML='<p class="sub"><b>Não deu para enviar as fotos por aqui.</b> Sem problema — faça assim:<br>1. Toque em <b>Salvar no celular</b> em cada foto.<br>2. Depois manda as fotos aqui na conversa do WhatsApp, do jeito que você já manda foto normalmente.</p>'
+    +'<div class="thumbs">'+fotos.map(f=>'<div class="thumb"><img class="prev" src="'+f.foto+'" alt="Foto nova: '+esc(photoTitleOld(f.slot))+'"><span>'+esc(photoTitleOld(f.slot))+'</span><button type="button" data-save="'+esc(f.slot)+'">Salvar no celular</button></div>').join('')+'</div>';
+  box.querySelectorAll('[data-save]').forEach(b=>b.addEventListener('click',()=>{
+    const f=fotos.find(x=>x.slot===b.getAttribute('data-save')); if(!f)return;
+    const a=document.createElement('a'); a.href=f.foto; a.download=photoFileNameOld(f.slot); a.click();
+    b.textContent='Salva no celular ✓';
+  }));
+}
 async function trySupabase(payload){
   if(!SUPABASE_URL||!SUPABASE_ANON_KEY)return {ok:false,reason:'não configurado'};
   try{
@@ -259,17 +297,26 @@ document.addEventListener('DOMContentLoaded',()=>{
     const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='respostas-confirmacao-fotos.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);
   });
   $('#btnClear').addEventListener('click',()=>{if(!confirm('Apagar todas as respostas e recomeçar?'))return; try{localStorage.removeItem(KEY);}catch(e){} state=fresh(); $('#nome').value=''; $('#obs').value=''; render1(); render2(); render3(); updateProgress();});
+  async function shareWhatsApp(text){
+    if(navigator.share){ try{ await navigator.share({text:text}); return 'share'; }catch(e){ if(e && e.name==='AbortError') return 'cancelado'; } }
+    window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+    return 'wa';
+  }
   $('#btnSend').addEventListener('click',async()=>{
     const payload=buildPayload();
     if(!payload.pratos.length&&!payload.duvidas.length&&!payload.fotos.length&&!payload.fora.length){alert('Responda pelo menos um prato antes de enviar.'); return;}
-    const st=$('#status'); st.className='status show'; st.textContent='Enviando… abrindo o WhatsApp com o resumo.';
+    const st=$('#status'); st.className='status show'; st.textContent='Enviando… abrindo o compartilhamento — escolha o Lucas no WhatsApp.';
     const sb=await trySupabase(payload);
     if(sb.ok)st.textContent='Também salvo no banco ✓ Abrindo o WhatsApp com o resumo…';
     const text=buildSummary(); const parts=splitParts(text,3500);
-    window.open('https://wa.me/'+WHATS+'?text='+encodeURIComponent(parts[0]),'_blank');
+    await shareWhatsApp(parts[0]);
     const box=$('#sendParts'); box.innerHTML='';
-    parts.slice(1).forEach((pt,i)=>{const btn=document.createElement('button'); btn.type='button'; btn.className='show'; btn.textContent='Enviar parte '+(i+2)+' de '+parts.length+' no WhatsApp'; btn.addEventListener('click',()=>window.open('https://wa.me/'+WHATS+'?text='+encodeURIComponent(pt),'_blank')); box.appendChild(btn);});
-    st.textContent=(sb.ok?'Também salvo no banco ✓ ':'')+'Resumo enviado para o WhatsApp (parte 1 de '+parts.length+').'+(parts.length>1?' Toque nos botões abaixo para mandar o restante.':'')+' Lembrete: as fotos novas que você adicionou estão no arquivo .json — mande elas também aqui no chat do WhatsApp.';
+    parts.slice(1).forEach((pt,i)=>{const btn=document.createElement('button'); btn.type='button'; btn.className='show'; btn.textContent='Enviar parte '+(i+2)+' de '+parts.length+' no WhatsApp'; btn.addEventListener('click',()=>shareWhatsApp(pt)); box.appendChild(btn);});
+    if(payload.fotos.length){
+      const fotos=payload.fotos.map(f=>({slot:f.slot,foto:state.p3[f.slot]&&state.p3[f.slot].foto})).filter(x=>x.foto);
+      if(fotos.length) showPhotoShare(fotos);
+    }
+    st.textContent=(sb.ok?'Também salvo no banco ✓ ':'')+'Escolha o Lucas no WhatsApp para enviar o resumo (parte 1 de '+parts.length+').'+(parts.length>1?' Toque nos botões abaixo para mandar o restante.':'')+(payload.fotos.length?' Depois, use o botão de enviar as fotos novas aqui embaixo.':'');
   });
 });
 
