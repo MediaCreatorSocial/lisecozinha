@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /sistema.html
+
+Sitemap: https://lisecozinha.lucas-etvs.workers.dev/sitemap.xml
