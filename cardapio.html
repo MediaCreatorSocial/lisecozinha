@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cardápio de marmitas fit | Lise Cozinha Fit</title>
+<meta name="description" content="Cardápio de marmitas saudáveis sem glúten e sem lactose da Lise Cozinha Fit. Entrega em Armazém, Gravatal, Tubarão e região. Monte seu pedido!">
+<meta name="keywords" content="cardápio marmita fit, marmita saudável Armazém, marmita sem glúten Gravatal, comida fit Tubarão, Lise Cozinha Fit">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://lisecozinha.lucas-etvs.workers.dev/cardapio.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lise Cozinha Fit">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Cardápio de marmitas fit | Lise Cozinha Fit">
+<meta property="og:description" content="Cardápio de marmitas saudáveis sem glúten e sem lactose da Lise Cozinha Fit. Entrega em Armazém, Gravatal, Tubarão e região. Monte seu pedido!">
+<meta property="og:url" content="https://lisecozinha.lucas-etvs.workers.dev/cardapio.html">
+<meta property="og:image" content="https://lisecozinha.lucas-etvs.workers.dev/img/hero-1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cardápio de marmitas fit | Lise Cozinha Fit">
+<meta name="twitter:description" content="Cardápio de marmitas saudáveis sem glúten e sem lactose da Lise Cozinha Fit. Entrega em Armazém, Gravatal, Tubarão e região. Monte seu pedido!">
+<meta name="twitter:image" content="https://lisecozinha.lucas-etvs.workers.dev/img/hero-1.jpg">
+<meta name="theme-color" content="#f06838">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Menu", "name": "Cardápio Lise Cozinha Fit", "url": "https://lisecozinha.lucas-etvs.workers.dev/cardapio.html", "inLanguage": "pt-BR", "provider": {"@type": "FoodEstablishment", "name": "Lise Cozinha Fit", "url": "https://lisecozinha.lucas-etvs.workers.dev/", "areaServed": [{"@type": "City", "name": "Armazém"}, {"@type": "City", "name": "Gravatal"}, {"@type": "City", "name": "Tubarão"}, {"@type": "City", "name": "Braço do Norte"}, {"@type": "City", "name": "São Ludgero"}, {"@type": "City", "name": "São Martinho"}]}}</script>
+<link rel="stylesheet" href="styles.css?v=22">
+<link rel="stylesheet" href="roleta.css?v=3">
+</head>
+<body class="page-cardapio">
+<header><div class="wrap hb"><a href="index.html"><img src="logo.png" alt="Lise Cozinha"></a><nav class="nav"><a href="index.html">Início</a><a href="#menu">Cardápio</a><a href="#entrega">Entregas</a><a href="questionario.html">Personalizar</a></nav><button id="hc" aria-label="Abrir pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg> <span>Pedido</span> <b id="hn">0</b></button></div><nav class="mnav" aria-label="Seções"><a href="index.html">Início</a><a href="#sobremesas">Sobremesas</a><a href="#entrega">Entregas</a><a href="questionario.html">Personalizar</a></nav></header>
+<section class="intro" id="top"><div class="wrap"><a class="back" href="index.html">← Voltar ao início</a><h1>Monte seu <em>pedido</em></h1><p class="sub">Escolha as marmitas, veja o desconto crescer e finalize em poucos toques.</p><p class="payseals" aria-label="Formas de pagamento aceitas"><span class="payseals-lab">Aceitamos</span><span>Pix</span><span>Cartão</span><span>Vale Alimentação Sicoob</span><span>Dinheiro</span></p><div class="seals" aria-label="Sem glúten e sem lactose"><span class="seal seal-orange">Sem<br>lactose</span><span class="seal seal-green">Sem<br>glúten</span><span class="seal-note">Todos os pratos são sem glúten e sem lactose</span></div><button class="qzb" id="qzOpen" type="button"><span class="qz-emo" aria-hidden="true">🤔</span><span class="qz-tx"><b>Não sabe o que pedir?</b><small>Responde rapidinho que a gente monta um kit com a sua cara.</small></span><span class="qz-go">Fazer o quiz</span></button><div id="roletaConvite"><div class="lr-convite"><span class="lr-pill">PRIMEIRO PEDIDO</span><h3>Gire a roleta e ganhe um desconto 🎡</h3><p>Todo giro ganha um prêmio: até 15% OFF, R$ 5 OFF ou frete grátis. E o melhor: soma com o desconto do kit.</p><a class="lr-cta" href="#menu" style="text-decoration:none">Quero girar</a><span class="lr-mini">1 giro por pessoa · cupom vale por 7 dias</span></div></div><div id="rep"></div><div id="kitb"></div><div id="lad0"></div><div class="hint" id="hint0"></div></div></section>
+<main class="wrap">
+
+<section class="sec" id="menu"><h2 class="rv">Cardápio</h2><p class="sub rv">41 opções para você escolher. Toque para adicionar ao pedido.</p></section>
+<div class="ctiles" id="cats" role="tablist" aria-label="Categorias do cardápio"></div>
+<div id="catHero" class="cat-hero" aria-live="polite"></div>
+<div class="tb"><input id="q" type="search" placeholder="Buscar prato ou número" autocomplete="off"></div>
+<div class="grid" id="grid"></div>
+
+<section class="sec" id="sobremesas"><h2 class="rv">Sobremesas em copo</h2><p class="sub rv">Novidade da Lise: copinhos de 170 g, zero açúcar, sem glúten e sem lactose. Perfeitos para acompanhar o kit ou matar a vontade de doce.</p><div class="sob-grid" id="sobGrid"></div><p class="sob-note">Peça a sua junto com as marmitas pelo WhatsApp: toque no sabor que você quer e a gente confirma o valor e a disponibilidade na conversa.</p></section>
+
+<section class="sec" id="entrega"><h2 class="rv">Retirada e entregas</h2><p class="sub rv">Pedido mínimo de 6 unidades para entrega.</p>
+<div class="g4"><div class="box rv"><h3>Retirada em Armazém</h3><p>De segunda a sexta, das 8h às 19h.</p><p><b>Rua Principal Antonio David Fileti, 64, Centro.</b></p></div><div class="box rv" style="--d:1"><h3>Entrega em Armazém</h3><p>Realizada conforme a rota da semana.</p><div class="row"><span>Taxa</span><b>R$ 3,00</b></div></div><div class="box rv" style="--d:2"><h3>Entrega na região</h3><div id="fl"><div class="row"><span>Gravatal<small>segundas e quartas</small></span><b>R$ 10,00</b></div><div class="row"><span>Braço do Norte<small>segundas e quartas</small></span><b>R$ 15,00</b></div><div class="row"><span>São Ludgero<small>segundas e quartas</small></span><b>R$ 15,00</b></div><div class="row"><span>Tubarão<small>segundas e quartas</small></span><b>R$ 15,00</b></div><div class="row"><span>São Martinho<small>segundas e quartas</small></span><b>R$ 15,00</b></div><div class="row"><span>Capivari de Baixo, Orleans e Pedras Grandes</span><b>a confirmar</b></div></div><p style="font-size:13px;color:var(--mut);margin-top:6px">Rotas às segundas e quartas. Capivari de Baixo, Orleans e Pedras Grandes: frete a confirmar pelo WhatsApp. Frete grátis a partir de 30 marmitas.</p></div></div></section>
+
+</main>
+<div class="wrap"><p class="cons-strip">❄️ Marmitas congeladas, até <b>90 dias no freezer</b> · ♨️ no micro-ondas: <b>5 a 7 min</b> congelada, <b>2 min</b> refrigerada · depois de aberta, consuma em até <b>1 dia</b> na geladeira.</p></div>
+<footer><div class="wrap fgrid"><div class="fcol"><img src="logo-branca.png" alt="Lise Cozinha"><p>Comida saudável entregue na sua porta.</p><span class="fseal">Sem glúten e sem lactose</span></div><div class="fcol"><h3>Entregas</h3><p>Rotas às segundas e quartas para Armazém, Gravatal, Tubarão, Braço do Norte, São Ludgero e São Martinho. Capivari de Baixo, Orleans e Pedras Grandes: consulte.</p><p>Retirada: Rua Principal Antonio David Fileti, 64, Centro, Armazém · segunda a sexta, 8h às 19h.</p></div><div class="fcol"><h3>Links</h3><nav class="flinks"><a href="index.html">Início</a><a href="cardapio.html">Cardápio</a><a href="cardapio.html#sobremesas">Sobremesas</a><a href="questionario.html">Marmitas personalizadas</a><a href="https://instagram.com/lisecozinhafit" target="_blank" rel="noopener">Instagram @lisecozinhafit</a><a href="https://wa.me/554898591226" target="_blank" rel="noopener">WhatsApp</a><a href="sistema.html" class="feq">Área da equipe</a></nav></div></div><div class="wrap flegal">LISE COZINHA &amp; COMÉRCIO · CNPJ 43.241.054/0001-51 · Rua Principal Antonio David Fileti, 64, Centro, Armazém/SC · CEP 88740-000 · Atendimento ao cliente: (48) 99859-1226</div></footer>
+<div id="cb" role="button" tabindex="0"><div class="l"><b id="cbn"></b><small id="cbh"></small><div class="cbp"><i id="cbf"></i></div></div><div class="t" id="cbt"></div><span class="cb-go">Ver pedido</span></div>
+<div id="sh"><div class="bg"></div><div class="pn" id="pn"></div></div>
+<div id="qz" role="dialog" aria-modal="true" aria-label="Quiz: não sabe o que pedir?"><div class="qz-bg"></div><div class="qz-pn" id="qzPn"></div></div>
+<div id="nutri" role="dialog" aria-modal="true" aria-label="Tabela nutricional"><div class="nt-bg"></div><div class="nt-pn" id="nutriPn"></div></div>
+<script src="roleta.js?v=3"></script>
+<script>
+/* Número do WhatsApp da Lise que recebe os pedidos (55 + DDD + número, só números). Ex.: '5548999999999'. */
+const WHATS='554898591226';
+/* FORA DE ESTOQUE desde 08/12/2026 (lista escrita da Lise) — pausados: nao aparecem no cardapio nem podem ser pedidos.
+   Para reativar um prato: copie o objeto dele de volta para dentro do array P (na ordem do id) e retire-o daqui. Nao apague este bloco: ele e o registro do que saiu de linha. */
+/* PAUSADOS: [{"id":14,"cod":"14","n":"Caldo de aipim com frango e couve","cat":"Frango","w":450,"p":22},{"id":22,"cod":"22","n":"Carne moída com cenoura, arroz branco com brócolis e batata doce assada","cat":"Carne","w":300,"p":24.9},{"id":23,"cod":"23","n":"Creme de abóbora com carne de panela desfiada","cat":"Carne","w":450,"p":23},{"id":24,"cod":"24","n":"Caldo de aipim com carne desfiada e bacon","cat":"Carne","w":450,"p":23},{"id":25,"cod":"25","n":"Panqueca de carne 150g de proteína","cat":"Carne","w":350,"p":25.9},{"id":40,"cod":"N9","n":"Frango com cúrcuma milho e purê de batata baroa","cat":"Frango","w":0,"p":23.9,"nov":1}] */
+const P=[{"id":1,"cod":"01","n":"Frango desfiado","cat":"Frango","w":120,"p":22.9},{"id":2,"cod":"02","n":"Estrogonofe fit de frango, arroz branco e batata rústica","cat":"Frango","w":300,"p":23.9},{"id":3,"cod":"03","n":"Panqueca fit de frango","cat":"Frango","w":300,"p":23.9},{"id":4,"cod":"04","n":"Frango grelhado, arroz branco com cúrcuma e feijão","cat":"Frango","w":300,"p":23.9},{"id":5,"cod":"05","n":"Escondidinho de batata inglesa com frango","cat":"Frango","w":300,"p":23.9},{"id":6,"cod":"06","n":"Frango desfiado, purê de aipim e legumes","cat":"Frango","w":300,"p":23.9},{"id":7,"cod":"07","n":"Escondidinho de aipim com frango","cat":"Frango","w":300,"p":23.9},{"id":8,"cod":"08","n":"Frango desfiado com batata doce","cat":"Frango","w":300,"p":23.9},{"id":9,"cod":"09","n":"Almôndega de frango à bolonhesa e macarrão sem glúten","cat":"Frango","w":300,"p":28.9},{"id":10,"cod":"10","n":"Sobrecoxa ao molho de laranja assada e purê de batata inglesa","cat":"Frango","w":300,"p":23.9},{"id":11,"cod":"11","n":"Frango desfiado, arroz primavera e creme de milho","cat":"Frango","w":300,"p":23.9},{"id":12,"cod":"12","n":"Risoto de frango com alho poró","cat":"Frango","w":300,"p":23.9},{"id":13,"cod":"13","n":"Sopa de frango com legumes","cat":"Frango","w":450,"p":22},{"id":15,"cod":"15","n":"Caldo de aipim com frango, calabresa e bacon","cat":"Frango","w":450,"p":23},{"id":16,"cod":"16","n":"Escondidinho de batata baroa com carne de panela desfiada","cat":"Carne","w":300,"p":24.9},{"id":17,"cod":"17","n":"Escondidinho de abóbora com carne moída","cat":"Carne","w":300,"p":24.9},{"id":18,"cod":"18","n":"Macarrão sem glúten à bolonhesa","cat":"Carne","w":300,"p":24.9},{"id":19,"cod":"19","n":"Carne de panela com legumes e arroz integral","cat":"Carne","w":300,"p":24.9},{"id":20,"cod":"20","n":"Carne moída, arroz branco e feijão","cat":"Carne","w":300,"p":24.9},{"id":21,"cod":"21","n":"Carne de panela desfiada, abóbora ensopada e couve refogada","cat":"Carne","w":300,"p":24.9},{"id":26,"cod":"27","n":"Filé de tilápia grelhado, arroz, feijão e abóbora ensopada","cat":"Peixe","w":300,"p":32.9},{"id":27,"cod":"28","n":"Filé mignon suíno grelhado com cebola caramelizada e purê de batata inglesa","cat":"Porco","w":300,"p":24.9},{"id":28,"cod":"29","n":"Creme de batata com alho poró, calabresa e bacon","cat":"Porco","w":450,"p":22},{"id":29,"cod":"30","n":"Minestra com calabresa e bacon","cat":"Porco","w":450,"p":23},{"id":30,"cod":"31","n":"Feijoada fit arroz e couve mineira (170 g de feijoada)","cat":"Porco","w":300,"p":25.9},{"id":31,"cod":"32","n":"Canja de filé de sobrecoxa","cat":"Porco","w":450,"p":22},{"id":32,"cod":"N1","n":"Almôndega de carne com molho purê de aipim","cat":"Carne","w":0,"p":28.9,"nov":1},{"id":33,"cod":"N2","n":"Escondidinho de aipim com carne moída","cat":"Carne","w":0,"p":24.9,"nov":1},{"id":34,"cod":"N3","n":"Risoto de abóbora cabotia carne de panela desfiada","cat":"Carne","w":0,"p":28.9,"nov":1},{"id":35,"cod":"N4","n":"Carne em tiras arroz cremoso de abóbora cabotia","cat":"Carne","w":0,"p":28.9,"nov":1},{"id":36,"cod":"N5","n":"Panqueca de carne de panela desfiada","cat":"Carne","w":0,"p":28.9,"nov":1},{"id":38,"cod":"N7","n":"Sobrecoxa ao molho arroz e feijão vermelho","cat":"Frango","w":0,"p":24.9,"nov":1},{"id":39,"cod":"N8","n":"Fricassê de frango e arroz","cat":"Frango","w":0,"p":23.9,"nov":1},{"id":41,"cod":"N10","n":"Panqueca de carne moída com 150g de proteína","cat":"Carne","w":0,"p":28.9,"nov":1},{"id":42,"cod":"N11","n":"Escondidinho de aipim com carne de panela","cat":"Carne","w":0,"p":28.9,"nov":1},{"id":43,"cod":"N12","n":"Frango xadrez","cat":"Frango","w":0,"p":23.9,"nov":1},{"id":45,"cod":"N14","n":"Frango à parmegiana","cat":"Frango","w":0,"p":32.5,"nov":1},{"id":46,"cod":"N15","n":"Penne ao molho bechamel","cat":"Massas","w":0,"p":26.9,"nov":1},{"id":47,"cod":"N16","n":"Lasanha de frango","cat":"Frango","w":0,"p":32.9,"nov":1},{"id":48,"cod":"N17","n":"Nhoque","cat":"Massas","w":0,"p":28.9,"nov":1},{"id":49,"cod":"N18","n":"Carne desfiada com purê de batata","cat":"Carne","w":0,"p":24.9,"nov":1}];
+const IMG={"06": "img/prato-06.jpg","07": "img/prato-07.jpg","16": "img/p-03.jpg","17": "img/prato-17.jpg","21": "img/prato-21.jpg","03": "img/prato-03.jpg","25": "img/p-07.jpg","14": "img/p-08.jpg","23": "img/p-09.jpg","13": "img/p-10.jpg","29": "img/p-11.jpg","27": "img/p-12.jpg","N1": "img/prato-N1.jpg","N3": "img/prato-N3.jpg","N4": "img/prato-N4.jpg","N5": "img/p-07.jpg","N7": "img/prato-N7.jpg","N8": "img/p-06.jpg","N9": "img/prato-N9.jpg","N10": "img/p-07.jpg","N12": "img/prato-N12.jpg","02": "img/prato-02.jpg","04": "img/prato-04.jpg","08": "img/prato-08.jpg","09": "img/prato-09.jpg","11": "img/prato-11.jpg","12": "img/prato-12.jpg","18": "img/prato-18.jpg","19": "img/prato-19.jpg","22": "img/prato-22.jpg","24": "img/prato-24.jpg","28": "img/prato-28.jpg","31": "img/prato-31.jpg","32": "img/prato-32.jpg","N14": "img/prato-N14.jpg","01": "img/prato-01.jpg","10": "img/prato-10.jpg","20": "img/prato-20.jpg","30": "img/prato-30.jpg","15": "img/prato-15.jpg","05": "img/prato-05.jpg"};
+const ATENCAO={"N2":1,"N11":1,"N15":1,"N16":1,"N17":1,"N18":1};
+/* TABELA NUTRICIONAL — dados da planilha de rotulagem da Lise
+   (valores oficiais por 100 g) convertidos para a marmita vendida no site:
+   total = valor por 100 g x peso do site/100. Todos os pratos preenchidos pesam
+   300 g no site, ou seja, x3 (kcal e sódio arredondados; macros com 1 casa).
+   Só entraram casamentos seguros de nome; prato sem entrada não mostra linha
+   nem botão — nunca inventar número. Informação breve e pública, SEM receita
+   nem quantidade de ingrediente: só os totais da marmita pronta.
+   Formato: "04":{kcal,prot,carb,gord,fibra,sodio} (prot/carb/gord/fibra em g;
+   sodio em mg; campo que faltar simplesmente não aparece).
+   Fora por enquanto (confirmar com a Lise): 02 (valores idênticos aos do
+   escondidinho na planilha, provável cópia), panqueca de carne (N5 ou N10?),
+   almôndega com espaguete (planilha diz carne numa aba e frango noutra),
+   11 (planilha diz queijo, site diz creme de milho) e N8/N11/N14 (peso no
+   site ainda não confirmado). A planilha também traz o prato pausado 22.
+   Por que no HTML agora: o cardápio público ainda é estático (P/IMG/ATENCAO
+   vivem na página) e nutrição muda pouco. Quando o sistema integrar
+   estoque/cardápio (MELHORIAS-SISTEMA.md, Fase 2), este objeto vira coluna/
+   tabela no Supabase (ex.: pratos_web.nutri jsonb) e a página passa a ler
+   de lá, com este objeto como reserva. */
+const NUTRI={"03":{kcal:555,prot:51,carb:45,gord:18.6,fibra:1.8,sodio:873},"05":{kcal:450,prot:48,carb:33,gord:13.2,fibra:3.3,sodio:1344},"08":{kcal:447,prot:48,carb:45,gord:6.9,fibra:7.2,sodio:903},"16":{kcal:468,prot:45,carb:36,gord:12.9,fibra:3.6,sodio:1029},"17":{kcal:327,prot:36,carb:16.8,gord:12,fibra:3.9,sodio:816},"20":{kcal:327,prot:29.7,carb:30,gord:6.9,fibra:3,sodio:759},"19":{kcal:477,prot:26.7,carb:72,gord:6.3,fibra:7.2,sodio:759},"07":{kcal:342,prot:33,carb:30,gord:9.3,fibra:2.1,sodio:891},"04":{kcal:330,prot:42,carb:19.8,gord:8.1,fibra:3,sodio:1050},"31":{kcal:336,prot:22.2,carb:27.9,gord:14.4,fibra:3.3,sodio:1371}}; /* foto/prato a confirmar com a Lise — ver ATUALIZACAO-ESTOQUE.md */ /* foto/prato a confirmar com a Lise — ver CATALOGO-FOTOS.md */
+
+const GEO={'Gravatal':['Green Park Residence','Jardim Mariana','Centro'],'Armazém':['Santa Terezinha','Bom Jesus','Centro','São Francisco','Vila Medianeira','Nossa Senhora Aparecida'],'Tubarão':['Vila Esperança','São Bernardo','São João','Humaitá','Morrotes','Dehon','Revoredo','Bom Pastor'],'Capivari de Baixo':['Alvorada','Bandeirantes','Caçador','Cachoeirinha','Centro','Ilhotinha','Santo André','Vila Flor'],'Braço do Norte':['Centro','Corujas','Lado da União','Pinheiral','Rio Bonito','São Basílio','São José','São Maurício'],'São Ludgero':['Bela Vista','Centro','Encosta do Sol','Evolução','Nossa Senhora Aparecida','Parque das Acácias','Santo Antônio'],'Orleans':['Alto Paraná','Barracão','Barro Vermelho','Centro','Pindotiba','Brusque do Sul','Aires Rodrigues'],'Pedras Grandes':['Azambuja','Balneário São Pedro','Cachoeira Feia','Canela Grande','Encruzilhada','Ilhota','Pedrinhas'],'São Martinho':['Centro','Vargem do Cedro']};
+const FR={'Gravatal':10,'Armazém':3,'Tubarão':15,'Braço do Norte':15,'São Ludgero':15,'São Martinho':15};
+const DIAS={'Gravatal':'segundas e quartas','Armazém':'conforme a rota da semana','Tubarão':'segundas e quartas','Braço do Norte':'segundas e quartas','São Ludgero':'segundas e quartas','São Martinho':'segundas e quartas'};
+const $=s=>document.querySelector(s),R=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;const WAVE='<svg class="wave" viewBox="0 0 60 6" preserveAspectRatio="none" aria-hidden="true"><path d="M0 3q7.5-3 15 0t15 0 15 0 15 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const tier=n=>n>=30?10:n>=20?8:n>=10?5:n>=6?3:0,esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+let cart={},co={ent:'',cid:'',b:'',end:'',nome:'',tel:'',pay:'',obs:'',loc:null},cat='todos',q='',lastT=0,ckStep=1,ckErr='',locMsg='';
+try{cart=JSON.parse(localStorage.getItem('lise_cart')||'{}');Object.keys(cart).forEach(id=>{if(!P.some(p=>p.id==id))delete cart[id]});co=Object.assign(co,JSON.parse(localStorage.getItem('lise_co')||'{}'));if(!co.v2){co.ent='';co.cid='';co.b='';co.pay='';co.v2=1}}catch(e){}
+const save=()=>{try{localStorage.setItem('lise_cart',JSON.stringify(cart));localStorage.setItem('lise_co',JSON.stringify(co))}catch(e){}};
+/* Sobremesa não é marmita: não conta para desconto de kit, frete grátis nem
+   mínimos (u = só marmitas; dv incide só no subtotal das marmitas).
+   Quando o preço das sobremesas chegar, elas entram em P com cat:'Sobremesas'
+   e esta trava já as exclui da contagem — ver SOBREMESAS abaixo. */
+function tot(){let u=0,sub=0,subM=0;P.forEach(p=>{const n=cart[p.id]||0;sub+=n*p.p;if(p.cat!='Sobremesas'){u+=n;subM+=n*p.p}});const pct=tier(u),dv=Math.round(subM*pct)/100;return{u,sub,subM,pct,dv}}
+const r2=v=>Math.round(v*100)/100;
+let cupom=window.LiseRoleta?LiseRoleta.getCupom():null,cupomIgnorado=false,avisoPedido='';
+let roletaInfo={disponivel:null,jaGirou:false,temPedido:false};
+if(cupom&&cupom.telefone&&!String(co.tel||'').replace(/\D/g,''))co.tel=cupom.telefone;
+function baseFrete(T){if(co.ent=='retirada'||T.u>=30)return 0;return FR[co.cid]===undefined?null:FR[co.cid]}
+function cupomCalc(T,f){
+ if(!cupom)return{estado:'sem',aplicado:false,valor:0,freteValor:0,motivo:''};
+ if(cupom.usado)return{estado:'usado',aplicado:false,valor:0,freteValor:0,motivo:'Este cupom da roleta já foi usado.'};
+ if(cupom.vencido||(cupom.expira_em&&new Date(cupom.expira_em)<=new Date()))return{estado:'vencido',aplicado:false,valor:0,freteValor:0,motivo:'Este cupom da roleta venceu (valia por 7 dias).'};
+ const tel=telNorm(co.tel);
+ if(tel.length>=10&&cupom.telefone&&tel!==cupom.telefone)return{estado:'telefone',aplicado:false,valor:0,freteValor:0,motivo:'Este cupom é de outro telefone. Use o mesmo WhatsApp do giro para aplicar o desconto.'};
+ if(T.u<(cupom.minimo_unidades||0))return{estado:'minimo',aplicado:false,valor:0,freteValor:0,motivo:`Seu cupom ${cupom.titulo} vale a partir de ${cupom.minimo_unidades} marmitas — faltam ${cupom.minimo_unidades-T.u}.`};
+ if(T.sub<(cupom.minimo_valor||0))return{estado:'minimo',aplicado:false,valor:0,freteValor:0,motivo:`Seu cupom ${cupom.titulo} vale em pedidos a partir de ${R(cupom.minimo_valor)} — faltam ${R(cupom.minimo_valor-T.sub)} em marmitas.`};
+ if(cupom.frete_gratis){
+  if(co.ent=='retirada')return{estado:'sem_beneficio',aplicado:false,valor:0,freteValor:0,motivo:'Seu cupom é de frete grátis para entrega. Na retirada ele não é usado.'};
+  if(f===0)return{estado:'sem_beneficio',aplicado:false,valor:0,freteValor:0,motivo:'O frete já está grátis neste pedido, então o cupom não precisa ser usado agora.'};
+  return{estado:'aplicado',aplicado:true,valor:0,freteValor:f||0,motivo:''};
+ }
+ let valor=cupom.percentual>0?Math.min(cupom.teto==null?Infinity:cupom.teto,Math.round((T.sub-T.dv)*cupom.percentual)/100):Math.min(cupom.valor_fixo||0,T.sub-T.dv);
+ valor=r2(Math.max(0,valor));
+ return{estado:valor>0?'aplicado':'sem_beneficio',aplicado:valor>0,valor,freteValor:0,motivo:valor>0?'':'Este cupom não gera desconto neste pedido.'};
+}
+function preco(T){const f0=baseFrete(T),c=cupomCalc(T,f0),usar=!!(cupom&&c.aplicado&&!cupomIgnorado),cupomValor=usar?c.valor:0,f=usar&&cupom.frete_gratis?0:f0;return{f0,f,c,usar,cupomValor,merc:r2(T.sub-T.dv-cupomValor),total:r2(T.sub-T.dv-cupomValor+(f||0))}}
+function fre(T){return preco(T).f}
+function abrirRoleta(){if(!window.LiseRoleta)return;LiseRoleta.abrir({telefone:telNorm(co.tel),clienteAntigo:roletaInfo.temPedido,onCupom:c=>{cupom=c;cupomIgnorado=false;avisoPedido='';if(c.telefone&&telNorm(co.tel)!==c.telefone){co.tel=fmtTel(c.telefone);save()}roletaUI();upCart();repUI()},onUsar:()=>{roletaUI();upCart();repUI();if(tot().u)openCart();else document.querySelector('#menu').scrollIntoView({behavior:'smooth'})}})}
+function roletaUI(){const el=$('#roletaConvite');if(!el||!window.LiseRoleta)return;LiseRoleta.montarConvite(el,{telefone:telNorm(co.tel),clienteAntigo:roletaInfo.temPedido,onCupom:c=>{cupom=c;cupomIgnorado=false;roletaUI();upCart();repUI()},onUsar:()=>{if(tot().u)openCart();else document.querySelector('#menu').scrollIntoView({behavior:'smooth'})}})}
+window.addEventListener('lise:roleta-cupom',e=>{cupom=e.detail;cupomIgnorado=false;avisoPedido='';if(cupom&&cupom.telefone&&dg(co.tel)!==cupom.telefone){co.tel=fmtTel(cupom.telefone);save()}roletaUI();upCart();repUI();if($('#sh').classList.contains('on'))cartUI()});
+function lad(u){return `<div class="lad"><i style="width:${Math.min(100,u/30*100)}%"></i>${[[6,3],[10,5],[20,8],[30,10]].map(([n,p],i)=>`<span class="${u>=n?'on':''}" style="left:${n/30*100}%"><b>${p}%</b><small>${n} un</small></span>`).join('')}</div>`}
+function hint(u){if(u>=30)return 'Desconto máximo e frete grátis!';const n=[6,10,20,30].find(x=>x>u);return `Faltam ${n-u} para ${tier(n)}% OFF${n==30?' + frete grátis':''}${u<6?' e para liberar a entrega':''}`}
+/* Categorias visuais com foto real da própria categoria (pedido do Lucas);
+   Massas e Sobremesas ainda sem foto confirmada: tile sem foto de outro prato. */
+const CATS=[['todos','Todos','img/hero-1.jpg'],['novo','Novidades','img/prato-N14.jpg'],['Frango','Frango','img/prato-06.jpg'],['Carne','Carne','img/prato-21.jpg'],['Porco','Porco','img/prato-28.jpg'],['Peixe','Peixe','img/p-12.jpg'],['Massas','Massas',null,'🍝'],['sopa','Caldos e sopas','img/p-10.jpg'],['sobremesas','Sobremesas',null,'🍮']];
+const catCount=k=>k=='todos'?P.length:k=='novo'?P.filter(p=>p.nov).length:k=='sopa'?P.filter(p=>p.w>=450).length:k=='sobremesas'?4:P.filter(p=>p.cat==k).length;
+$('#cats').innerHTML=CATS.map(([k,l,img,emo])=>`<button type="button" role="tab" aria-selected="${k==cat}" class="ctile ${k==cat?'on':''}" data-k="${k}">${img?`<span class="ct-im"><img src="${img}" alt="" loading="lazy"></span>`:`<span class="ct-no" aria-hidden="true">${emo}</span>`}<b>${l}</b><small>${catCount(k)} ${k=='sobremesas'?'sabores':'pratos'}</small></button>`).join('');
+/* SOBREMESAS em copo (lançadas no Instagram em 02/12/2026) — preço AINDA NÃO
+   confirmado pela Lise, por isso preco:null e pedido só pelo WhatsApp.
+   Quando o preço chegar: preencher preco aqui e mover cada sabor para o array P
+   com cat:'Sobremesas' (id novo, w:170) + foto em IMG; tot() já exclui
+   sobremesa da contagem de marmitas. NÃO inventar preço. */
+const SOBREMESAS=[
+ {n:'Cenoura com calda de chocolate',d:'Bolo de cenoura fofinho com calda generosa de chocolate.',cls:'sob-cenoura',emo:'🥕',preco:null},
+ {n:'Chocolate intenso',d:'Sabor profundo de chocolate, para quem ama chocolate de verdade.',cls:'sob-chocolate',emo:'🍫',preco:null},
+ {n:'Creme belga com frutas vermelhas',d:'Creme delicado com o toque fresco das frutas vermelhas.',cls:'sob-belga',emo:'🍓',preco:null},
+ {n:'Dois amores',d:'Chocolate e creme juntos no mesmo copinho.',cls:'sob-amores',emo:'🤎',preco:null}];
+$('#sobGrid').innerHTML=SOBREMESAS.map(s=>`<article class="sob"><div class="sob-top ${s.cls}"><span class="sob-emo" aria-hidden="true">${s.emo}</span><span class="att">📸 Foto em produção 👩‍🍳</span></div><div class="sob-bd"><span class="sob-meta">170 g · zero açúcar</span><h3>${s.n}</h3><p>${s.d}</p><a class="sob-cta" target="_blank" rel="noopener" href="https://wa.me/${WHATS}?text=${encodeURIComponent('Olá! Quero pedir a sobremesa em copo de '+s.n.toLowerCase()+' (170 g, zero açúcar). Pode me passar o valor?')}">Pedir no WhatsApp</a></div></article>`).join('');
+$('#fl').innerHTML=[['Gravatal','R$ 10,00'],['Braço do Norte','R$ 15,00'],['São Ludgero','R$ 15,00'],['Tubarão','R$ 15,00'],['São Martinho','R$ 15,00']].map(([c,t])=>`<div class="row"><span>${c}<small>segundas e quartas</small></span><b>${t}</b></div>`).join('')+'<div class="row"><span>Capivari de Baixo, Orleans e Pedras Grandes</span><b>a confirmar</b></div>';
+/* Linha breve no card + folha com a tabela. Só aparece se houver dado em NUTRI. */
+const fmtN=v=>String(v).replace('.',',');
+function nutriLine(p){const n=NUTRI[p.cod];if(!n)return'';
+ const bits=[];if(n.kcal!=null)bits.push('≈ '+fmtN(n.kcal)+' kcal');if(n.prot!=null)bits.push(fmtN(n.prot)+' g de proteína');
+ return `<div class="nutri-line"><span>${bits.join(' · ')}</span><button type="button" class="nutri-btn" data-nutri="${p.cod}" aria-haspopup="dialog">Tabela nutricional</button></div>`}
+function openNutri(cod){const p=P.find(x=>x.cod==cod),n=NUTRI[cod];if(!p||!n)return;
+ const rows=[['Valor energético',n.kcal,'kcal'],['Proteínas',n.prot,'g'],['Carboidratos',n.carb,'g'],['Gorduras totais',n.gord,'g'],['Fibras',n.fibra,'g'],['Sódio',n.sodio,'mg']]
+  .filter(r=>r[1]!=null).map(r=>`<div class="nt-row"><span>${r[0]}</span><b>${fmtN(r[1])} ${r[2]}</b></div>`).join('');
+ $('#nutriPn').innerHTML=`<div class="qz-top"><h2>Tabela nutricional</h2><button type="button" class="qz-x" id="nutriX" aria-label="Fechar">✕</button></div>
+ <p class="nt-dish">${esc(p.n)}${p.w?' · '+p.w+' g':''}</p>
+ <div class="nt-tab">${rows}</div>
+ <p class="nt-note">Valores aproximados da marmita pronta, sem glúten e sem lactose. Pode variar um pouquinho conforme a produção do dia.</p>`;
+ $('#nutri').classList.add('on');document.body.style.overflow='hidden';
+ $('#nutriX').onclick=closeNutri}
+function closeNutri(){$('#nutri').classList.remove('on');if(!$('#qz').classList.contains('on')&&!$('#sh').classList.contains('on'))document.body.style.overflow=''}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-nutri]');if(b){openNutri(b.dataset.nutri);return}
+ if(e.target.classList&&e.target.classList.contains('nt-bg'))closeNutri()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&$('#nutri').classList.contains('on'))closeNutri()});
+function ctl(p){const n=cart[p.id]||0;return n?`<div class="st"><button data-a="-" aria-label="Menos">−</button><b>${n}</b><button data-a="+" aria-label="Mais">+</button></div>`:`<button class="add" data-a="+">+ Adicionar</button>`}
+const emo=()=>'';
+const CATH={todos:['img/hero-1.jpg','Cardápio','41 opções'],novo:['img/prato-N1.jpg','Novidades','15 pratos novos'],Frango:['img/prato-06.jpg','Pratos com Frango','19 opções'],Carne:['img/prato-21.jpg','Pratos com Carne bovina','14 opções'],Porco:['img/prato-28.jpg','Pratos com Porco','5 opções'],Peixe:['img/p-12.jpg','Pratos com Peixe','1 opção'],Massas:[null,'Massas','2 opções'],sopa:['img/p-10.jpg','Caldos e sopas','5 opções']};
+function catHero(){const h=document.getElementById('catHero');if(!h)return;const c=CATH[cat]||CATH.todos;h.classList.toggle('noimg',!c[0]);h.innerHTML=`${c[0]?`<img src="${c[0]}" alt="" loading="lazy">`:'<span class="ct-no" aria-hidden="true">🍝</span>'}<div class="cat-hero__txt"><span class="stk stk-orange">${c[1]}</span><span class="stk stk-lime">${c[2]}</span></div>`}
+function grid(){const t=q.trim().toLowerCase(),L=P.filter(p=>(cat=='todos'||(cat=='novo'?p.nov:cat=='sopa'?p.w>=450:p.cat==cat))&&(!t||(p.n+' '+p.cod).toLowerCase().includes(t)));
+ $('#grid').innerHTML=L.length?L.map((p,i)=>{const hl=i%4==1?' hl hl-'+p.cat:'';return `<article class="card cat-${p.cat}${hl}" data-id="${p.id}" style="--i:${Math.min(i,14)}"><div class="im c-${p.cat}">${IMG[p.cod]?`<img src="${IMG[p.cod]}" alt="${esc(p.n)}" loading="lazy" width="720" height="540">`:emo(p)}${p.nov?'<span class="nv">NOVO</span>':''}${ATENCAO[p.cod]?'<span class="att">📸 Foto em produção 👩‍🍳</span>':''}</div><div class="bd"><h3>${esc(p.n)}</h3><div class="mt dish-line"><span class="dish-no">${p.nov?'':p.cod}</span>${WAVE}<span class="pr">${R(p.p)}</span></div>${p.w?`<div class="dish-w">${p.w} g</div>`:''}${nutriLine(p)}<div class="ctl">${ctl(p)}</div></div></article>`}).join(''):'<p class="sub" style="grid-column:1/-1;text-align:center;padding:30px 0">Nenhum prato encontrado</p>';catHero()}
+function fly(el){if(RM)return;const a=el.getBoundingClientRect(),b=$('#hc').getBoundingClientRect(),d=document.createElement('div');d.className='fly';d.style.cssText=`left:${a.left+a.width/2-9}px;top:${a.top+a.height/2-9}px`;document.body.appendChild(d);d.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top-a.top}px) scale(.3)`,opacity:.3}],{duration:650,easing:'cubic-bezier(.5,-.2,.6,1)'}).onfinish=()=>d.remove()}
+function burst(){if(RM)return;for(let i=0;i<22;i++){const e=document.createElement('span');e.className='cf';e.textContent='●';e.style.color=['#F06838','#E2DB56','#339653','#1F663A'][i%4];e.style.cssText=`left:50%;top:60%`;document.body.appendChild(e);const x=(Math.random()-.5)*360,y=-120-Math.random()*260;e.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${x}px,${y}px) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:1100+Math.random()*500,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>e.remove()}}
+function upCart(){const T=tot(),PR=preco(T);$('#hn').textContent=T.u;const cb=$('#cb');cb.classList.toggle('on',T.u>0);
+ $('#cbn').textContent=`${T.u} ${T.u==1?'marmita':'marmitas'}`;$('#cbh').textContent=PR.usar?`Cupom da roleta aplicado: ${cupom.titulo}`:hint(T.u);$('#cbt').textContent=R(PR.merc);$('#cbf').style.width=Math.min(100,T.u/30*100)+'%';
+ $('#lad0').innerHTML=lad(T.u);$('#hint0').textContent=T.u?hint(T.u):'Adicione marmitas e veja o desconto crescer';
+ if(tier(T.u)>lastT)toast('Desconto de '+tier(T.u)+'% liberado'+(tier(T.u)==10?' e frete grátis':'')+'!');lastT=tier(T.u);kitUI();if($('#sh').classList.contains('on'))cartUI()}
+function add(id,d,btn){savedBanner=false;const o=cart[id]||0,n=Math.max(0,o+d);n?cart[id]=n:delete cart[id];save();if(d>0&&btn)fly(btn);const c=document.querySelector(`.card[data-id="${id}"] .ctl`);if(c)c.innerHTML=ctl(P.find(p=>p.id==id));if(d>0){const h=$('#hc');h.classList.remove('bump');void h.offsetWidth;h.classList.add('bump')}upCart()}
+document.addEventListener('click',e=>{if(e.target.closest('[data-roleta]')){abrirRoleta();return}const b=e.target.closest('[data-a]');if(b){const c=b.closest('[data-id]');if(c)add(+c.dataset.id,b.dataset.a=='+'?1:-1,b)}
+ const k=e.target.closest('.ctile');if(k){document.querySelectorAll('.ctile').forEach(x=>{x.classList.toggle('on',x==k);x.setAttribute('aria-selected',x==k)});if(k.dataset.k=='sobremesas'){document.getElementById('sobremesas').scrollIntoView({behavior:RM?'auto':'smooth'});return}cat=k.dataset.k;grid();document.getElementById('grid').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
+ const rp=e.target.closest('[data-rp]');if(rp){repetir(lastItems());openCart()}if(e.target.closest('[data-open]'))openCart();if(e.target.closest('[data-kmix]'))mix(Math.max(0,kit-tot().u));const m2=e.target.closest('[data-kmix2]');if(m2)mix(+m2.dataset.kmix2);if(e.target.closest('[data-kfin]'))openCart();if(e.target.closest('[data-kx]')){kit=0;kitUI()}if(e.target.closest('#hc,#cb'))openCart();if(e.target.closest('.bg,.x'))closeCart()});
+$('#q').addEventListener('input',e=>{q=e.target.value;grid()});
+let ct=0;const openCart=()=>{ckStep=1;ckErr='';co.pay='';save();cartUI();$('#sh').classList.add('on');document.body.style.overflow='hidden'},closeCart=()=>{$('#sh').classList.remove('on');document.body.style.overflow=''};
+const dg=s=>String(s||'').replace(/\D/g,''),pn=s=>(s||'').trim().split(/\s+/)[0],nomeOk=s=>(s||'').trim().split(/\s+/).filter(x=>x.length>1).length>=2;
+const telNorm=v=>{let d=dg(v);if((d.length==12||d.length==13)&&d.slice(0,2)=='55')d=d.slice(2);return d};
+const fmtTel=v=>{const d=telNorm(v).slice(0,11),k=d.length>10?7:6;return d.length>k?`(${d.slice(0,2)}) ${d.slice(2,k)}-${d.slice(k)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d};
+let sb=null;try{if(window.SUPABASE_URL&&window.SUPABASE_KEY)sb=window.supabase.createClient(window.SUPABASE_URL.trim(),window.SUPABASE_KEY.trim());window.LISE_SB=sb}catch(e){}
+let me={st:'idle'},lt=0,kit=0,savedBanner=true;
+if(cupom&&cupom.telefone&&telNorm(co.tel)===cupom.telefone)co.tel=fmtTel(cupom.telefone);
+function lastItems(){if(me.ultimo&&me.ultimo.length)return me.ultimo;try{return(JSON.parse(localStorage.getItem('lise_last')||'null')||{}).items||[]}catch(e){return[]}}
+function toast(t){let e=$('#ts');if(!e){e=document.createElement('div');e.id='ts';e.className='toast';document.body.appendChild(e)}e.textContent=t;e.classList.add('s');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('s'),2600)}
+function kitUI(){const b=$('#kitb');if(!b)return;if(!kit){b.innerHTML='';return}const u=tot().u,ok=u>=kit;b.innerHTML=`<div class="kitb"><div class="kt"><b>Seu kit de ${kit} marmitas</b><span>${Math.min(u,kit)} de ${kit}</span></div><div class="kp"><i style="width:${Math.min(100,u/kit*100)}%"></i></div><div class="kb">${ok?'<button class="kbtn" data-kfin="1">Kit completo! Finalizar pedido</button>':`<button class="kbtn" data-kmix="1">Misturar para mim (${kit-u})</button>`}<button class="kx" data-kx="1">Sair do kit</button></div></div>`}
+function mix(n){const ord=['Frango','Carne','Porco','Peixe'],pool={};ord.forEach(c=>pool[c]=P.filter(p=>p.cat==c&&p.w>=250&&p.w<450&&!cart[p.id]).sort((a,b)=>(!!IMG[b.cod])-(!!IMG[a.cod])||a.id-b.id));let i=0,g=0;
+ while(n>0&&g++<600){const c=ord[i++%ord.length],p=pool[c].shift();if(p){cart[p.id]=(cart[p.id]||0)+1;n--}else if(ord.every(k=>!pool[k].length)){const ids=Object.keys(cart);if(!ids.length)break;cart[ids[g%ids.length]]++;n--}}
+ savedBanner=false;save();grid();upCart();repUI();toast('Montamos uma mistura variada. Troque o que quiser!')}
+function upsell(T){const nx=[6,10,20,30].find(n=>n>T.u);if(!nx||!T.u)return '';const add=nx-T.u,s2=nx*(T.sub/T.u),d2=Math.round(s2*tier(nx))/100;return `<div class="ups">Adicione mais <b>${add}</b> e ganhe <b>${tier(nx)}% OFF</b> no pedido todo${nx==30?' + frete grátis':''} (economia de ${R(d2)}).<button data-kmix2="${add}">+ ${add} sugeridas para mim</button></div>`}
+function repUI(){const L=lastItems(),b=$('#rep');if(!b)return;const T0=tot(),sv=savedBanner&&T0.u?`<div class="rpb"><span>Seu pedido está salvo: <b>${T0.u} marmitas</b> · ${R(preco(T0).merc)}</span><button data-open="1">Finalizar pedido</button></div>`:'';b.innerHTML=sv+(L.length&&co.nome?`<div class="rpb"><span>Olá, <b>${esc(pn(co.nome))}</b>!</span><button data-rp="1">Repetir meu último pedido</button></div>`:'')}
+function repetir(L){cart={};L.forEach(i=>{if(P.some(p=>p.id==i.id))cart[i.id]=i.q});save();grid();upCart();toast('Pedido anterior adicionado! Confira as quantidades.');if($('#sh').classList.contains('on'))cartUI()}
+function msg(id,dados){const T=tot(),PR=preco(T),ret=co.ent=='retirada',sub=dados?Number(dados.subtotal):T.sub,kitDv=dados?Number(dados.desconto_kit||0):T.dv,kitPct=dados?Number(dados.pct_kit||0):T.pct,cupomDv=dados?Number(dados.desconto_cupom||0):PR.cupomValor,f=dados?(dados.frete===null?null:Number(dados.frete)):PR.f,total=dados?Number(dados.total):PR.total,cupomCodigo=dados?dados.cupom_codigo:(PR.usar?cupom.codigo:null),cupomPremio=dados?dados.cupom_premio:(PR.usar?cupom.titulo:null),L=['*🧡 PEDIDO'+(id?' nº '+id:'')+' · Lise Cozinha*','','*Cliente:* '+co.nome.trim(),'*Telefone:* '+co.tel,ret?'*Retirada em Armazém* (segunda a sexta, 8h às 19h)':'*Entrega:* '+co.b+', '+co.cid+' · '+co.end.trim()+(DIAS[co.cid]?' _('+DIAS[co.cid]+')_':''),'*Pagamento:* '+co.pay,'','*Marmitas ('+T.u+')*'];
+ P.filter(p=>cart[p.id]).forEach(p=>L.push('• '+cart[p.id]+'x '+(p.nov?'':'nº '+p.cod+' — ')+p.n+' _('+R(cart[p.id]*p.p)+')_'));L.push('','*Subtotal:* '+R(sub));if(kitDv)L.push('*Desconto do kit '+kitPct+'%:* - '+R(kitDv));
+ if(cupomCodigo)L.push('*Cupom da roleta ('+cupomPremio+' · '+cupomCodigo+'):* '+(cupomDv?'- '+R(cupomDv):'frete grátis'));
+ L.push('*'+(ret?'Retirada':'Frete')+':* '+(ret?'sem taxa':f===null?'a confirmar':f?R(f):'grátis'),'*TOTAL: '+R(total)+'*'+(f===null?' _(+ frete a confirmar)_':''));if(!ret&&co.loc&&co.loc.url)L.push('*Localização:* '+co.loc.url);if(co.obs.trim())L.push('','_Observações:_ '+co.obs.trim());return L.join('\n')}
+function missMsg(){const T=tot(),ret=co.ent=='retirada',td=dg(co.tel),PR=preco(T);return !T.u?'Adicione marmitas ao pedido.':(td.length<10||td.length>11)?'Digite seu telefone com DDD.':!nomeOk(co.nome)?'Digite seu nome completo (nome e sobrenome).':!co.ent?'Escolha se é entrega ou retirada.':(!ret&&T.u<6)?`A entrega exige no mínimo 6 marmitas (faltam ${6-T.u}). Ou escolha retirada.`:(!ret&&!co.cid)?'Escolha a sua cidade para a gente calcular a entrega.':(!ret&&!co.b)?'Escolha o seu bairro.':(!ret&&!co.end.trim())?'Digite sua rua e número para a entrega.':!co.pay?'Escolha como você quer pagar.':(cupom&&!cupomIgnorado&&!PR.c.aplicado)?PR.c.motivo+' Ajuste o pedido ou toque em “Continuar sem usar o cupom”.':''}
+function upMiss(){const m=missMsg(),w=$('#wn'),s=$('#sd');if(w)w.innerHTML=m?`<div class="warn">${m}</div>`:'';if(s)s.disabled=!!m}
+function lkHTML(){const L=lastItems(),n=L.reduce((a,i)=>a+i.q,0),cupomBox=cupom&&!cupom.vencido&&!cupom.usado?`<div class="okb">🎡 Cupom da roleta guardado: <b>${esc(cupom.titulo)}</b> (${esc(cupom.codigo)}). Ele entra no resumo aqui embaixo.</div>`:'',convite=!cupom&&roletaInfo.disponivel!==false&&!roletaInfo.temPedido?`<button class="rp" data-roleta="1">🎡 Primeira vez? Gire a roleta e ganhe um desconto</button>`:'';return me.st=='busy'?'<p class="sub" style="font-size:14px">Buscando seu cadastro…</p>':me.st=='found'?`<div class="okb">Que bom te ver de novo, <b>${esc(pn(co.nome))}</b>! Preenchemos o que já sabíamos.${me.dica?`<small>Endereço salvo: ${esc(me.dica)}. Digite o endereço completo abaixo para esta entrega.</small>`:''}</div>${cupomBox}${convite}${n?`<button class="rp" data-rp="1">Repetir meu último pedido (${n} marmitas)</button>`:''}`:me.st=='new'?`<p class="sub" style="font-size:14px">Primeira vez por aqui? Preencha seus dados, vamos guardar para os próximos pedidos.</p>${cupomBox}${convite}`:me.st=='limit'?`<p class="sub" style="font-size:14px">Muitas buscas seguidas. Preencha seus dados manualmente.</p>${cupomBox}`:cupomBox}
+async function buscar(d){if(!sb){me={st:'new'};return me}me={st:'busy'};if($('#lk'))$('#lk').innerHTML=lkHTML();
+ try{const {data,error}=await sb.rpc('web_buscar_cliente',{p_tel:d});if(error||!data)throw 0;if(!data.ok){me={st:data.erro=='limite'?'limit':'idle'}}else{roletaInfo={disponivel:data.roleta_disponivel,jaGirou:!!data.ja_girou,temPedido:data.tem_pedido==null?!!(data.ultimo&&data.ultimo.length):!!data.tem_pedido};if(!data.achou){me={st:'new'}}else{me={st:'found',dica:data.dica,ultimo:data.ultimo};if(!nomeOk(co.nome)||co.nome!=data.nome)co.nome=data.nome;if(data.cidade&&GEO[data.cidade]){co.cid=data.cidade;if(data.bairro&&GEO[data.cidade].includes(data.bairro))co.b=data.bairro}save();repUI()}}}catch(e){me={st:'idle'}}
+ roletaUI();if($('#sh').classList.contains('on'))cartUI();return me}
+function ckHead(t,sub){return `<div class="ckprog" aria-label="Passo ${ckStep} de 4"><span>Passo ${ckStep} de 4</span><i><b style="width:${ckStep*25}%"></b></i></div><h2 class="ckt">${t} <button class="x" aria-label="Fechar">✕</button></h2>${sub?`<p class="cksub">${sub}</p>`:''}${ckErr?`<div class="warn" role="alert">${esc(ckErr)}</div>`:''}`}
+function ckNav(back,next,extra=''){return `<div class="cknav">${back?`<button type="button" class="ckback" data-ckback="1">← Voltar</button>`:''}${next?`<button type="button" class="cknext" data-cknext="1">${next}</button>`:''}${extra}</div>`}
+function locHTML(){return co.loc&&co.loc.url?`<div class="okb">📍 Localização guardada para a entrega. <a href="${esc(co.loc.url)}" target="_blank" rel="noopener">Ver no mapa</a><br><button type="button" class="b2" data-loc="1" style="margin-top:8px">Atualizar minha localização</button></div>`:`<div class="locbox"><b>Está no local da entrega?</b><p>Toque no botão e a gente guarda o ponto certinho. Assim não precisa pedir de novo.</p><button type="button" class="locbtn" data-loc="1">📍 Usar minha localização atual</button>${locMsg?`<p class="locmsg">${esc(locMsg)}</p>`:'<p class="locmsg">Se não der ou você não quiser, sem problema: a Lise pode pedir a localização fixa pelo WhatsApp para confirmar a entrega.</p>'}</div>`}
+function pedirLoc(){locMsg='Procurando sua localização…';cartUI();if(!navigator.geolocation){locMsg='Este aparelho não conseguiu pegar a localização. Sem problema: a Lise pode pedir a localização fixa pelo WhatsApp para confirmar a entrega.';cartUI();return}
+ navigator.geolocation.getCurrentPosition(pos=>{const la=pos.coords.latitude.toFixed(6),lo=pos.coords.longitude.toFixed(6);co.loc={lat:+la,lng:+lo,url:`https://www.google.com/maps?q=${la},${lo}`};locMsg='';save();cartUI()},()=>{locMsg='Não conseguimos pegar a localização agora. Sem problema: a Lise pode pedir a localização fixa pelo WhatsApp para confirmar a entrega.';cartUI()},{enableHighAccuracy:true,timeout:12000,maximumAge:60000})}
+async function ckNext(){
+ ckErr='';
+ if(ckStep==1){if(!tot().u){ckErr='Adicione marmitas ao pedido.';cartUI();return}ckStep=2;cartUI();const e=$('#ft');if(e)e.focus();return}
+ if(ckStep==2){const d=telNorm(co.tel);if(d.length<10||d.length>11){ckErr='Digite seu telefone com DDD. Exemplo: (48) 99999-9999.';cartUI();return}
+  const b=document.querySelector('[data-cknext]');if(b){b.disabled=true;b.textContent='Procurando seu cadastro…'}
+  await buscar(d);ckStep=3;cartUI();return}
+ if(ckStep==3){
+  if(!nomeOk(co.nome)){ckErr='Digite seu nome completo, com nome e sobrenome.';cartUI();return}
+  if(!co.ent){ckErr='Escolha uma opção: entrega ou retirada.';cartUI();return}
+  if(co.ent=='entrega'){
+   if(tot().u<6){ckErr=`A entrega exige no mínimo 6 marmitas (faltam ${6-tot().u}). Volte e adicione mais, ou escolha retirada.`;cartUI();return}
+   if(!co.cid){ckErr='Escolha a sua cidade na lista.';cartUI();return}
+   if(!co.b){ckErr='Escolha o seu bairro na lista.';cartUI();return}
+   if(!co.end.trim()){ckErr='Digite sua rua e número.';cartUI();return}}
+  ckStep=4;cartUI();return}
+}
+function cartUI(){const ae=document.activeElement,fid=ae&&ae.id,sel=ae&&ae.selectionStart,T=tot(),PR=preco(T),f=PR.f,ret=co.ent=='retirada',bs=GEO[co.cid]||[],items=P.filter(p=>cart[p.id]);if(co.cid&&!bs.includes(co.b))co.b='';const m=missMsg(),cupomBox=!cupom?'':PR.usar?`<div class="okb" style="margin:12px 0">🎡 <b>Cupom da roleta aplicado:</b> ${esc(cupom.titulo)} (${esc(cupom.codigo)})${cupom.frete_gratis?' — frete grátis':' — '+R(PR.cupomValor)+' de desconto'}, somando com o desconto do kit. Ele vale só no primeiro pedido: se você concluir este pedido sem usar, não poderá usar depois.<br><button class="b2" data-cupom-ignorar="1" style="margin-top:8px">Não usar neste pedido</button></div>`:cupomIgnorado?`<div class="warn" style="margin:12px 0">Cupom da roleta <b>${esc(cupom.titulo)}</b> não será usado neste pedido.<br><button class="b2" data-cupom-usar="1" style="margin-top:8px">Usar o cupom</button></div>`:`<div class="warn" style="margin:12px 0">🎡 <b>Seu cupom:</b> ${esc(cupom.titulo)} (${esc(cupom.codigo)})<br>${esc(PR.c.motivo)}<br><button class="b2" data-cupom-ignorar="1" style="margin-top:8px">Continuar sem usar o cupom</button></div>`;
+ let body='';
+ if(ckStep==1){
+  body=ckHead('Meu pedido','Confira as marmitas. Depois é só seguir, um passo de cada vez.')
+  +(items.length?items.map(p=>`<div class="it" data-id="${p.id}"><div class="in">${esc(p.n)}<small>${R(p.p)} cada</small></div><div class="st"><button data-a="-" aria-label="Tirar uma">−</button><b>${cart[p.id]}</b><button data-a="+" aria-label="Adicionar uma">+</button></div></div>`).join(''):'<p class="sub">Seu pedido está vazio.</p>')
+  +`<div style="margin:14px 0 4px">${lad(T.u)}</div><div class="hint" style="margin-bottom:6px">${T.u?hint(T.u):''}</div>${upsell(T)}
+  <div class="sm"><div class="r"><span>Subtotal (${T.u} ${T.u==1?'marmita':'marmitas'})</span><b>${R(T.sub)}</b></div>${T.dv?`<div class="r in2"><span>Desconto do kit ${T.pct}%</span><b>- ${R(T.dv)}</b></div>`:''}<div class="r tt"><span>Até aqui</span><span>${R(T.sub-T.dv)}</span></div></div>
+  <p class="cknote">A entrega e o pagamento a gente escolhe nos próximos passos.</p>`
+  +ckNav(false,'Continuar →');
+ }else if(ckStep==2){
+  body=ckHead('Qual é o seu telefone?','Digite seu WhatsApp com DDD. Se você já pediu antes, a gente encontra seu cadastro.')
+  +`<label class="cklab" for="ft">Telefone / WhatsApp (com DDD)</label><input class="fld ckfld" id="ft" inputmode="tel" autocomplete="tel" value="${esc(co.tel)}" placeholder="(48) 99999-9999"><div id="lk">${me.st=='busy'?lkHTML():''}</div>`
+  +ckNav(true,'Continuar →');
+ }else if(ckStep==3){
+  const novo=me.st=='new';
+  body=ckHead(novo?'Seu cadastro':'Confira seus dados',novo?'Primeira vez por aqui? Preencha com calma, a gente guarda para os próximos pedidos.':'Achamos seu cadastro. Confira e mude o que precisar.')
+  +`<div id="lk">${lkHTML()}</div>
+  <label class="cklab" for="fn">Nome completo</label><input class="fld ckfld" id="fn" value="${esc(co.nome)}" placeholder="Nome e sobrenome" autocomplete="name" maxlength="120">
+  <span class="cklab">Como você quer receber?</span>
+  <div class="choice2" role="group" aria-label="Entrega ou retirada">
+   <button type="button" class="${co.ent=='entrega'?'on':''}" data-e="entrega" aria-pressed="${co.ent=='entrega'}"><span aria-hidden="true">🚚</span><b>Entrega</b><small>Levamos até você</small></button>
+   <button type="button" class="${ret?'on':''}" data-e="retirada" aria-pressed="${ret}"><span aria-hidden="true">🏠</span><b>Retirada</b><small>Você busca em Armazém</small></button>
+  </div>`
+  +(co.ent=='retirada'?'<p class="ckinfo">Retirada em Armazém: segunda a sexta, 8h às 19h · Rua Principal Antonio David Fileti, 64, Centro. Sem taxa.</p>'
+    :co.ent=='entrega'?`<label class="cklab" for="fc">Cidade</label><select class="fld ckfld" id="fc"><option value="" ${!co.cid?'selected':''}>Escolha a sua cidade</option>${Object.keys(GEO).map(c=>`<option value="${esc(c)}" ${c==co.cid?'selected':''}>${esc(c)}</option>`).join('')}</select>
+  <label class="cklab" for="fb">Bairro</label><select class="fld ckfld" id="fb" ${!co.cid?'disabled':''}><option value="" ${!co.b?'selected':''}>${co.cid?'Escolha o seu bairro':'Escolha a cidade primeiro'}</option>${bs.map(b=>`<option value="${esc(b)}" ${b==co.b?'selected':''}>${esc(b)}</option>`).join('')}</select>
+  <label class="cklab" for="fe">Rua, número e complemento</label><input class="fld ckfld" id="fe" value="${esc(co.end)}" placeholder="Ex.: Rua das Flores, 120, casa" autocomplete="street-address" maxlength="200">
+  ${co.cid?`<p class="ckinfo">${DIAS[co.cid]?'Entrega: '+DIAS[co.cid]+'. ':''}${PR.usar&&cupom.frete_gratis?'Taxa: grátis com o cupom da roleta.':FR[co.cid]===undefined?'Taxa de entrega a confirmar com a Lise.':'Taxa de entrega: '+(T.u>=30?'grátis':R(FR[co.cid]))+'.'}</p>`:''}
+  ${locHTML()}`
+    :'<p class="cknote">Toque em Entrega ou Retirada para continuar.</p>')
+  +ckNav(true,'Continuar →');
+ }else{
+  body=ckHead('Pagamento e resumo','Escolha como quer pagar e confira o total. Depois é só enviar.')
+  +`<span class="cklab">Como você quer pagar?</span><div class="pay ckpay">${['Pix','Cartão','Dinheiro','Vale Sicoob'].map(x=>`<button type="button" class="${co.pay==x?'on':''}" data-p="${x}" aria-pressed="${co.pay==x}">${co.pay==x?'✓ ':''}${x}</button>`).join('')}</div>
+  <label class="cklab" for="fo">Observações (opcional)</label><input class="fld ckfld" id="fo" value="${esc(co.obs)}" placeholder="Algo que a gente precise saber? (opcional)" maxlength="400">
+  ${cupomBox}<div class="sm"><div class="r"><span>Subtotal (${T.u})</span><b>${R(T.sub)}</b></div>${T.dv?`<div class="r in2"><span>Desconto do kit ${T.pct}%</span><b>- ${R(T.dv)}</b></div>`:''}${PR.usar&&PR.cupomValor?`<div class="r in2"><span>Cupom da roleta ${esc(cupom.titulo)}</span><b>- ${R(PR.cupomValor)}</b></div>`:''}<div class="r"><span>${ret?'Retirada':PR.usar&&cupom.frete_gratis?'Frete (cupom da roleta)':'Frete'}</span><b>${ret?'sem taxa':f===null?'a confirmar':f?R(f):'grátis'}</b></div><div class="r tt"><span>Total</span><span>${R(PR.total)}</span></div></div>
+  <p class="ckinfo">${esc(co.nome)} · ${esc(co.tel)}<br>${ret?'Retirada em Armazém':esc(co.b)+', '+esc(co.cid)+' · '+esc(co.end)}${co.pay?'<br>Pagamento: '+esc(co.pay):''}</p>
+  <p class="trust">Sem glúten e sem lactose · Criadas por nutricionista</p><div id="wn">${avisoPedido?`<div class="warn">${esc(avisoPedido)}</div>`:m?`<div class="warn">${esc(m)}</div>`:''}</div>`
+  +ckNav(true,'',`<button class="send" id="sd" ${m?'disabled':''}>Enviar meu pedido</button>`)
+  +`<p class="sub" style="font-size:14px;text-align:center;margin:10px 0 0">Seu pedido fica registrado e você confirma com a Lise pelo WhatsApp.</p>`;
+ }
+ $('#pn').innerHTML=`<div class="ck">${body}</div>`;
+ const pn=$('#pn');if(pn&&ckStep!=1)pn.scrollTop=0;
+ if(fid){const e=document.getElementById(fid);if(e){e.focus();try{e.setSelectionRange(sel,sel)}catch(x){}}}}
+function chavePedido(items,querCupom){const fp=JSON.stringify({cart,co,cupom:querCupom?cupom.codigo:null});try{const atual=JSON.parse(localStorage.getItem('lise_pedido_tentativa')||'null');if(atual&&atual.fp===fp&&atual.chave)return atual.chave;const chave=(crypto.randomUUID?crypto.randomUUID():'pedido-'+Date.now()+'-'+Math.random().toString(36).slice(2));localStorage.setItem('lise_pedido_tentativa',JSON.stringify({chave,fp}));return chave}catch(e){return 'pedido-'+Date.now()+'-'+Math.random().toString(36).slice(2)}}
+async function enviar(){const T=tot(),PR=preco(T),ret=co.ent=='retirada',items=P.filter(p=>cart[p.id]).map(p=>({id:p.id,cod:p.cod,n:p.n,q:cart[p.id],p:p.p})),querCupom=!!(cupom&&PR.usar),b=$('#sd');b.disabled=true;b.textContent='Enviando…';avisoPedido='';let id=null,dados=null;
+ const erroCupom=codigo=>({cupom_invalido:'Não encontramos esse cupom. Confira o telefone do giro ou continue sem usar o cupom.',cupom_telefone:'Este cupom é de outro telefone. Use o mesmo WhatsApp do giro ou continue sem usar o cupom.',cupom_usado:'Este cupom já foi usado. Continue sem usar o cupom para enviar o pedido.',cupom_vencido:'Este cupom venceu (valia por 7 dias). Continue sem usar o cupom para enviar o pedido.',cupom_minimo:'Seu pedido ainda não atinge a condição do cupom. Ajuste o pedido ou continue sem usar o cupom.',cupom_sem_beneficio:'Este cupom não gera benefício neste pedido. Continue sem usar o cupom para enviar.',cupom_primeiro_pedido:'Este cupom era só para o primeiro pedido e já houve um pedido neste telefone. Continue sem usar o cupom para enviar.'}[codigo]||'Não conseguimos validar o cupom agora. Tente de novo ou continue sem usar o cupom.');
+ if(querCupom&&!sb){avisoPedido='Não conseguimos validar o cupom agora. Confira a internet, tente de novo ou continue sem usar o cupom.';cartUI();return}
+ try{
+  if(sb){
+   const params={p_nome:co.nome.trim(),p_tel:telNorm(co.tel),p_entrega:co.ent,p_cidade:ret?null:co.cid,p_bairro:ret?null:co.b,p_endereco:ret?null:co.end.trim(),p_pagamento:co.pay,p_obs:([co.obs.trim(),(!ret&&co.loc&&co.loc.url)?'Localização: '+co.loc.url:''].filter(Boolean).join(' · ').slice(0,400)||null),p_itens:items,p_subtotal:r2(T.sub),p_desconto:r2(T.dv+PR.cupomValor),p_frete:PR.f,p_total:PR.total,p_resumo:msg(),p_cupom_codigo:querCupom?cupom.codigo:null,p_idempotencia:chavePedido(items,querCupom)};
+   let resp=await sb.rpc('web_criar_pedido_v2',params);
+   if(resp.error&&!querCupom&&/web_criar_pedido_v2|PGRST202|Could not find the function/i.test(String(resp.error.message||resp.error.code||''))){
+    const antigo={...params};delete antigo.p_cupom_codigo;resp=await sb.rpc('web_criar_pedido',antigo);
+   }
+   if(resp.error)throw resp.error;
+   const data=resp.data;
+   if(data&&data.ok){id=data.id;dados=data}
+   else if(data&&String(data.erro||'').startsWith('cupom_')){
+    avisoPedido=erroCupom(data.erro);
+    if(data.erro=='cupom_usado'||data.erro=='cupom_vencido'){cupomIgnorado=true}
+    cartUI();return;
+   }
+   else if(data&&!data.ok){
+    const mensagens={telefone:'Confira seu telefone com DDD.',nome:'Digite seu nome completo (nome e sobrenome).',endereco:'Digite seu endereço para a entrega.',cidade:'Escolha uma cidade de entrega da lista.',minimo_entrega:'A entrega exige no mínimo 6 marmitas. Adicione marmitas ou escolha retirada.',itens:'Algum item do pedido não está mais disponível. Confira o cardápio e tente de novo.',dados:'Confira nome, endereço e observações: algum campo está longo demais ou com caractere inválido.',limite:'Muitas tentativas seguidas. Espere um pouquinho e tente de novo.'};
+    avisoPedido=mensagens[data.erro]||(querCupom?'Não conseguimos validar o cupom agora. Tente de novo ou continue sem usar o cupom.':'Não conseguimos registrar o pedido agora. Confira os dados e tente de novo.');
+    cartUI();return;
+   }
+  }
+ }catch(e){
+  if(querCupom){avisoPedido=/web_criar_pedido_v2|PGRST202|Could not find the function/i.test(String(e.message||e.code||''))?'A roleta ainda não foi liberada no sistema. Continue sem usar o cupom para enviar o pedido.':'Não conseguimos validar o cupom agora. Confira a internet, tente de novo ou continue sem usar o cupom.';cartUI();return}
+ }
+ const text=msg(id,dados);try{localStorage.setItem('lise_last',JSON.stringify({id,items}))}catch(e){}
+ try{localStorage.removeItem('lise_pedido_tentativa')}catch(e){}
+ if(querCupom&&id&&window.LiseRoleta){LiseRoleta.marcarUsado(cupom.codigo);cupom=null;cupomIgnorado=false}
+ else if(cupom&&window.LiseRoleta){LiseRoleta.limparCupom();cupom=null;cupomIgnorado=false}
+ roletaInfo.temPedido=true;
+ const url='https://wa.me/'+WHATS+'?text='+encodeURIComponent(text);cart={};save();grid();upCart();repUI();roletaUI();me={st:'idle'};
+ $('#pn').innerHTML=`<div style="text-align:center;padding:14px 4px"><div class="ok-ico">✓</div><h2 style="justify-content:center;margin:6px 0">${id?'Pedido nº '+id+' registrado!':'Quase lá!'}</h2><p class="sub" style="margin-bottom:16px">${id?'Falta só um passo: toque no botão abaixo para enviar o pedido para a Lise pelo WhatsApp e confirmar.':'Não conseguimos registrar online agora, mas você pode enviar o pedido pelo WhatsApp:'}</p><a class="send" href="${url}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Enviar pelo WhatsApp</a><button class="b2" style="margin-top:12px;width:100%" data-novo="1">Fazer outro pedido</button></div>`}
+$('#pn').addEventListener('click',e=>{if(e.target.closest('[data-cknext]')){ckNext();return}if(e.target.closest('[data-ckback]')){ckErr='';ckStep=Math.max(1,ckStep-1);cartUI();return}if(e.target.closest('[data-loc]')){pedirLoc();return}if(e.target.closest('[data-cupom-ignorar]')){cupomIgnorado=true;avisoPedido='';upCart();cartUI();return}if(e.target.closest('[data-cupom-usar]')){cupomIgnorado=false;avisoPedido='';upCart();cartUI();return}const b=e.target.closest('[data-e],[data-p]');if(b){if(b.dataset.e)co.ent=b.dataset.e;else co.pay=b.dataset.p;avisoPedido='';ckErr='';save();upCart();cartUI()}
+ if(e.target.closest('#sd'))enviar();if(e.target.closest('[data-novo]')){closeCart();scrollTo({top:0,behavior:'smooth'})}});
+$('#pn').addEventListener('keydown',e=>{if(e.key=='Enter'&&/INPUT|SELECT/.test(e.target.tagName)&&ckStep<4){e.preventDefault();ckNext()}});
+$('#pn').addEventListener('input',e=>{avisoPedido='';const id=e.target.id;if(id=='ft'){co.tel=fmtTel(e.target.value);e.target.value=co.tel;save();clearTimeout(lt);me={st:'idle'}}
+ else{const m={fe:'end',fn:'nome',fo:'obs'}[id];if(m){co[m]=e.target.value;save();if(id=='fn')repUI()}}upMiss()});
+$('#pn').addEventListener('change',e=>{avisoPedido='';ckErr='';if(e.target.id=='fc'){co.cid=e.target.value;co.b='';save();upCart();cartUI()}if(e.target.id=='fb'){co.b=e.target.value;save();cartUI()}});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+let tk=false;addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{document.documentElement.style.setProperty('--sy',Math.min(scrollY,900));tk=false})}},{passive:true});
+const U=new URLSearchParams(location.search);{const k=+U.get('kit');if(k>=6&&k<=60)kit=k}if(U.get('cat')&&CATS.some(c=>c[0]==U.get('cat'))){cat=U.get('cat');document.querySelectorAll('.ctile').forEach(x=>{x.classList.toggle('on',x.dataset.k==cat);x.setAttribute('aria-selected',x.dataset.k==cat)})}
+if(U.get('add')&&P.some(p=>p.id==+U.get('add'))&&!cart[+U.get('add')]){cart[+U.get('add')]=1;save()}
+grid();upCart();lastT=tier(tot().u);repUI();kitUI();roletaUI();if(U.get('cat')||U.get('add')||kit)setTimeout(()=>$('#menu').scrollIntoView(),300);
+if(window.LiseRoleta&&!tot().u&&!lastItems().length)LiseRoleta.talvezAbrirAuto({telefone:telNorm(co.tel),atraso:1500,onCupom:c=>{cupom=c;cupomIgnorado=false;roletaUI();upCart();repUI()},onUsar:()=>document.querySelector('#menu').scrollIntoView({behavior:'smooth'})});
+/* ---------- Quiz "Não sabe o que pedir?" ----------
+   Usa o mesmo cardápio (P, IMG, ATENCAO) e o mesmo carrinho da página.
+   Pausados e N19/N20 não estão em P, então nunca são sugeridos. */
+/*QUIZ-INICIO*/
+const qzTags=p=>{const n=p.n.toLowerCase();return{
+ sopa:p.w>=450||/sopa|caldo|minestra|canja/.test(n),
+ massa:p.cat=='Massas'||/macarrão|penne|nhoque|lasanha|panqueca/.test(n),
+ porco:p.cat=='Porco'||/calabresa|bacon|feijoada|suíno/.test(n),
+ peixe:p.cat=='Peixe'||/tilápia/.test(n),
+ feijao:/feijão|feijoada|minestra/.test(n),
+ calabresa:/calabresa|bacon/.test(n),
+ leve:(p.cat=='Frango'||p.cat=='Peixe')&&!/parmegiana|fricassê|estrogonofe|escondidinho|panqueca|lasanha|macarrão|penne|nhoque/.test(n)&&p.w<450,
+ caseira:/feijão|feijoada|carne de panela|escondidinho|purê|arroz/.test(n)&&p.w<450}};
+function qzRank(ans){
+ const pool=P.filter(p=>{const t=qzTags(p);return !ans.evita.some(k=>t[k])})
+  .map(p=>{const t=qzTags(p);let s=0;
+   if(ans.gosta&&ans.gosta!='tanto'&&p.cat==ans.gosta)s+=4;
+   if(ans.estilo&&t[ans.estilo])s+=3;
+   if(IMG[p.cod]&&!ATENCAO[p.cod])s+=1;
+   return{p,s}}).sort((a,b)=>b.s-a.s||a.p.id-b.p.id);
+ if(ans.gosta!='tanto')return pool;
+ const out=[],used={},rest=pool.slice();
+ while(rest.length){let bi=0,bs=-1e9;
+  rest.forEach((x,i)=>{const v=x.s-(used[x.p.cat]||0)*1.5;if(v>bs){bs=v;bi=i}});
+  const x=rest.splice(bi,1)[0];used[x.p.cat]=(used[x.p.cat]||0)+1;out.push(x)}
+ return out}
+const qzSim=(a,b)=>{const A=new Set(a.n.toLowerCase().replace(/[^a-zà-ÿ0-9 ]/g,'').split(/\s+/)),
+ B=new Set(b.n.toLowerCase().replace(/[^a-zà-ÿ0-9 ]/g,'').split(/\s+/));
+ let i=0;A.forEach(w=>{if(B.has(w))i++});return i/(A.size+B.size-i)>0.6};
+function qzKit(ans){
+ const rank=qzRank(ans),picked=[];
+ for(const x of rank){if(picked.length>=5)break;
+  if(picked.some(y=>qzSim(y.p,x.p)))continue;picked.push(x)}
+ for(const x of rank){if(picked.length>=Math.min(5,rank.length))break;
+  if(!picked.includes(x))picked.push(x)}
+ const n=picked.length,items=picked.map(x=>({id:x.p.id,q:0}));
+ if(n){const base=Math.floor(ans.kit/n),rem=ans.kit%n;items.forEach((it,i)=>it.q=base+(i<rem?1:0))}
+ return{items,rank:rank.map(x=>x.p.id)}}
+const QZ_Q=[
+ {k:'gosta',t:'O que você mais gosta?',opts:[
+  ['Frango','Frango','img/prato-N14.jpg'],['Carne','Carne','img/prato-17.jpg'],
+  ['Porco','Porco','img/prato-28.jpg'],['Peixe','Peixe','img/p-12.jpg'],
+  ['tanto','Tanto faz','img/hero-1.jpg',1]]},
+ {k:'evita',t:'Tem algo que você não come?',multi:1,
+  note:'Pode marcar mais de um. Se come de tudo, é só continuar.',opts:[
+  ['porco','Porco'],['peixe','Peixe'],['feijao','Feijão'],
+  ['calabresa','Calabresa e bacon'],['massa','Massa'],['sopa','Caldos e sopas']]},
+ {k:'estilo',t:'Qual é mais o seu estilo?',opts:[
+  ['leve','Leve e fit','img/prato-04.jpg'],['caseira','Comida caseira','img/prato-20.jpg'],
+  ['sopa','Caldinho pra noite','img/prato-30.jpg'],['massa','Massa','img/prato-18.jpg']]},
+ {k:'kit',t:'Pra quantos dias?',opts:[
+  [6,'Pra começar','','6 marmitas · 3% OFF'],[10,'Pra semana','','10 marmitas · 5% OFF'],
+  [20,'Pra quinzena','','20 marmitas · 8% OFF'],[30,'Pro mês','','30 marmitas · 10% OFF + frete grátis',1]]}];
+let qzState=null;
+function qzOpen(){qzState={step:0,ans:{gosta:null,evita:[],estilo:null,kit:null},kit:null};
+ $('#qz').classList.add('on');document.body.style.overflow='hidden';qzRender()}
+function qzClose(){$('#qz').classList.remove('on');document.body.style.overflow=''}
+function qzHead(step){
+ return `<div class="qz-top"><h2>Não sabe o que pedir? 🤔</h2><button class="qz-x" data-qzclose aria-label="Fechar o quiz">✕</button></div>`
+ +`<div class="qz-prog"><i style="width:${step>=4?100:(step+1)/4*100}%"></i></div>`
+ +`<div class="qz-step">${step>=4?'Seu kit sugerido 💚':'Pergunta '+(step+1)+' de 4'}</div>`}
+function qzRender(){
+ const pn=$('#qzPn'),st=qzState;
+ if(st.step<4){const Q=QZ_Q[st.step];
+  pn.innerHTML=qzHead(st.step)+`<div class="qz-q">${Q.t}</div>`
+  +(Q.note?`<p class="sub" style="font-size:14.5px;margin:-6px 0 12px">${Q.note}</p>`:'')
+  +`<div class="qz-opts">`+Q.opts.map(o=>{
+    const on=Q.multi?st.ans.evita.includes(o[0]):st.ans[Q.k]==o[0];
+    return `<button class="qz-opt${o[3]&&Q.k!='kit'||o[4]?' wide':''}${on?' on':''}" data-qzopt="${o[0]}">`
+     +(o[2]?`<img src="${o[2]}" alt="" loading="lazy">`:'')
+     +`<span>${o[1]}${Q.k=='kit'?`<small>${o[3]}</small>`:''}</span></button>`}).join('')
+  +`</div><div class="qz-nav">`
+  +(st.step>0?`<button class="qz-back" data-qzback>← Voltar</button>`:'')
+  +(Q.multi?`<button class="qz-next" data-qznext>Continuar</button>`:'')
+  +`</div>`+(st.step==0?`<a class="qz-alt" href="questionario.html">Quero uma marmita 100% personalizada →</a>`:'');
+  pn.scrollTop=0;return}
+ if(!st.kit)st.kit=qzKit(st.ans);
+ const items=st.kit.items;
+ if(!items.length){
+  pn.innerHTML=qzHead(4)+`<p class="sub">Com essas restrições a gente não achou prato no cardápio atual. 😅</p>`
+  +`<a class="qz-alt" href="questionario.html">Conta pra gente no questionário personalizado →</a>`
+  +`<div class="qz-nav"><button class="qz-back" data-qzrestart>Refazer o quiz</button></div>`;
+  return}
+ let u=0,sub=0;
+ const rows=items.map((it,i)=>{const p=P.find(x=>x.id==it.id);u+=it.q;sub+=it.q*p.p;
+  return `<div class="qz-it">${IMG[p.cod]?`<img src="${IMG[p.cod]}" alt="${esc(p.n)}" loading="lazy">`:'<span class="qz-noimg"></span>'}`
+  +`<div class="qz-in"><div class="qz-nm">${esc(p.n)}</div><span class="qz-pr">${R(p.p)}</span>`
+  +(ATENCAO[p.cod]?`<span class="qz-att">📸 Foto em produção 👩‍🍳</span>`:'')
+  +`<button class="qz-swap" data-qzswap="${i}">Trocar sugestão</button></div>`
+  +`<div class="st"><button data-qzq="-1" data-qzi="${i}" aria-label="Menos">−</button><b>${it.q}</b><button data-qzq="1" data-qzi="${i}" aria-label="Mais">+</button></div></div>`}).join('');
+ const pct=tier(u),dv=Math.round(sub*pct)/100;
+ pn.innerHTML=qzHead(4)
+ +`<p class="sub" style="font-size:15px;margin-bottom:12px">Montamos esse kit com a sua cara. Ajuste as quantidades, troque o que quiser e adicione ao carrinho.</p>`
+ +rows
+ +`<div class="qz-sum"><div class="r"><span>Subtotal (${u} ${u==1?'marmita':'marmitas'})</span><b>${R(sub)}</b></div>`
+ +(dv?`<div class="r"><span>Desconto do kit (${pct}%)</span><b class="in2">− ${R(dv)}</b></div>`:'')
+ +`<div class="r tt"><span>Total do kit</span><span>${R(sub-dv)}</span></div></div>`
+ +(tot().u?`<p class="qz-note">Você já tem itens no carrinho: o desconto final é calculado no pedido todo.</p>`:'')
+ +`<button class="qz-add" data-qzadd ${u?'':'disabled'}>Adicionar ao carrinho</button>`
+ +`<div class="qz-nav"><button class="qz-back" data-qzrestart>Refazer o quiz</button></div>`
+ +`<a class="qz-alt" href="questionario.html">Quero uma marmita 100% personalizada →</a>`;
+ pn.scrollTop=0}
+function qzSwap(i){const st=qzState,cur=st.kit.items.map(it=>it.id);
+ const outros=st.kit.items.filter((it,j)=>j!=i).map(it=>P.find(p=>p.id==it.id));
+ const next=st.kit.rank.find(id=>!cur.includes(id)&&!outros.some(p=>qzSim(p,P.find(x=>x.id==id))));
+ if(next==null){toast('Não temos outra sugestão pra esse perfil 😅');return}
+ st.kit.items[i].id=next;qzRender()}
+function qzAddCart(){let n=0;
+ qzState.kit.items.forEach(it=>{if(it.q>0){cart[it.id]=(cart[it.id]||0)+it.q;n+=it.q}});
+ if(!n)return;
+ savedBanner=false;save();grid();upCart();repUI();kitUI();qzClose();
+ const h=$('#hc');if(h){h.classList.remove('bump');void h.offsetWidth;h.classList.add('bump')}
+ toast('Kit adicionado ao carrinho 💚 É só revisar e finalizar')}
+$('#qzOpen').addEventListener('click',qzOpen);
+$('#qz').addEventListener('click',e=>{
+ if(e.target.closest('.qz-bg,[data-qzclose]')){qzClose();return}
+ const st=qzState;if(!st)return;
+ const opt=e.target.closest('[data-qzopt]');
+ if(opt){const Q=QZ_Q[st.step],v=opt.dataset.qzopt;
+  if(Q.multi){const i=st.ans.evita.indexOf(v);i>=0?st.ans.evita.splice(i,1):st.ans.evita.push(v);qzRender()}
+  else{st.ans[Q.k]=Q.k=='kit'?+v:v;st.step++;qzRender()}
+  return}
+ if(e.target.closest('[data-qznext]')){st.step++;qzRender();return}
+ if(e.target.closest('[data-qzback]')){st.step=Math.max(0,st.step-1);qzRender();return}
+ if(e.target.closest('[data-qzrestart]')){qzOpen();return}
+ const sw=e.target.closest('[data-qzswap]');if(sw){qzSwap(+sw.dataset.qzswap);return}
+ const qb=e.target.closest('[data-qzq]');
+ if(qb){const it=st.kit.items[+qb.dataset.qzi];it.q=Math.max(0,it.q+ +qb.dataset.qzq);qzRender();return}
+ if(e.target.closest('[data-qzadd]'))qzAddCart()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&$('#qz').classList.contains('on'))qzClose()});
+/*QUIZ-FIM*/
+
+</script>
+</body>
+</html>
