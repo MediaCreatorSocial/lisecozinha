@@ -154,6 +154,8 @@
             '<label for="lrTelefone">Seu WhatsApp (com DDD)</label>' +
             '<input class="lr-telefone" id="lrTelefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(48) 99999-9999">' +
             '<p class="lr-dica">É só pra identificar o seu giro — 1 giro por pessoa, sem spam.</p>' +
+            '<p class="lr-priv">Ao girar, você concorda com o uso do seu telefone para o giro e o cupom. ' +
+            '<a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a></p>' +
             '<p class="lr-erro" role="alert"></p>' +
             '<button class="lr-principal" type="submit">Quero girar</button>' +
           '</form>' +
@@ -646,18 +648,11 @@
     if (btn) btn.addEventListener('click', function () { abrir(novasOpcoes); });
   }
 
-  function talvezAbrirAuto(novasOpcoes) {
-    novasOpcoes = novasOpcoes || {};
-    if (cupomValido(getCupom())) return false;
-    if (jaGirouLocal() || conhecidoAntigoLocal() ||
-        lerLocal('lise_roleta_antigo') || novasOpcoes.clienteAntigo) return false;
-    var fechada = Number(lerLocal('lise_roleta_fechada') || 0);
-    if (fechada && Date.now() - fechada < 7 * 24 * 60 * 60 * 1000) return false;
-    setTimeout(function () {
-      if (!document.hidden) abrir(novasOpcoes);
-    }, novasOpcoes.atraso == null ? 1100 : novasOpcoes.atraso);
-    return true;
-  }
+  /* A roleta NAO abre sozinha ao chegar na pagina (decisao 21/12/2026):
+     o caminho e o banner (montarConvite); so ao tocar nele ela abre e
+     pede o telefone. Esta funcao fica como no-op para paginas em cache
+     que ainda a chamem nao abrirem a roleta automaticamente. */
+  function talvezAbrirAuto() { return false; }
 
   window.LiseRoleta = {
     abrir: abrir,

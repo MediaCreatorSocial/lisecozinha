@@ -68,3 +68,5 @@
 .lr-toast{position:sticky;bottom:12px;z-index:13;width:max-content;max-width:calc(100% - 24px);margin:16px auto 0;background:#1f663a;color:#fff;font-size:14px;font-weight:600;line-height:1.45;text-align:center;padding:13px 18px;border-radius:16px;box-shadow:0 12px 28px rgba(31,102,58,.4);opacity:0;pointer-events:none;transition:opacity .3s ease}
 .lr-toast.visivel{opacity:1}
 @media(prefers-reduced-motion:reduce){.lr-card,.lr-tela.ativa,.lr-resultado.visivel,.lr-centro.girando{animation:none}.lr-roda,.lr-ponteiro{transition:none}}
+
+.lr-priv{margin:8px 2px 0;font-size:12.5px;line-height:1.45;color:#7a6a58}.lr-priv a{color:#1f663a;font-weight:700}

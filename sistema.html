@@ -103,11 +103,18 @@ details.mais .acts{margin-top:8px}
 .tutcard{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);color:var(--ink);box-shadow:var(--sh);padding:14px 16px;margin-bottom:10px}
 .tutcard .ic{font-size:30px;flex:none}.tutcard b{font-size:17px;display:block}.tutcard .mut{font-size:14px}
 .histrow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}.histrow:last-child{border-bottom:0}
+#avisoNaoSalvo{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;display:none;align-items:center;gap:12px;background:#b3261e;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 8px 28px rgba(120,20,10,.4);font-weight:700;font-size:16px}
+#avisoNaoSalvo button{width:auto;flex:none;background:#fff;color:#b3261e;min-height:48px}
+.pratofoto{width:64px;height:64px;object-fit:cover;border-radius:14px;flex:none;background:#fdeadd}
+.pratosemfoto{width:64px;height:64px;border-radius:14px;flex:none;background:#fdeadd;display:grid;place-content:center;font-size:28px}
+.fotoprev{width:100%;height:190px;object-fit:cover;border-radius:14px;background:#fdeadd;display:block}
+.checkbig{display:flex;gap:12px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:3px 0 10px;font-size:16px;color:var(--ink);cursor:pointer}
+.checkbig input{width:28px;height:28px;margin:0;flex:none;accent-color:var(--td)}
 </style>
 </head>
 <body>
 <header><button id="burger" onclick="tm()" aria-label="Abrir menu"><i></i><i></i><i></i></button><div><img src="logo.png" alt="Lise Cozinha" style="height:38px;display:block"><small id="sb"></small></div><button id="webBadge" onclick="go('web')" style="display:none;margin-left:auto;width:auto;min-height:44px;padding:8px 14px;background:#c0392b;color:#fff;border-radius:99px;font-weight:800;box-shadow:0 4px 14px rgba(192,57,43,.4)">🛍️ <span id="webBadgeN">0</span> novo(s)</button><span id="st" class="chip n" style="margin-left:auto;display:none"></span></header>
-<div id="nav"></div><main id="app"></main>
+<div id="nav"></div><main id="app"></main><div id="avisoNaoSalvo" role="alert"><span>⚠️ Mudança ainda não salva — não feche o sistema. Ele tenta de novo sozinho quando a internet voltar.</span><button onclick="salvarAgora()">Tentar salvar agora</button></div>
 <script>function showErr(m){var a=document.getElementById('app');if(a)a.innerHTML='<div class="card alert" style="margin-top:20px"><b>Erro no sistema</b><div class="mut" style="word-break:break-all;margin-top:6px">'+String(m).replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div></div>'}
 window.addEventListener('error',function(e){showErr(e.message||'erro desconhecido')});window.addEventListener('unhandledrejection',function(e){showErr(String(e.reason&&e.reason.message||e.reason))});</script><div id="modal"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -120,17 +127,17 @@ const geo={'Gravatal':['Green Park Residence','Jardim Mariana','Centro'],'Armaz�
 const fr={'Gravatal':10,'Armazém':3,'Tubarão':15,'Capivari de Baixo':15,'Braço do Norte':15,'São Ludgero':15,'Orleans':15,'Pedras Grandes':15,'São Martinho':15};
 const dias={'Gravatal':'segundas e quartas','Armazém':'conforme a rota da semana','Tubarão':'segundas e quartas','Braço do Norte':'segundas e quartas','São Ludgero':'segundas e quartas','São Martinho':'segundas e quartas','Capivari de Baixo':'a confirmar','Orleans':'a confirmar','Pedras Grandes':'a confirmar'};
 const clients=[];
-const prods=[{"id": 1, "cod": "01", "n": "Frango desfiado", "cat": "Frango", "w": 120, "p": 22.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 2, "cod": "02", "n": "Estrogonofe fit de frango, arroz branco e batata rústica", "cat": "Frango", "w": 300, "p": 23.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 3, "cod": "03", "n": "Panqueca fit de frango", "cat": "Frango", "w": 300, "p": 23.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 4, "cod": "04", "n": "Frango grelhado, arroz branco com cúrcuma e feijão", "cat": "Frango", "w": 300, "p": 23.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 5, "cod": "05", "n": "Escondidinho de batata inglesa com frango", "cat": "Frango", "w": 300, "p": 23.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 6, "cod": "06", "n": "Frango desfiado, purê de aipim e legumes", "cat": "Frango", "w": 300, "p": 23.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 7, "cod": "07", "n": "Escondidinho de aipim com frango", "cat": "Frango", "w": 300, "p": 23.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 8, "cod": "08", "n": "Frango desfiado com batata doce", "cat": "Frango", "w": 300, "p": 23.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 9, "cod": "09", "n": "Almôndega de frango à bolonhesa e macarrão sem glúten", "cat": "Frango", "w": 300, "p": 28.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 10, "cod": "10", "n": "Sobrecoxa ao molho de laranja assada e purê de batata inglesa", "cat": "Frango", "w": 300, "p": 23.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 11, "cod": "11", "n": "Frango desfiado, arroz primavera e creme de milho", "cat": "Frango", "w": 300, "p": 23.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 12, "cod": "12", "n": "Risoto de frango com alho poró", "cat": "Frango", "w": 300, "p": 23.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 13, "cod": "13", "n": "Sopa de frango com legumes", "cat": "Frango", "w": 450, "p": 22, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 14, "cod": "14", "n": "Caldo de aipim com frango e couve", "cat": "Frango", "w": 450, "p": 22, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": false}, {"id": 15, "cod": "15", "n": "Caldo de aipim com frango, calabresa e bacon", "cat": "Frango", "w": 450, "p": 23, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 16, "cod": "16", "n": "Escondidinho de batata baroa com carne de panela desfiada", "cat": "Carne", "w": 300, "p": 24.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 17, "cod": "17", "n": "Escondidinho de abóbora com carne moída", "cat": "Carne", "w": 300, "p": 24.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 18, "cod": "18", "n": "Macarrão sem glúten à bolonhesa", "cat": "Carne", "w": 300, "p": 24.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 19, "cod": "19", "n": "Carne de panela com legumes e arroz integral", "cat": "Carne", "w": 300, "p": 24.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 20, "cod": "20", "n": "Carne moída, arroz branco e feijão", "cat": "Carne", "w": 300, "p": 24.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 21, "cod": "21", "n": "Carne de panela desfiada, abóbora ensopada e couve refogada", "cat": "Carne", "w": 300, "p": 24.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 22, "cod": "22", "n": "Carne moída com cenoura, arroz branco com brócolis e batata doce assada", "cat": "Carne", "w": 300, "p": 24.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": false}, {"id": 23, "cod": "23", "n": "Creme de abóbora com carne de panela desfiada", "cat": "Carne", "w": 450, "p": 23, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": false}, {"id": 24, "cod": "24", "n": "Caldo de aipim com carne desfiada e bacon", "cat": "Carne", "w": 450, "p": 23, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": false}, {"id": 25, "cod": "25", "n": "Panqueca de carne 150g de proteína", "cat": "Carne", "w": 350, "p": 25.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": false}, {"id": 26, "cod": "27", "n": "Filé de tilápia grelhado, arroz, feijão e abóbora ensopada", "cat": "Peixe", "w": 300, "p": 32.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 27, "cod": "28", "n": "Filé mignon suíno grelhado com cebola caramelizada e purê de batata inglesa", "cat": "Porco", "w": 300, "p": 24.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 28, "cod": "29", "n": "Creme de batata com alho poró, calabresa e bacon", "cat": "Porco", "w": 450, "p": 22, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 29, "cod": "30", "n": "Minestra com calabresa e bacon", "cat": "Porco", "w": 450, "p": 23, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 30, "cod": "31", "n": "Feijoada fit arroz e couve mineira (170 g de feijoada)", "cat": "Porco", "w": 300, "p": 25.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 31, "cod": "32", "n": "Canja de filé de sobrecoxa", "cat": "Porco", "w": 450, "p": 22, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 32, "cod": "N1", "n": "Almôndega de carne com molho purê de aipim", "cat": "Carne", "nov": true, "w": 0, "p": 28.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 33, "cod": "N2", "n": "Escondidinho de aipim com carne moída", "cat": "Carne", "nov": true, "w": 0, "p": 24.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 34, "cod": "N3", "n": "Risoto de abóbora cabotia carne de panela desfiada", "cat": "Carne", "nov": true, "w": 0, "p": 28.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 35, "cod": "N4", "n": "Carne em tiras arroz cremoso de abóbora cabotia", "cat": "Carne", "nov": true, "w": 0, "p": 28.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 36, "cod": "N5", "n": "Panqueca de carne de panela desfiada", "cat": "Carne", "nov": true, "w": 0, "p": 28.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 37, "cod": "N6", "n": "Feijoada fit", "cat": "Porco", "nov": true, "w": 0, "p": 25.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": false}, {"id": 38, "cod": "N7", "n": "Sobrecoxa ao molho arroz e feijão vermelho", "cat": "Frango", "nov": true, "w": 0, "p": 24.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 39, "cod": "N8", "n": "Fricassê de frango e arroz", "cat": "Frango", "nov": true, "w": 0, "p": 23.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 40, "cod": "N9", "n": "Frango com cúrcuma milho e purê de batata baroa", "cat": "Frango", "nov": true, "w": 0, "p": 23.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": false}, {"id": 41, "cod": "N10", "n": "Panqueca de carne moída com 150g de proteína", "cat": "Carne", "nov": true, "w": 0, "p": 28.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 42, "cod": "N11", "n": "Escondidinho de aipim com carne de panela", "cat": "Carne", "nov": true, "w": 0, "p": 28.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 43, "cod": "N12", "n": "Frango xadrez", "cat": "Frango", "nov": true, "w": 0, "p": 23.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 44, "cod": "N13", "n": "Filé de tilápia arroz feijão e abóbora ensopada", "cat": "Peixe", "nov": true, "w": 0, "p": 32.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": false}, {"id": 45, "cod": "N14", "n": "Frango à parmegiana", "cat": "Frango", "nov": true, "w": 0, "p": 32.5, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 46, "cod": "N15", "n": "Penne ao molho bechamel", "cat": "Massas", "nov": true, "w": 0, "p": 26.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 47, "cod": "N16", "n": "Lasanha de frango", "cat": "Frango", "nov": true, "w": 0, "p": 32.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 48, "cod": "N17", "n": "Nhoque", "cat": "Massas", "nov": true, "w": 0, "p": 28.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 49, "cod": "N18", "n": "Carne desfiada com purê de batata", "cat": "Carne", "nov": true, "w": 0, "p": 24.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}];
+const prods=[{"id": 1, "cod": "01", "n": "Frango desfiado", "cat": "Frango", "w": 120, "p": 12.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 2, "cod": "02", "n": "Estrogonofe fit de frango, arroz branco e batata rústica", "cat": "Frango", "w": 300, "p": 23.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 3, "cod": "03", "n": "Panqueca fit de frango", "cat": "Frango", "w": 300, "p": 23.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 4, "cod": "04", "n": "Frango grelhado, arroz branco com cúrcuma e feijão", "cat": "Frango", "w": 300, "p": 23.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 5, "cod": "05", "n": "Escondidinho de batata inglesa com frango", "cat": "Frango", "w": 300, "p": 23.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 6, "cod": "06", "n": "Frango desfiado, purê de aipim e legumes", "cat": "Frango", "w": 300, "p": 23.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 7, "cod": "07", "n": "Escondidinho de aipim com frango", "cat": "Frango", "w": 300, "p": 23.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 8, "cod": "08", "n": "Frango desfiado com batata doce", "cat": "Frango", "w": 300, "p": 23.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 9, "cod": "09", "n": "Almôndega de frango à bolonhesa e macarrão sem glúten", "cat": "Frango", "w": 300, "p": 23.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 10, "cod": "10", "n": "Sobrecoxa assada ao molho de laranja e purê de batata inglesa", "cat": "Frango", "w": 300, "p": 23.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 11, "cod": "11", "n": "Frango desfiado, arroz primavera e creme de milho", "cat": "Frango", "w": 300, "p": 23.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 12, "cod": "12", "n": "Risoto de frango com alho poró", "cat": "Frango", "w": 300, "p": 23.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 13, "cod": "13", "n": "Sopa de frango com legumes", "cat": "Frango", "w": 450, "p": 22, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 14, "cod": "14", "n": "Caldo de aipim com frango e couve", "cat": "Frango", "w": 450, "p": 22, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": false}, {"id": 15, "cod": "15", "n": "Caldo de aipim com frango, calabresa e bacon", "cat": "Frango", "w": 450, "p": 23, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 16, "cod": "16", "n": "Escondidinho de batata baroa com carne de panela desfiada", "cat": "Carne", "w": 300, "p": 24.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 17, "cod": "17", "n": "Escondidinho de abóbora com carne moída", "cat": "Carne", "w": 300, "p": 24.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 18, "cod": "18", "n": "Macarrão sem glúten à bolonhesa", "cat": "Carne", "w": 300, "p": 24.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 19, "cod": "19", "n": "Carne de panela com legumes e arroz integral", "cat": "Carne", "w": 300, "p": 24.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 20, "cod": "20", "n": "Carne moída, arroz branco e feijão", "cat": "Carne", "w": 300, "p": 24.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 21, "cod": "21", "n": "Carne de panela desfiada, abóbora ensopada e couve refogada", "cat": "Carne", "w": 300, "p": 24.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 22, "cod": "22", "n": "Carne moída com cenoura, arroz branco com brócolis e batata doce assada", "cat": "Carne", "w": 300, "p": 24.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": false}, {"id": 23, "cod": "23", "n": "Creme de abóbora com carne de panela desfiada", "cat": "Carne", "w": 450, "p": 23, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": false}, {"id": 24, "cod": "24", "n": "Caldo de aipim com carne desfiada e bacon", "cat": "Carne", "w": 450, "p": 23, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": false}, {"id": 25, "cod": "25", "n": "Panqueca de carne 150g de proteína", "cat": "Carne", "w": 350, "p": 25.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": false}, {"id": 26, "cod": "27", "n": "Filé de tilápia grelhado, arroz, feijão e abóbora ensopada", "cat": "Peixe", "w": 300, "p": 32.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 27, "cod": "28", "n": "Filé mignon suíno grelhado com cebola caramelizada e purê de batata inglesa", "cat": "Porco", "w": 300, "p": 24.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 28, "cod": "29", "n": "Creme de batata com alho poró, calabresa e bacon", "cat": "Porco", "w": 450, "p": 22, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 29, "cod": "30", "n": "Minestra com calabresa e bacon", "cat": "Porco", "w": 450, "p": 23, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 30, "cod": "31", "n": "Feijoada fit arroz e couve mineira (170 g de feijoada)", "cat": "Porco", "w": 300, "p": 25.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 31, "cod": "32", "n": "Canja de filé de sobrecoxa", "cat": "Porco", "w": 450, "p": 22, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 32, "cod": "N1", "n": "Almôndega de carne ao molho com purê de aipim", "cat": "Carne", "nov": true, "w": 0, "p": 28.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 33, "cod": "N2", "n": "Escondidinho de aipim com carne moída", "cat": "Carne", "nov": true, "w": 0, "p": 24.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 34, "cod": "N3", "n": "Risoto de abóbora cabotiá com carne de panela desfiada", "cat": "Carne", "nov": true, "w": 0, "p": 28.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 35, "cod": "N4", "n": "Carne em tiras com arroz cremoso de abóbora cabotiá", "cat": "Carne", "nov": true, "w": 0, "p": 28.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 36, "cod": "N5", "n": "Panqueca de carne de panela desfiada", "cat": "Carne", "nov": true, "w": 0, "p": 28.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 37, "cod": "N6", "n": "Feijoada fit", "cat": "Porco", "nov": true, "w": 0, "p": 25.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": false}, {"id": 38, "cod": "N7", "n": "Sobrecoxa ao molho, arroz e feijão-vermelho", "cat": "Frango", "nov": true, "w": 0, "p": 24.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 39, "cod": "N8", "n": "Fricassê de frango e arroz", "cat": "Frango", "nov": true, "w": 0, "p": 23.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 40, "cod": "N9", "n": "Frango com cúrcuma milho e purê de batata baroa", "cat": "Frango", "nov": true, "w": 0, "p": 23.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": false}, {"id": 41, "cod": "N10", "n": "Panqueca de carne moída com 150g de proteína", "cat": "Carne", "nov": true, "w": 0, "p": 28.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 42, "cod": "N11", "n": "Escondidinho de aipim com carne de panela", "cat": "Carne", "nov": true, "w": 0, "p": 28.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 43, "cod": "N12", "n": "Frango xadrez", "cat": "Frango", "nov": true, "w": 0, "p": 23.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 44, "cod": "N13", "n": "Filé de tilápia arroz feijão e abóbora ensopada", "cat": "Peixe", "nov": true, "w": 0, "p": 32.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": false}, {"id": 45, "cod": "N14", "n": "Frango à parmegiana", "cat": "Frango", "nov": true, "w": 0, "p": 32.5, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 46, "cod": "N15", "n": "Penne ao molho bechamel", "cat": "Massas", "nov": true, "w": 0, "p": 26.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 47, "cod": "N16", "n": "Lasanha de frango", "cat": "Frango", "nov": true, "w": 0, "p": 32.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 48, "cod": "N17", "n": "Nhoque", "cat": "Massas", "nov": true, "w": 0, "p": 28.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": true}, {"id": 49, "cod": "N18", "n": "Carne desfiada com purê de batata", "cat": "Carne", "nov": true, "w": 0, "p": 24.9, "c": 0, "emb": 0, "mo": 0, "fx": 30, "est": 0, "min": 0, "ativo": false}];
 const cbs=[];
 const ins=[{"n": "Arroz", "u": "g", "q": 0, "min": 3000, "c": 0}, {"n": "Filé de frango", "u": "g", "q": 0, "min": 4000, "c": 0}, {"n": "Pote 500 ml", "u": "un", "q": 0, "min": 50, "c": 0}, {"n": "Tampa", "u": "un", "q": 0, "min": 50, "c": 0}, {"n": "Papel da etiquetadora", "u": "un", "q": 0, "min": 10, "c": 0}];
 const orders=[];
 const lanc=[];
 const cats={in:['Venda','Frete recebido','Outras entradas'],out:['Insumos','Embalagem','Gás e luz','Combustível/entrega','Outras saídas']};
 const EM={Frango:'🍗',Carne:'🥩',Peixe:'🐟',Porco:'🐖',Massas:'🍝',Combos:'🎁',Novidades:'⭐',Outras:'🥗'};
-const titles={home:'Início',ven:'Vendas',new:'Nova venda',ent:'Entregas',kit:'Cozinha',cli:'Clientes',pref:'Preferências',prop:'Propostas',pbuild:'Montar proposta',web:'Pedidos online',reg:'Cliente',fin:'Financeiro',fre:'Cidades e fretes',cfg:'Configurações',tut:'Tutoriais'};
-const mn=[['#dia','','Dia a dia'],['home','🏠','Início'],['new','🛒','Nova venda'],['ven','🧾','Vendas'],['web','🛍️','Pedidos do site'],['ent','🚚','Entregas'],['kit','🍲','Cozinha'],['#cad','','Clientes'],['cli','👥','Clientes'],['pref','📝','Preferências'],['prop','📋','Propostas'],['#aj','','Dinheiro e ajustes'],['fin','💰','Financeiro'],['fre','📍','Cidades e fretes'],['tut','📖','Tutoriais'],['cfg','⚙️','Configurações']];
+const titles={home:'Início',ven:'Vendas',new:'Nova venda',ent:'Entregas',kit:'Cozinha',cli:'Clientes',pref:'Preferências',prop:'Propostas',pbuild:'Montar proposta',web:'Pedidos online',reg:'Cliente',fin:'Financeiro',fre:'Cidades e fretes',cfg:'Configurações',tut:'Tutoriais',card:'Cardápio'};
+const mn=[['#dia','','Dia a dia'],['home','🏠','Início'],['new','🛒','Nova venda'],['ven','🧾','Vendas'],['web','🛍️','Pedidos do site'],['ent','🚚','Entregas'],['kit','🍲','Cozinha'],['card','🍽️','Cardápio'],['#cad','','Clientes'],['cli','👥','Clientes'],['pref','📝','Preferências'],['prop','📋','Propostas'],['#aj','','Dinheiro e ajustes'],['fin','💰','Financeiro'],['fre','📍','Cidades e fretes'],['tut','📖','Tutoriais'],['cfg','⚙️','Configurações']];
 let tab='home',back='cli',open=false,ks='ped',draft=nd(),cf=nc(),compra={i:0,q:'',u:'kg',v:''},ms='',mf='todas',is='',inf='todas',ff='todos',cs='',vf='',vs='',pq={},cq={},cbf={n:'',q:{},desc:10,id:null},cbBusca='',lf={t:'in',desc:'',v:'',cat:'Venda',forma:'Pix'},seq=1,cur=null,stream=null,scanOn=false;
-let cfg={combos:true,insumos:true,arqResp:[],arqWeb:[],perfis:{},hist:[],assinResp:{},assinWeb:{}},euEmail='',producoes=[],vbusca='',vfilt='todas',prodq={},prodsrch='',prefBusca='',prefArq=false,webArq=false,cliArq=false,editCli=null,tutBusca='',tutSel=null;
+let cfg={combos:true,insumos:true,arqResp:[],arqWeb:[],perfis:{},hist:[],assinResp:{},assinWeb:{},ultimaCopia:null},euEmail='',producoes=[],vbusca='',vfilt='todas',prodq={},prodsrch='',prefBusca='',prefArq=false,webArq=false,cliArq=false,editCli=null,tutBusca='',tutSel=null;
 function nd(){return{cl:null,busca:'',pay:'',paid:false,ent:'entrega',q:{},editId:null,obs:'',extra:[],dia:'',hora:''}}function nc(n=''){return{n,tel:'',end:'',cid:'Tubarão',b:'Dehon',loc:'',int:'Médio',pref:''}}
 const cl=id=>clients.find(c=>c.id==id),pr=id=>prods.find(p=>p.id==id),cb=id=>cbs.find(c=>c.id==id),obj=x=>x.t=='x'?x:(x.t=='c'?cb(x.id):pr(x.id));
 const cost=p=>p.c+p.emb+p.mo+p.c*p.fx/100,comps=x=>x.t=='x'?(x.pid?[[x.pid,x.q]]:[]):(x.t=='p'?[[x.id,x.q]]:cb(x.id).it.map(i=>[i.p,i.q*x.q]));
@@ -201,7 +208,7 @@ function render(){
  document.body.style.overflow=open?'hidden':'';
  $('sb').innerHTML=esc(titles[tab])+(euEmail?' · <span class="perfilbadge">'+seloPerfil()+'</span>':'');
  $('nav').innerHTML=open?`<div id="ov" onclick="tm()"></div><div id="dr"><h3>Lise Cozinha</h3><p>Marmitas fitness${euEmail?'<br><span class="perfilbadge" style="margin-top:4px">'+seloPerfil()+'</span> <span style="font-size:12.5px">'+esc(euEmail)+'</span>':''}</p>${mn.map(([k,i,l])=>k[0]=='#'?`<div class="drsec">${l}</div>`:`<button class="${tab==k?'on':''}" onclick="go('${k}')">${i} ${l}${k=='web'&&unseenW()?' <span class="chip a" style="margin-left:6px">'+unseenW()+'</span>':''}${k=='pref'&&unseen()?' <span class="chip a" style="margin-left:6px">'+unseen()+'</span>':''}</button>`).join('')}<button onclick="sair()">🚪 Sair</button></div>`:'';
- app.innerHTML={home,ven:vendas,new:novo,ent:entregas,kit:cozinha,cli:clientes,pref:prefs,prop:propostas,pbuild:pbuild,web:webTab,reg:cadastro,fin:financeiro,fre:fretes,cfg:configuracoes,tut:tutoriais}[tab]();if(tab=='new')sug();
+ app.innerHTML={home,ven:vendas,new:novo,ent:entregas,kit:cozinha,cli:clientes,pref:prefs,prop:propostas,pbuild:pbuild,web:webTab,reg:cadastro,fin:financeiro,fre:fretes,cfg:configuracoes,tut:tutoriais,card:cardapioArea}[tab]();if(tab=='new')sug();
  if(y&&scrollY!==y)scrollTo(0,y);
 }
 function entrada(desc,v,forma){lanc.unshift({id:seq++,t:'in',d:hoje(),desc,cat:'Venda',forma,v})}
@@ -209,7 +216,7 @@ function home(){
  const ativas=orders.filter(o=>!o.arq),pend=ativas.filter(o=>!o.paid),fat=ativas.reduce((s,o)=>s+subt(o.it)-(o.dv||0),0),cu=ativas.reduce((s,o)=>s+ocost(o),0);
  const bi=cfg.insumos===false?0:ins.filter(i=>i.q<i.min).length,bm=prods.filter(p=>p.ativo!==false&&p.est<p.min).length;
  return `<div class="hero"><div class="mut">Hoje na cozinha</div><div class="g2" style="margin-top:8px"><div><div class="mut">A produzir</div><div class="big">${ativas.filter(o=>o.st=='produzir').reduce((s,o)=>s+cnt(o.it),0)}</div></div><div><div class="mut">Para entregar</div><div class="big">${ativas.filter(o=>o.st=='entrega').length}</div></div></div><div class="g2" style="margin-top:12px"><button class="atalho" onclick="novaVenda()">🛒 Nova venda</button><button class="atalho" onclick="go('web')">🛍️ Pedidos do site${unseenW()?' ('+unseenW()+' novo)':''}</button><button class="atalho" onclick="go('ent')">🚚 Entregas</button><button class="atalho" onclick="ks='prod';go('kit')">👩‍🍳 Registrar produção</button></div></div>
- ${bi+bm?`<div class="card alert"><b>⚠️ Atenção no estoque</b><div class="mut">${bi} insumo(s) e ${bm} marmita(s) abaixo do mínimo</div><button class="sm sec" style="margin-top:8px" onclick="ks='mar';go('kit')">Ver na cozinha</button></div>`:''}
+ ${lembreteCopiaHtml()}${bi+bm?`<div class="card alert"><b>⚠️ Atenção no estoque</b><div class="mut">${bi} insumo(s) e ${bm} marmita(s) abaixo do mínimo</div><button class="sm sec" style="margin-top:8px" onclick="ks='mar';go('kit')">Ver na cozinha</button></div>`:''}
  ${unseen()?`<div class="card alert"><b>📝 ${unseen()} nova(s) preferência(s) de cliente</b><div><button class="sm sec" style="margin-top:8px" onclick="go('pref')">Ver preferências novas</button></div></div>`:''}<div class="card"><div class="mut">Pagamentos pendentes</div>${pend.length?`<div class="big">${R(pend.reduce((s,o)=>s+tot(o),0))}</div>${pend.slice(0,5).map(o=>`<div class="row" style="margin-top:8px"><span>${esc(cl(o.cl).n)} · ${esc(o.pay)}</span><button class="sm sec" onclick="paga(${o.id})">💰 Recebi</button></div>`).join('')}${pend.length>5?`<button class="sec" style="margin-top:10px" onclick="go('ven')">Ver todas as vendas a receber (${pend.length})</button>`:''}`:'<div style="font-size:17px;margin-top:4px">✓ Nada a receber. Tudo pago!</div>'}</div>
  ${unseenW()?`<div class="card alert"><b>🛍️ ${unseenW()} novo(s) pedido(s) online</b><div><button class="sm sec" style="margin-top:8px" onclick="go('web')">Ver pedidos do site</button></div></div>`:''}<h2>Resumo do dia</h2><div class="card">${[['Marmitas vendidas',ativas.reduce((s,o)=>s+cnt(o.it),0)],['Fretes somados',R(ativas.reduce((s,o)=>s+o.frete,0))],['Custo estimado',R(cu)],['Lucro estimado',cu>0?R(fat-cu):'sem custos lançados']].map(([a,b])=>`<div class="row" style="padding:4px 0"><span>${a}</span><b>${b}</b></div>`).join('')}</div><button class="sec" onclick="go('tut')">📖 Precisa de ajuda? Veja os tutoriais passo a passo</button>`;
 }
@@ -533,8 +540,8 @@ function marmitas(){
 function mlist(){const t=ms.trim().toLowerCase(),a=prods.filter(p=>p.n.toLowerCase().includes(t)&&pass(mf,p.est,p.min)).slice().sort(alfa);
  return a.length?a.map(p=>{const lu=p.p-cost(p);return `<div class="card"><div class="row"><div class="row" style="justify-content:flex-start"><div class="th">${EM[p.cat]||'🥗'}</div><div><b>${esc(p.n)}</b><div class="mut">${p.cod?'nº '+esc(p.cod)+' · ':''}${esc(p.cat)}${p.nov?' · novidade':''} · ${R(p.p)}</div></div></div>${p.ativo===false?'<span class="chip r">Pausada</span>':''}</div>
  <div style="margin-top:8px">${stkBadge(p.est)}${p.min?' '+chip(p.est,p.min):''}</div>${p.min?bar(p.est,p.min)+'<div class="row mut"><span>mínimo '+p.min+'</span>'+(p.c?'<span class="'+(lu>=0?'in':'out')+'">sobra '+R(lu)+'</span>':'')+'</div>':(p.c?'<div class="row mut"><span></span><span class="'+(lu>=0?'in':'out')+'">sobra '+R(lu)+'</span></div>':'')}
- <div class="acts"><button class="sec" onclick="ks='prod';prodsrch='${esc(p.n).replace(/'/g,"\\'")}';render()">👩‍🍳 Produzi esta</button><button class="sec" onclick="lucro(${p.id})">💰 Preço e lucro</button></div></div>`}).join(''):`<div class="card mut">Nenhuma marmita encontrada.</div>`}
-function addM(){const n=$('nn').value.trim();if(!n)return alert('Digite o nome da marmita.');prods.push({id:Math.max(0,...prods.map(x=>x.id||0))+1,n,cat:$('nc').value,w:330,p:P($('np').value)||0,c:0,emb:1.15,mo:3.5,fx:30,est:0,min:parseInt($('nm').value)||0,ativo:true});render()}
+ <div class="acts"><button class="sec" onclick="ks='prod';prodsrch='${esc(p.n).replace(/'/g,"\\'")}';render()">👩‍🍳 Produzi esta</button><button class="sec" onclick="lucro(${p.id})">💰 Preço e lucro</button></div><button class="sec" style="margin-top:8px" onclick="go('card');editarPrato(${p.id})">🍽️ Editar nome, preço ou foto no Cardápio</button></div>`}).join(''):`<div class="card mut">Nenhuma marmita encontrada.</div>`}
+function addM(){const n=$('nn').value.trim();if(!n)return alert('Digite o nome da marmita.');const np={id:Math.max(0,...prods.map(x=>x.id||0))+1,cod:'P'+(Math.max(0,...prods.map(x=>x.id||0))+1),n,cat:$('nc').value,w:330,p:P($('np').value)||0,c:0,emb:1.15,mo:3.5,fx:30,est:0,min:parseInt($('nm').value)||0,ativo:true};prods.push(np);assinar(np,'cardapio');registrar('adicionou o prato “'+n+'” ao cardápio');render();sincronizarPratoSite(np)}
 function prod(id,n){pr(id).est+=n;ins[2].q-=n;ins[3].q-=n;pq[id]=10;render()}
 function lucro(id){const p=pr(id);cur=p;
  modal.innerHTML=`<div class="modal"><div class="sheet2"><div class="row"><b style="font:600 19px Fredoka,Georgia,serif">${esc(p.n)}</b><button class="x" onclick="modal.innerHTML='';render()">×</button></div><div class="mut" style="margin-bottom:8px">Mude os números e veja na hora quanto sobra.</div>
@@ -546,7 +553,7 @@ function lc(src){const g=i=>P($(i).value)||0,c=g('l1')+g('l2')+g('l3')+g('l1')*g
  $('lo').innerHTML=`<div class="bar" style="height:16px;margin:12px 0 6px">${seg.map(s=>`<i style="width:${pv>0?Math.max(0,s[1]/Math.max(pv,c)*100):0}%;background:${s[2]}"></i>`).join('')}${lu>0?`<i class="i-g" style="width:${lu/Math.max(pv,c)*100}%"></i>`:''}</div>
  <div class="tags" style="margin-bottom:8px">${seg.map(s=>`<span class="chip n"><span style="color:${s[2]}">●</span> ${s[0]} ${R(s[1])}</span>`).join('')}<span class="chip g">● Lucro ${R(Math.max(lu,0))}</span></div>
  <div class="card" style="background:${lu>=0?'#e9f7ef':'#fbe6e3'};box-shadow:none"><div class="row"><span>Custo total da marmita</span><b>${R(c)}</b></div><div class="row"><span>${lu>=0?'Sobra por marmita':'Você perde por marmita'}</span><b class="big ${lu>=0?'in':'out'}">${R(Math.abs(lu))}</b></div><div class="mut" style="margin-top:6px">${lu>=0?`Em cada R$ 100 vendidos, ${R(pv?lu/pv*100:0)} é lucro. Vendendo 10 marmitas, sobram ${R(lu*10)}.`:'O preço está abaixo do custo. Aumente o preço ou reduza os gastos.'}</div></div>`}
-function saveL(){const g=i=>P($(i).value)||0,p=cur;Object.assign(p,{c:g('l1'),emb:g('l2'),mo:g('l3'),fx:g('l4'),p:g('l5')});cbs.forEach(c=>c.p=cbPrice(c));modal.innerHTML='';render()}
+function saveL(){const g=i=>P($(i).value)||0,p=cur,precoAntes=p.p;Object.assign(p,{c:g('l1'),emb:g('l2'),mo:g('l3'),fx:g('l4'),p:g('l5')});cbs.forEach(c=>c.p=cbPrice(c));if(p.p!==precoAntes){assinar(p,'cardapio');registrar('mudou o preço de “'+p.n+'” de '+R(precoAntes)+' para '+R(p.p))}modal.innerHTML='';render();if(p.p!==precoAntes)sincronizarPratoSite(p)}
 function combosLista(){const t=cbBusca.trim().toLowerCase(),lista=prods.filter(p=>p.ativo!==false&&(p.n+' '+(p.cod||'')).toLowerCase().includes(t)).slice().sort(alfa);
  return lista.length?lista.map(p=>`<div class="row" style="padding:4px 0"><span>${esc(p.n)}<div style="margin-top:2px">${stkBadge(p.est)}</div></span><div class="qty"><button class="sec" onclick="cbf.q[${p.id}]=Math.max(0,(cbf.q[${p.id}]||0)-1);render()">−</button><b>${cbf.q[p.id]||0}</b><button onclick="cbf.q[${p.id}]=(cbf.q[${p.id}]||0)+1;render()">+</button></div></div>`).join(''):'<div class="mut">Nenhuma marmita com esse nome.</div>'}
 function combos(){
@@ -582,11 +589,214 @@ function pv(){$('pv').textContent=pvt();$('sv').disabled=!(P(compra.q)>0&&P(comp
 function salvaI(){const s=ins[compra.i],qb=P(compra.q)*FX[compra.u],v=P(compra.v);s.q+=qb;s.c=v/qb;lanc.unshift({id:seq++,t:'out',d:hoje(),desc:'Compra: '+s.n,cat:'Insumos',forma:'—',v});compra={i:compra.i,q:'',u:compra.u,v:''};render()}
 function addI(){const n=$('in1').value.trim();if(!n)return alert('Digite o nome do insumo.');ins.push({n,u:$('in2').value,q:0,min:P($('in3').value)||0,c:0});render()}
 
+/* ===== Cardápio editável pela equipe =====
+   A lista de pratos continua morando em `prods` (kv, só equipe logada — a kv
+   NÃO é pública e nunca deve ser exposta para visitante). Quando o Lucas
+   rodar o CARDAPIO-SQL.sql uma única vez, nasce a tabela pública
+   `cardapio_pratos` (visitante só lê prato ativo; equipe logada escreve) e
+   um gatilho mantém `pratos_web` igual, para o preço exibido ser sempre o
+   preço cobrado. Antes disso, editar aqui guarda no sistema e avisa que o
+   site ainda não mudou. Foto nova é comprimida no aparelho; sem a tabela/
+   bucket, fica guardada no sistema (fotoLocal) e sobe ao publicar. */
+const FOTO_PADRAO={"06":"img/prato-06.jpg","07":"img/prato-07.jpg","16":"img/prato-16.jpg","17":"img/prato-17.jpg","21":"img/prato-21.jpg","03":"img/prato-03.jpg","25":"img/p-07.jpg","14":"img/p-08.jpg","23":"img/prato-23.jpg","13":"img/prato-13.jpg","29":"img/p-11.jpg","27":"img/p-12.jpg","N1":"img/prato-N1.jpg","N3":"img/prato-N3.jpg","N4":"img/prato-N4.jpg","N5":"img/p-07.jpg","N7":"img/prato-N7.jpg","N8":"img/prato-N8.jpg","N9":"img/prato-N9.jpg","N10":"img/p-07.jpg","N12":"img/prato-N12.jpg","02":"img/prato-02.jpg","04":"img/prato-04.jpg","08":"img/prato-08.jpg","09":"img/prato-09.jpg","11":"img/prato-11.jpg","12":"img/prato-12.jpg","18":"img/prato-18.jpg","19":"img/prato-19.jpg","22":"img/prato-22.jpg","24":"img/prato-24.jpg","28":"img/prato-28.jpg","31":"img/prato-31.jpg","32":"img/prato-32.jpg","N14":"img/prato-N14.jpg","01":"img/prato-01.jpg","10":"img/prato-10.jpg","20":"img/prato-20.jpg","30":"img/prato-30.jpg","15":"img/prato-15.jpg","05":"img/prato-05.jpg"};
+const CATS_PRATO=['Frango','Carne','Porco','Peixe','Massas','Outras'];
+let cardBusca='',cardFiltro='todos',cardFotoTmp=undefined,cardEditId=null;
+let cardSite={estado:'desconhecido',div:0,rows:[],checando:false,em:0};
+const fotoDoPrato=p=>p.fotoLocal||p.foto||FOTO_PADRAO[p.cod]||'';
+const linhaCardapio=p=>({id:p.id,cod:p.cod||('P'+p.id),nome:p.n,preco:p.p,peso_g:p.w||0,categoria:p.cat||'Outras',ativo:p.ativo!==false,novidade:!!p.nov,foto_url:p.foto||null,ordem:p.id,atualizado_por:nomeAtual(),atualizado_em:new Date().toISOString()});
+function divergenciasCardapio(rows){
+ const porId=new Map((rows||[]).map(r=>[r.id,r]));let n=0;
+ prods.forEach(p=>{const r=porId.get(p.id);
+  if(!r){if(p.p>0)n++;return}
+  if(r.nome!==p.n||Number(r.preco)!==Number(p.p)||Number(r.peso_g||0)!==Number(p.w||0)||r.categoria!==(p.cat||'Outras')||!!r.ativo!==(p.ativo!==false)||!!r.novidade!==!!p.nov||(r.foto_url||null)!==(p.foto||null)||p.fotoLocal)n++});
+ (rows||[]).forEach(r=>{if(r.ativo&&!prods.some(p=>p.id===r.id))n++});
+ return n}
+async function checarCardapioSite(forcar){
+ if(!sb||cardSite.checando)return cardSite;
+ if(!forcar&&cardSite.estado!=='desconhecido'&&Date.now()-cardSite.em<30000)return cardSite;
+ cardSite.checando=true;
+ try{const {data,error}=await sb.from('cardapio_pratos').select('id,cod,nome,preco,peso_g,categoria,ativo,novidade,foto_url,ordem').order('ordem');
+  if(error)throw error;
+  const div=divergenciasCardapio(data||[]);
+  const mudou=cardSite.estado!=='ligado'||cardSite.div!==div;
+  cardSite={estado:'ligado',div,rows:data||[],checando:false,em:Date.now()};
+  if(mudou&&tab=='card'&&!busy())render();
+ }catch(e){
+  const mudou=cardSite.estado!=='desligado';
+  cardSite={estado:'desligado',div:0,rows:[],checando:false,em:Date.now()};
+  if(mudou&&tab=='card'&&!busy())render();
+ }
+ return cardSite}
+async function enviarFotoPrato(p){
+ if(!p.fotoLocal)return true;
+ if(cardSite.estado!=='ligado')return false;
+ try{const blob=await (await fetch(p.fotoLocal)).blob();
+  const caminho='prato-'+p.id+'-'+Date.now()+'.jpg';
+  const {error}=await sb.storage.from('cardapio-fotos').upload(caminho,blob,{contentType:'image/jpeg',upsert:false});
+  if(error)throw error;
+  const {data}=sb.storage.from('cardapio-fotos').getPublicUrl(caminho);
+  if(!data||!data.publicUrl)throw new Error('sem url');
+  p.foto=data.publicUrl;delete p.fotoLocal;return true;
+ }catch(e){return false}}
+async function sincronizarPratoSite(p,avisar){
+ if(!p||!(p.p>0))return false;
+ if(cardSite.estado==='desconhecido')await checarCardapioSite();
+ if(cardSite.estado!=='ligado')return false;
+ const fotoOk=await enviarFotoPrato(p);
+ try{const {error}=await sb.from('cardapio_pratos').upsert(linhaCardapio(p),{onConflict:'id'});
+  if(error)throw error;
+  if(p.fotoLocal)persist();
+  await checarCardapioSite(true);
+  if(avisar)stat(fotoOk?'Prato publicado no site ✓':'Prato salvo, mas a foto nova ainda não subiu');
+  return true;
+ }catch(e){
+  if(avisar)alert('O prato ficou salvo no sistema, mas não consegui publicar no site agora (internet?). Confira o aviso no topo da tela Cardápio e toque em “Publicar cardápio do sistema no site”.');
+  checarCardapioSite(true);return false}}
+async function publicarCardapioSite(){
+ if(cardSite.estado!=='ligado'){alert('O site ainda não está ligado ao cardápio. O Lucas precisa rodar o CARDAPIO-SQL.sql uma única vez.');return}
+ if(!confirm('Publicar no site o cardápio do sistema?\n\nNomes, preços, pesos, categorias, pausas e fotos daqui passam a valer para a cliente, e o preço cobrado acompanha o preço mostrado.'))return;
+ const semPreco=prods.filter(p=>!(p.p>0));
+ let fotosFalharam=0;
+ for(const p of prods){if(p.fotoLocal&&!(await enviarFotoPrato(p)))fotosFalharam++}
+ const linhas=prods.filter(p=>p.p>0).map(linhaCardapio);
+ const {error}=await sb.from('cardapio_pratos').upsert(linhas,{onConflict:'id'});
+ if(error){alert('Não consegui publicar agora. Confira a internet e tente de novo. Nada foi apagado.');return}
+ const extras=(cardSite.rows||[]).filter(r=>r.ativo&&!prods.some(p=>p.id===r.id));
+ for(const r of extras)await sb.from('cardapio_pratos').update({ativo:false,atualizado_por:nomeAtual(),atualizado_em:new Date().toISOString()}).eq('id',r.id);
+ registrar('publicou o cardápio do sistema no site ('+linhas.length+' pratos)');
+ persist();await checarCardapioSite(true);render();
+ alert('Cardápio publicado no site ✓'+(semPreco.length?'\n\n'+semPreco.length+' prato(s) sem preço ficaram de fora: coloque o preço em Editar e publique de novo.':'')+(fotosFalharam?'\n\n'+fotosFalharam+' foto(s) nova(s) não subiram; o resto publicou. Tente publicar de novo com internet boa.':''))}
+function statusCardapioHtml(){
+ if(cardSite.estado==='desconhecido'){checarCardapioSite();return `<div class="card"><b>Conferindo se o site já está ligado ao cardápio…</b><div class="mut">Um instantinho.</div></div>`}
+ if(cardSite.estado==='desligado')return `<div class="warnbox">✏️ <b>Pode editar tranquila:</b> fica tudo guardado aqui no sistema, assinado com seu nome.<br><br>⚠️ O site da cliente <b>ainda não muda</b> com essas edições. Falta o Lucas rodar uma única vez o arquivo <b>CARDAPIO-SQL.sql</b>. Até lá, o preço que a cliente vê e paga continua o de hoje — não prometa preço novo antes disso. Depois que ele rodar, volte aqui e toque em <b>Publicar cardápio do sistema no site</b>.<div style="margin-top:10px"><button class="sec" onclick="checarCardapioSite(true).then(()=>render())">🔄 Conferir de novo</button></div></div>`;
+ if(cardSite.div>0)return `<div class="warnbox">🍽️ O site está ligado, mas tem <b>${cardSite.div} prato(s) diferente(s)</b> entre o sistema e o site (edição feita antes de ligar, foto guardada ou mudança de outro aparelho).<div style="margin-top:10px"><button onclick="publicarCardapioSite()">📤 Publicar cardápio do sistema no site</button></div></div>`;
+ return `<div class="card" style="background:#e9f7ef;border-color:#2e8b57"><b>✓ Site ligado ao cardápio.</b><div class="mut">Mudou aqui, salvou, aparece no cardápio da cliente — e o preço cobrado acompanha o preço mostrado.</div></div>`}
+function cardLista(){
+ const t=cardBusca.trim().toLowerCase();
+ const a=prods.filter(p=>{
+   if(cardFiltro=='site'&&p.ativo===false)return false;
+   if(cardFiltro=='pausados'&&p.ativo!==false)return false;
+   if(cardFiltro=='semfoto'&&fotoDoPrato(p))return false;
+   return !t||(p.n+' '+(p.cod||'')+' '+(p.cat||'')).toLowerCase().includes(t)})
+  .slice().sort((x,y)=>((y.ativo!==false)-(x.ativo!==false))||alfa(x,y));
+ return a.length?a.map(p=>{const foto=fotoDoPrato(p),ativo=p.ativo!==false;
+  return `<div class="card ${ativo?'':'arch'}"><div class="row" style="align-items:flex-start;justify-content:flex-start">
+   ${foto?`<img class="pratofoto" src="${esc(foto)}" alt="Foto de ${esc(p.n)}" loading="lazy">`:`<div class="pratosemfoto" aria-hidden="true">${EM[p.cat]||'🍽️'}</div>`}
+   <div style="min-width:0;flex:1"><b style="font-size:17px">${p.cod?'<span class="cd">'+esc(p.cod)+'</span>':''}${esc(p.n)}</b>
+   <div class="mut">${esc(p.cat||'Outras')}${p.w?' · '+p.w+' g':' · peso não informado'}${p.nov?' · novidade':''}</div>
+   <div style="margin-top:4px"><b class="big" style="font-size:21px">${p.p>0?R(p.p):'sem preço'}</b></div>
+   <div class="tags"><span class="chip ${ativo?'g':'r'}">${ativo?'● No site':'⏸ Pausado — fora do site'}</span>${foto?'':'<span class="chip a">📸 Sem foto ainda</span>'}${p.fotoLocal?'<span class="chip a">📸 Foto nova guardada, ainda não no site</span>':''}</div>
+   ${assinDe(p,'cardapio','alterado')}
+   </div></div>
+   <div class="acts"><button onclick="editarPrato(${p.id})">✏️ Editar</button>
+   ${ativo?`<button class="sec" onclick="pausarPrato(${p.id},false)">⏸ Pausar</button>`:`<button class="sec" onclick="pausarPrato(${p.id},true)">▶️ Reativar</button>`}</div></div>`}).join('')
+ :`<div class="card mut">Nenhum prato aqui. Confira a busca ou o filtro, ou toque em “+ Prato novo”.</div>`}
+function cardapioArea(){
+ if(cardSite.estado==='desconhecido')checarCardapioSite();
+ const noSite=prods.filter(p=>p.ativo!==false).length,pausados=prods.length-noSite;
+ return `<div class="mut" style="margin-bottom:8px">🍽️ Aqui a equipe muda <b>nome, preço, peso, categoria e foto</b> dos pratos, pausa o que acabou e cadastra prato novo — sem depender de ninguém. Tutorial: <button class="sm sec" style="min-height:36px;padding:4px 10px" onclick="tutSel='cardapio';go('tut')">📖 Mudar preço, nome ou foto</button></div>
+ ${statusCardapioHtml()}
+ <button onclick="editarPrato(null)" style="margin-bottom:10px">➕ Prato novo</button>
+ <input type="search" value="${esc(cardBusca)}" oninput="cardBusca=this.value;$('cardl').innerHTML=cardLista()" placeholder="🔍 Pesquisar prato por nome ou código" style="margin-top:0">
+ <div class="seg wrap">${[['todos','Todos ('+prods.length+')'],['site','No site ('+noSite+')'],['pausados','Pausados ('+pausados+')'],['semfoto','Sem foto']].map(([k,l])=>`<button class="${cardFiltro==k?'on':''}" onclick="cardFiltro='${k}';render()">${l}</button>`).join('')}</div>
+ <div id="cardl">${cardLista()}</div>`}
+function editarPrato(id){
+ const p=id==null?null:pr(id);if(id!=null&&!p)return;
+ cardEditId=id;cardFotoTmp=undefined;
+ const foto=p?fotoDoPrato(p):'';
+ modal.innerHTML=`<div class="modal"><div class="sheet2">
+  <div class="row"><b style="font:600 20px Fredoka,Georgia,serif">${p?'✏️ Editar prato':'➕ Prato novo'}</b><button class="x" onclick="modal.innerHTML=''" aria-label="Fechar">×</button></div>
+  ${cardSite.estado==='desligado'?'<div class="warnbox">Guardado no sistema ao salvar. O site só muda depois que o Lucas rodar o CARDAPIO-SQL.sql uma vez.</div>':''}
+  <div id="cp-foto-box">${foto?`<img class="fotoprev" id="cp-foto-prev" src="${esc(foto)}" alt="Foto do prato">`:`<div class="fotoprev" id="cp-foto-prev" style="display:grid;place-content:center;font-size:44px">🍽️</div>`}</div>
+  <label style="display:block;margin-top:10px">Foto do prato</label>
+  <input type="file" id="cp-foto" accept="image/*" onchange="lerFotoPrato(this)">
+  <div class="mut" style="margin:-4px 0 8px">Escolha da galeria ou tire na hora. O sistema diminui a foto sozinho, sem gastar sua internet.</div>
+  ${foto?'<button class="sec" style="margin-bottom:10px" onclick="tirarFotoPrato()">🗑️ Tirar a foto (volta o selo “Foto em produção”)</button>':''}
+  <label>Nome do prato (do jeitinho que a cliente vê)</label>
+  <input id="cp-nome" value="${esc(p?p.n:'')}" placeholder="Ex.: Frango desfiado com batata doce" maxlength="120">
+  <div class="g2"><div><label>Preço (R$)</label><input id="cp-preco" inputmode="decimal" value="${p&&p.p>0?p.p.toFixed(2).replace('.',','):''}" placeholder="Ex.: 24,90"></div>
+  <div><label>Peso (g) — 0 se não souber</label><input id="cp-peso" inputmode="numeric" value="${p?(p.w||0):300}"></div></div>
+  <label>Categoria</label>
+  <select id="cp-cat">${CATS_PRATO.map(c=>`<option ${p&&p.cat==c?'selected':''}>${c}</option>`).join('')}</select>
+  ${p?'':'<label>Código (opcional — deixe vazio que o sistema cria)</label><input id="cp-cod" placeholder="Ex.: N21" maxlength="10" autocomplete="off">'}
+  <label class="checkbig"><input type="checkbox" id="cp-nov" ${p&&p.nov?'checked':''}><span><b>Mostrar como novidade</b><div class="mut">Ganha o selo NOVO e entra na vitrine da página inicial.</div></span></label>
+  <label>Está à venda no site?</label>
+  <select id="cp-ativo"><option value="1" ${!p||p.ativo!==false?'selected':''}>▶️ Sim, no site</option><option value="0" ${p&&p.ativo===false?'selected':''}>⏸ Pausado — fora do site</option></select>
+  <div style="display:grid;gap:8px;margin-top:6px">
+  <button onclick="salvarPrato()">${p?'💾 Salvar prato':'➕ Cadastrar prato'}</button>
+  <button class="sec" onclick="modal.innerHTML=''">Cancelar, não mexer</button></div>
+ </div></div>`}
+function tirarFotoPrato(){
+ cardFotoTmp='';
+ const box=$('cp-foto-box');if(box)box.innerHTML='<div class="fotoprev" style="display:grid;place-content:center;font-size:44px">🍽️</div>';
+ stat('Foto será tirada ao salvar')}
+async function lerFotoPrato(input){
+ const f=input&&input.files&&input.files[0];if(!f)return;
+ try{
+  let bmp=null;
+  try{bmp=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){}
+  if(!bmp)bmp=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=URL.createObjectURL(f)});
+  const W=bmp.width,H=bmp.height,alvo=4/3;let sw=W,sh=H,sx=0,sy=0;
+  if(W/H>alvo){sw=Math.round(H*alvo);sx=Math.round((W-sw)/2)}else{sh=Math.round(W/alvo);sy=Math.round((H-sh)/2)}
+  const cv=document.createElement('canvas');cv.width=800;cv.height=600;
+  cv.getContext('2d').drawImage(bmp,sx,sy,sw,sh,0,0,800,600);
+  cardFotoTmp=cv.toDataURL('image/jpeg',0.82);
+  const box=$('cp-foto-box');if(box)box.innerHTML='<img class="fotoprev" src="'+cardFotoTmp+'" alt="Foto nova do prato">';
+  stat('Foto pronta — toque em Salvar ✓');
+ }catch(e){alert('Não consegui ler essa foto. Tente outra da galeria.')}
+ if(input)input.value=''}
+async function salvarPrato(){
+ const nome=($('cp-nome').value||'').trim();
+ const preco=Math.round((P($('cp-preco').value)||0)*100)/100;
+ const peso=Math.max(0,parseInt($('cp-peso').value)||0);
+ const cat=$('cp-cat').value,nov=$('cp-nov').checked,ativo=$('cp-ativo').value=='1';
+ if(nome.length<3)return alert('Digite o nome do prato.');
+ if(!(preco>0))return alert('Digite o preço do prato. Ex.: 24,90');
+ let p=cardEditId==null?null:pr(cardEditId);const novo=!p;
+ if(novo){
+  const id=Math.max(0,...prods.map(x=>x.id||0))+1;
+  let cod=(($('cp-cod')||{}).value||'').trim().toUpperCase()||('P'+id);
+  if(prods.some(x=>String(x.cod||'').toUpperCase()===cod))return alert('Já existe um prato com o código '+cod+'. Use outro código ou deixe vazio.');
+  p={id,cod,n:nome,cat,w:peso,p:preco,c:0,emb:0,mo:0,fx:30,est:0,min:0,ativo,nov};
+  prods.push(p);
+ }else{
+  const mud=[];
+  if(p.n!==nome)mud.push('nome de “'+p.n+'” para “'+nome+'”');
+  if(p.p!==preco)mud.push('preço de '+R(p.p)+' para '+R(preco));
+  if((p.w||0)!==peso)mud.push('peso para '+peso+' g');
+  if(p.cat!==cat)mud.push('categoria para '+cat);
+  if(!!p.nov!==nov)mud.push(nov?'marcou como novidade':'tirou o selo de novidade');
+  if((p.ativo!==false)!==ativo)mud.push(ativo?'reativou no site':'pausou (saiu do site)');
+  if(cardFotoTmp!==undefined)mud.push(cardFotoTmp?'trocou a foto':'tirou a foto');
+  Object.assign(p,{n:nome,p:preco,w:peso,cat,nov,ativo});
+  p._mud=mud;
+ }
+ if(cardFotoTmp!==undefined){
+  if(cardFotoTmp)p.fotoLocal=cardFotoTmp;
+  else{delete p.foto;delete p.fotoLocal}}
+ assinar(p,'cardapio');
+ registrar(novo?('cadastrou o prato novo “'+nome+'” ('+R(preco)+') no cardápio')
+  :('alterou o prato “'+nome+'” no cardápio'+(p._mud&&p._mud.length?': '+p._mud.join('; '):'')));
+ delete p._mud;
+ cbs.forEach(c=>c.p=cbPrice(c));
+ modal.innerHTML='';render();
+ const ok=await sincronizarPratoSite(p,true);
+ if(!ok&&cardSite.estado==='desligado')alert('Prato salvo no sistema ✓\n\nO site ainda não mudou: falta o Lucas rodar o CARDAPIO-SQL.sql uma única vez. Depois disso, é só tocar em “Publicar cardápio do sistema no site” aqui na tela Cardápio.')}
+async function pausarPrato(id,ativo){
+ const p=pr(id);if(!p)return;
+ if(!ativo&&!confirm('Pausar “'+p.n+'”?\n\nEle some do site e da nova venda. O histórico e o estoque ficam guardados, e dá para reativar quando quiser.'))return;
+ p.ativo=ativo;assinar(p,'cardapio');
+ registrar((ativo?'reativou':'pausou')+' o prato “'+p.n+'” no cardápio');
+ modal.innerHTML='';render();
+ const ok=await sincronizarPratoSite(p,true);
+ if(!ok&&cardSite.estado==='desligado')alert((ativo?'Prato reativado':'Prato pausado')+' no sistema ✓\n\nNo site ainda não mudou: falta o Lucas rodar o CARDAPIO-SQL.sql uma única vez.')}
+
+
 /* ===== Tutoriais: passo a passo dentro do sistema, sem vídeo externo ===== */
 const TUTS=[
 {id:'login',ic:'🔑',t:'Entrar no sistema com meu login',r:'Cada uma entra com o seu e-mail e senha.',abrir:"go('cfg')",abrirTxt:'Abrir Configurações e Perfis',
  passos:['Abra o sistema no celular e digite o <b>seu e-mail</b> e a <b>sua senha</b>.','Toque em <b>Entrar</b>. No topo aparece um selinho com o seu nome.','Na primeira vez, peça para o Lucas colocar seu nome em <b>Configurações &gt; Perfis</b>. Depois disso, tudo que você fizer sai assinado com o seu nome.'],
- dica:'Nunca use o login de outra pessoa: a assinatura sai com o nome errado e ninguém sabe quem fez o quê.'},
+ dica:'Nunca use o login de outra pessoa: a assinatura sai com o nome errado e ninguém sabe quem fez o quê. E podem mexer ao mesmo tempo sem medo: se a Carol salvar uma venda enquanto você arquiva um cliente, o sistema junta os dois lados e nada some. Se aparecer o aviso vermelho “Mudança ainda não salva”, não feche o sistema: é falta de internet, e ele salva sozinho quando ela voltar.'},
 {id:'venda',ic:'🛒',t:'Fazer uma venda',r:'Do pedido no WhatsApp até o resumo pra cliente.',abrir:'novaVenda()',abrirTxt:'Abrir Nova venda',
  passos:['Toque em <b>Nova venda</b> (no Início ou no menu).','<b>1. Quem vai comprar?</b> Pesquise pelo nome ou telefone e toque na cliente. Se não achar, toque em <b>Cadastrar cliente novo</b>, preencha nome, telefone e endereço, e salve.','<b>2. Entrega ou retirada?</b> Toque na opção certa. Na entrega, confira o dia da rota (segunda ou quarta).','<b>3. O que ela vai levar?</b> Use a busca ou role a lista e toque no <b>+</b> de cada marmita. Selo <b>verde</b> = tem em estoque; selo <b>vermelho</b> = sem estoque.','<b>4. Pagamento:</b> toque em como ela vai pagar (Pix, cartão, dinheiro...). Se já pagou, toque em <b>Já pagou</b>.','Confira o total e toque em <b>Ver resumo</b> para comparar com o pedido do WhatsApp.','Estando certo, toque em <b>Fechar venda</b>. Depois, <b>Mandar resumo pra cliente</b> envia a imagem bonita com itens e preço.'],
  dica:'O desconto do kit entra sozinho: 6 marmitas = 3%, 10 = 5%, 20 = 8%, 30 = 10% e frete grátis.'},
@@ -613,7 +823,13 @@ const TUTS=[
  dica:'Na dúvida, arquive em vez de apagar. Arquivado sempre volta; apagado, não.'},
 {id:'config',ic:'⚙️',t:'Configurações: combos e insumos',r:'Ligar e desligar telas que não são usadas.',abrir:"go('cfg')",abrirTxt:'Abrir Configurações',
  passos:['Em <b>Configurações</b>, os interruptores de <b>Combos</b> e <b>Insumos</b> ligam e desligam essas telas.','Desligar só <b>esconde</b> a tela: os dados ficam guardados e voltam ao ligar de novo.','Em <b>Perfis</b> ficam os nomes de quem usa o sistema e o histórico <b>Quem fez o quê</b>.','Só o <b>Admin</b> (Lucas) edita perfis. Para a equipe, o resto do sistema fica todo liberado.'],
- dica:'Não usa combos nem insumos no dia a dia? Desligue os dois: o menu fica mais limpo para todo mundo.'}
+ dica:'Não usa combos nem insumos no dia a dia? Desligue os dois: o menu fica mais limpo para todo mundo.'},
+{id:'cardapio',ic:'🍽️',t:'Mudar preço, nome ou foto de um prato',r:'Editar o cardápio sem depender de ninguém.',abrir:"go('card')",abrirTxt:'Abrir Cardápio',
+ passos:['Abra <b>Cardápio</b> no menu. Ali estão todos os pratos, com foto e preço, do jeitinho que a cliente vê.','Pesquise pelo nome ou toque em <b>✏️ Editar</b> no prato que quer mudar.','Mude o <b>nome</b>, o <b>preço</b>, o <b>peso</b> ou a <b>categoria</b>. Para trocar a foto, toque em <b>Escolher foto</b> e pegue da galeria: o sistema diminui a foto sozinho.','Toque em <b>Salvar</b>. Se o site já estiver ligado (selo verde no topo da tela), a mudança aparece no cardápio da cliente e o preço cobrado acompanha.','Prato que acabou ou saiu de linha: toque em <b>Pausar</b>. Ele some do site e da nova venda, mas o histórico fica. Para voltar, toque em <b>Reativar</b>.','Prato novo: toque em <b>+ Prato novo</b>, preencha nome, preço e categoria, e salve.'],
+ dica:'Se no topo da tela estiver o aviso amarelo de que o site ainda não está ligado, a edição fica guardada no sistema e só aparece para a cliente depois que o Lucas rodar o arquivo do cardápio uma única vez. Até lá, não prometa preço novo para a cliente.'},
+{id:'backup',ic:'💾',t:'Cópia de segurança (backup)',r:'Um arquivo com tudo, para guardar fora do sistema.',abrir:"go('cfg')",abrirTxt:'Abrir Configurações',
+ passos:['Abra <b>Configurações</b> e desça até <b>Cópia de segurança (backup)</b>.','Toque em <b>Baixar cópia dos dados</b>. Baixa um arquivo com clientes, vendas, estoque, financeiro e configurações, com a data no nome.','Guarde o arquivo no celular ou mande para o Lucas no WhatsApp. O ideal é <b>uma cópia por semana</b>; o sistema lembra se passar de 7 dias.','Se um dia algo sumir ou der problema, o <b>Admin</b> (Lucas) restaura a partir da cópia, na mesma tela. Antes de restaurar, o sistema mostra a data e as quantidades e pede uma confirmação digitada.'],
+ dica:'Baixar a cópia qualquer uma pode, e nada sai do aparelho sem tocar no botão. Restaurar é só o Admin, para ninguém desfazer o trabalho da equipe sem querer.'}
 ];
 function tutLista(){const t=tutBusca.trim().toLowerCase();
  const a=TUTS.filter(x=>!t||(x.t+' '+x.r+' '+x.passos.join(' ')).toLowerCase().includes(t));
@@ -662,7 +878,7 @@ function configuracoes(){
  <h2>⚙️ O que aparece no sistema</h2><div class="mut" style="margin-bottom:10px">Desligar só esconde a tela. Os dados ficam guardados e voltam quando ligar de novo.</div>
  <div style="display:grid;gap:10px">${tog('combos','🎁','Combos','Aba Combos na Cozinha e combos na tela de venda.')}
  ${tog('insumos','🧺','Insumos','Aba Insumos na Cozinha e avisos de compra no Início.')}</div>
- <h2>Atalhos</h2><div style="display:grid;gap:8px"><button class="sec" onclick="go('fre')">🚚 Cidades e fretes</button><button class="sec" onclick="go('web')">🛍️ Pedidos online e som de aviso</button></div>
+ ${backupHtml()}<h2>Atalhos</h2><div style="display:grid;gap:8px"><button class="sec" onclick="go('fre')">🚚 Cidades e fretes</button><button class="sec" onclick="go('web')">🛍️ Pedidos online e som de aviso</button></div>
  <button class="sec" style="margin-top:14px" onclick="go('tut')">📖 Tutoriais: passo a passo de cada tela</button>`}
 
 function clist(){const t=cs.trim().toLowerCase(),td=t.replace(/\D/g,'');
@@ -936,8 +1152,8 @@ function setSt(s){if(!pf.nome.trim()||!pf.it.length)return alert('Preencha o nom
 function aprovaProp(){if(!pf.nome.trim()||!pf.it.length)return alert('Preencha o nome e adicione marmitas antes.');
  if(pf.orderId&&orders.some(o=>o.id==pf.orderId))return alert('Esta proposta já virou o pedido nº '+pf.orderId+'.');
  const d=x=>(x||'').replace(/\D/g,'');let c=clients.find(c=>(d(c.tel)&&d(c.tel)==d(pf.tel))||c.n.trim().toLowerCase()==pf.nome.trim().toLowerCase());
- if(!c){c={id:Math.max(0,...clients.map(x=>x.id||0))+1,n:pf.nome.trim(),tel:pf.tel||'',end:'',cid:pf.cid,b:geo[pf.cid][0],loc:(String(w.obs||'').match(/https:\/\/www\.google\.com\/maps\?q=[-\d.,]+/)||[''])[0],int:'Alto',pref:pf.pref?prefTxt(pf.pref):''};clients.push(c)}else if(pf.pref&&!c.pref)c.pref=prefTxt(pf.pref);
- const T=propTot(pf),o={id:orders.length+1,cl:c.id,frete:T.fre,ent:pf.ent,pct:T.pct,dv:T.dv,pay:'Pix',paid:false,st:'produzir',prop:pf.id,it:pf.it.map(x=>({t:'x',n:x.n,d:x.d,p:x.p,q:x.q,pid:x.pid}))};
+ if(!c){c={id:Math.max(0,...clients.map(x=>x.id||0))+1,n:pf.nome.trim(),tel:pf.tel||'',end:'',cid:pf.cid,b:geo[pf.cid][0],loc:'',int:'Alto',pref:pf.pref?prefTxt(pf.pref):''};clients.push(c)}else if(pf.pref&&!c.pref)c.pref=prefTxt(pf.pref);
+ const T=propTot(pf),o={id:Math.max(0,...orders.map(z=>z.id||0))+1,cl:c.id,frete:T.fre,ent:pf.ent,pct:T.pct,dv:T.dv,pay:'Pix',paid:false,st:'produzir',prop:pf.id,it:pf.it.map(x=>({t:'x',n:x.n,d:x.d,p:x.p,q:x.q,pid:x.pid}))};
  o.u=mk(o);assinar(o,'criada');orders.push(o);registrar('aprovou uma proposta e criou o pedido nº '+pad(o.id));o.it.forEach(i=>comps(i).forEach(([p,q])=>pr(p).est=Math.max(0,pr(p).est-q)));
  pf.st='aprovada';pf.orderId=o.id;gravaProp();alert('Pedido nº '+o.id+' criado! Ele já aparece na Cozinha, em Pedidos.'+(c.end?'':'\nCompleta o endereço no cadastro do cliente.'));go('ven')}
 function delProp(id){if(confirm('Apagar esta proposta?')){props.splice(props.findIndex(p=>p.id==id),1);render()}}
@@ -1013,38 +1229,328 @@ function webDet(id){const w=webs.find(x=>x.id==id);if(!w)return;if(!w.visto){w.v
  modal.innerHTML=`<div class="modal"><div class="sheet2"><div class="row"><b style="font:600 19px Fredoka,Georgia,serif">Pedido nº ${w.id}</b><button class="x" onclick="modal.innerHTML='';render()">×</button></div><span class="chip ${s[1]}">${s[0]}</span>
  <div class="card" style="margin-top:10px;box-shadow:none"><b>${esc(c.nome||'')}</b><div class="mut">${esc(c.telefone||'')}</div><div>${w.entrega=='retirada'?'🏠 Retirada em Armazém':'🚚 '+esc(w.endereco||'')+' · '+esc(w.bairro||'')+', '+esc(w.cidade||'')}</div><div class="mut">Pagamento: ${esc(w.pagamento||'')}</div>${(()=>{const m=String(w.obs||'').match(/https:\/\/www\.google\.com\/maps\?q=[-\d.,]+/);return m?`<div style="margin-top:6px"><a href="${esc(m[0])}" target="_blank" rel="noopener">📍 Abrir localização da entrega</a></div>`:''})()}${w.obs?`<div><i>${esc(String(w.obs).replace(/\s*·?\s*Localização: https:\/\/\S+/,''))}</i></div>`:''}</div>
  <div class="card" style="box-shadow:none">${(w.itens||[]).map(i=>`<div class="row"><span>${esc(i.q)}× ${esc(i.n)}</span><b>${R(i.p*i.q)}</b></div>`).join('')}<div class="row mut"><span>Subtotal</span><span>${R(Number(w.subtotal))}</span></div>${Number(w.desconto_kit||Math.max(0,(Number(w.desconto)||0)-(Number(w.desconto_cupom)||0)))?`<div class="row in"><span>Desconto do kit</span><span>- ${R(Number(w.desconto_kit||Math.max(0,(Number(w.desconto)||0)-(Number(w.desconto_cupom)||0))))}</span></div>`:''}${w.cupom_codigo?`<div class="row in"><span>🎡 Cupom da roleta ${esc(w.cupom_premio||'')} (${esc(w.cupom_codigo)})</span><span>${Number(w.desconto_cupom)?'- '+R(Number(w.desconto_cupom)):'frete grátis'}</span></div>`:''}<div class="row"><span>Frete</span><span>${w.frete==null?'a confirmar':(Number(w.frete)?R(Number(w.frete)):'grátis')}</span></div><div class="row"><b>Total</b><b class="big" style="font-size:22px">${R(Number(w.total))}</b></div></div>
- <div style="display:grid;gap:8px">${w.status=='novo'?`<button onclick="confirmaWeb(${w.id})">✅ Confirmar e levar para a Cozinha</button>`:''}<a href="${zap}" target="_blank" rel="noopener" style="text-decoration:none"><button class="sec" type="button">💬 Falar com o cliente no WhatsApp</button></a>${w.status=='novo'?`<button class="sec" onclick="editarWeb(${w.id})">✏️ Editar pagamento e observação</button><button class="sec" onclick="statusWeb(${w.id},'cancelado')">✖ Cancelar pedido</button>`:''}<button class="sec" onclick="arquivarWeb(${w.id},${(cfg.arqWeb||[]).includes(w.id)?'false':'true'})">${(cfg.arqWeb||[]).includes(w.id)?'↩️ Desarquivar':'🗄️ Arquivar'}</button></div></div></div>`}
+ <div style="display:grid;gap:8px">${w.status=='novo'?`<button onclick="confirmaWeb(${w.id})">✅ Confirmar e levar para a Cozinha</button>`:''}${w.status=='confirmado'&&!orders.some(o=>o.web==w.id)?`<button onclick="confirmaWeb(${w.id})">⚠️ Confirmado, mas a venda não está no sistema — criar a venda agora</button>`:''}<a href="${zap}" target="_blank" rel="noopener" style="text-decoration:none"><button class="sec" type="button">💬 Falar com o cliente no WhatsApp</button></a>${w.status=='novo'?`<button class="sec" onclick="editarWeb(${w.id})">✏️ Editar pagamento e observação</button><button class="sec" onclick="statusWeb(${w.id},'cancelado')">✖ Cancelar pedido</button>`:''}<button class="sec" onclick="arquivarWeb(${w.id},${(cfg.arqWeb||[]).includes(w.id)?'false':'true'})">${(cfg.arqWeb||[]).includes(w.id)?'↩️ Desarquivar':'🗄️ Arquivar'}</button></div></div></div>`}
 async function statusWeb(id,s){const {data,error}=await sb.from('pedidos_web').update({status:s,visto:true}).eq('id',id).eq('status','novo').select('id').maybeSingle();if(error||!data){alert('Este pedido já foi tratado em outro aparelho ou não consegui atualizar. Vou recarregar a lista.');modal.innerHTML='';loadWebs();return}if(s=='cancelado'){cfg.assinWeb=cfg.assinWeb||{};assinarMapa(cfg.assinWeb,id,'cancelado');registrar('cancelou o pedido online nº '+id);const r=await sb.from('roleta_giros').update({usado_em:null,pedido_id:null}).eq('pedido_id',id).gt('expira_em',new Date().toISOString());if(r.error)alert('Pedido cancelado, mas não consegui devolver o cupom da roleta. Avise o Lucas.')}modal.innerHTML='';loadWebs()}
-async function confirmaWeb(id){const w=webs.find(x=>x.id==id);if(!w)return;const trans=await sb.from('pedidos_web').update({status:'confirmado',visto:true}).eq('id',id).eq('status','novo').select('id').maybeSingle();if(trans.error||!trans.data){alert('Este pedido já foi tratado em outro aparelho ou não consegui confirmar. Vou recarregar a lista.');modal.innerHTML='';loadWebs();return}const c0=w.clientes_web||{},d=x=>(x||'').replace(/\D/g,'');
+/* Confirmar pedido online sem perder nada: a venda é criada e GRAVADA primeiro;
+   o pedido só sai da lista de novos depois que a venda salvou no banco. Se a
+   gravação falhar, o pedido volta para a lista (status novo), a venda fica
+   guardada neste aparelho com o aviso na tela e confirmar de novo não duplica. */
+function reconciliarWebAposSalvar(){
+ const pendentes=webs.filter(w=>w.status=='novo'&&orders.some(o=>o.web==w.id)&&cfg.assinWeb&&cfg.assinWeb[w.id]&&cfg.assinWeb[w.id].confirmado);
+ if(!pendentes.length)return;
+ pendentes.forEach(w=>{sb.from('pedidos_web').update({status:'confirmado',visto:true}).eq('id',w.id).eq('status','novo').then(()=>loadWebs()).catch(()=>{})})}
+async function confirmaWeb(id){
+ let w=webs.find(x=>x.id==id);if(!w)return;
+ let existente=orders.find(o=>o.web==id);
+ if(existente){
+  const ok=await salvarAgora();
+  if(!ok){alert('⚠️ A venda deste pedido já foi criada neste aparelho, mas ainda não salvou no banco. O pedido continua na lista. Não feche o sistema: quando a internet voltar, ele salva sozinho e aí é só confirmar de novo.');return}
+  if(w.status=='novo')await sb.from('pedidos_web').update({status:'confirmado',visto:true}).eq('id',id).eq('status','novo');
+  modal.innerHTML='';loadWebs();alert('Pedido nº '+existente.id+' já está em Vendas e organizado em Entregas.');go('ent');return}
+ if(w.status=='confirmado'){
+  /* Confirmado no banco mas sem venda aqui: pode ser venda de outro aparelho
+     ainda não sincronizada. Busca de novo antes de criar outra. */
+  await atualizarDoBanco();await loadWebs();
+  w=webs.find(x=>x.id==id)||w;existente=orders.find(o=>o.web==id);
+  if(existente){modal.innerHTML='';alert('A venda deste pedido já existe (nº '+existente.id+'). Está tudo certo.');go('ent');return}}
+ else{
+  const trans=await sb.from('pedidos_web').update({status:'confirmado',visto:true}).eq('id',id).eq('status','novo').select('id').maybeSingle();
+  if(trans.error){alert('⚠️ Sem internet ou o banco não respondeu. O pedido continua na lista, do jeitinho que estava. Tente confirmar de novo quando a internet voltar.');return}
+  if(!trans.data){alert('Este pedido já foi tratado em outro aparelho. Vou recarregar a lista.');modal.innerHTML='';loadWebs();return}}
+ const c0=w.clientes_web||{},d=x=>(x||'').replace(/\D/g,'');
  let c=clients.find(c=>(d(c.tel)&&d(c.tel)==d(c0.telefone))||c.n.trim().toLowerCase()==(c0.nome||'').trim().toLowerCase());
  const lm=String(w.obs||'').match(/https:\/\/www\.google\.com\/maps\?q=[-\d.,]+/);
- if(!c){c={id:clients.length+1,n:c0.nome||'Cliente',tel:c0.telefone||'',end:w.endereco||'',cid:w.cidade&&geo[w.cidade]?w.cidade:'Tubarão',b:w.bairro||'',loc:lm?lm[0]:'',int:'Alto',pref:''};clients.push(c)}
+ if(!c){c={id:Math.max(0,...clients.map(x=>x.id||0))+1,n:c0.nome||'Cliente',tel:c0.telefone||'',end:w.endereco||'',cid:w.cidade&&geo[w.cidade]?w.cidade:'Tubarão',b:w.bairro||'',loc:lm?lm[0]:'',int:'Alto',pref:''};assinar(c,'criado');clients.push(c)}
  else{if(!c.end&&w.endereco){c.end=w.endereco;if(w.cidade&&geo[w.cidade])c.cid=w.cidade;if(w.bairro)c.b=w.bairro}if(lm)c.loc=lm[0]}
  const un=(w.itens||[]).reduce((a,i)=>a+i.q,0),o={id:Math.max(0,...orders.map(z=>z.id||0))+1,cl:c.id,frete:Number(w.frete)||0,ent:w.entrega,pct:tier(un),dv:Number(w.desconto)||0,cupom:w.cupom_codigo?{codigo:String(w.cupom_codigo),premio:String(w.cupom_premio||'Roleta'),desconto:Number(w.desconto_cupom)||0,freteGratis:!Number(w.desconto_cupom)}:null,pay:w.pagamento||'Pix',paid:false,st:'produzir',web:w.id,data:hoje(),dia:'',hora:'',it:(w.itens||[]).map(i=>({t:'x',n:i.n,p:Number(i.p),q:i.q,pid:prods.some(p=>p.id==i.id)?i.id:undefined}))};
  o.u=mk(o);assinar(o,'criada');orders.push(o);o.it.forEach(i=>comps(i).forEach(([p,q])=>{const pp=prods.find(x=>x.id==p);if(pp)pp.est=Math.max(0,pp.est-q)}));
  cfg.assinWeb=cfg.assinWeb||{};assinarMapa(cfg.assinWeb,id,'confirmado');registrar('confirmou o pedido online nº '+id+' de '+c.n+' (virou a venda nº '+pad(o.id)+')');
- modal.innerHTML='';loadWebs();alert('Pedido nº '+o.id+' criado em Vendas e organizado em Entregas.'+(c.end||o.ent=='retirada'?'':'\nCompleta o endereço no cadastro do cliente.'));go('ent')}
-
+ modal.innerHTML='';render();
+ const ok=await salvarAgora();
+ if(!ok){
+  let voltou=false;
+  try{const rev=await sb.from('pedidos_web').update({status:'novo'}).eq('id',id).eq('status','confirmado').select('id').maybeSingle();voltou=!!rev.data}catch(e){}
+  loadWebs();
+  alert(voltou?'⚠️ A venda foi criada neste aparelho, mas ainda não salvou no banco. O pedido online voltou para a lista de novos, para não sumir. Não feche o sistema: quando a internet voltar, a venda salva sozinha e aí é só tocar em Confirmar de novo (não duplica).':'⚠️ A venda foi criada neste aparelho, mas ainda não salvou no banco, e não consegui devolver o pedido para a lista. Não feche o sistema: o aviso na tela mostra quando salvar, e o pedido sai da lista sozinho.');
+  go('web');return}
+ loadWebs();alert('Pedido nº '+o.id+' criado em Vendas e organizado em Entregas.'+(c.end||o.ent=='retirada'?'':'\nCompleta o endereço no cadastro do cliente.'));go('ent')}
 const SEED=JSON.parse(JSON.stringify(prods)),FR0={...fr};
-let last={},ready=false,tmr=null,saving=false,again=false,statT=null;
+/* ===== Salvar sem apagar o que outra pessoa salvou (21/12/2026) =====
+   Os dados continuam nas mesmas chaves da tabela kv (clients, orders, cfg...), então
+   nada quebra e nenhum SQL é necessário para esta versão funcionar.
+   O que muda é o jeito de gravar:
+   1) Antes de gravar uma chave, o sistema busca a versão atual no banco.
+   2) Se outra pessoa salvou no meio do caminho, ele MESCLA item por item (pelo id):
+      item novo dos dois lados fica; item editado nos dois lados junta os campos que
+      cada uma mexeu e, no mesmo campo, vence a alteração mais recente (carimbo _mt);
+      arquivado não desarquiva sozinho; excluído ganha um "túmulo" (chave tum) para
+      não ressuscitar; estoque soma os dois lados (produziu +10 e vendeu -2 = +8).
+      Se os dois aparelhos criarem um item com o mesmo número, os dois ficam: o que
+      já estava no banco mantém o número e o deste aparelho ganha o próximo livre.
+   3) A gravação só vale se ninguém gravou entre a leitura e a gravação (trava pelo
+      updated_at); se gravou, lê de novo, mescla de novo e tenta outra vez.
+   4) Sem internet, a mudança fica guardada neste aparelho (também no armazenamento
+      local, para sobreviver a fechar o sistema), aparece o aviso fixo na tela e o
+      sistema tenta sozinho quando a internet volta, mesclando antes de gravar.
+   5) Ao voltar para a tela e a cada 45 segundos, busca o que mudou no banco e mescla
+      com o que estiver sendo editado aqui, sem apagar edição não salva.
+   Aparelho com versão antiga do sistema ainda grava a lista inteira por cima: por
+   isso, depois de publicar, fechar e reabrir o sistema nos três aparelhos. */
+let last={},lastUpd={},ready=false,tmr=null,saving=false,again=false,statT=null,salvandoPromise=null,tentativaSalvar=0,atualizando=false,ultimaAtualizacao=0,sincIniciada=false;
+let tum={},carimbos={};
+const CHAVES=['clients','prods','cbs','ins','orders','lanc','props','fr','cfg','producoes','tum','meta'];
+const LISTAS_K=['clients','prods','cbs','ins','orders','lanc','props','producoes'];
 const stat=(t,hold)=>{const e=$('st');if(!e)return;clearTimeout(statT);e.textContent=t;e.style.display=t?'':'none';if(t&&!hold)statT=setTimeout(()=>{e.textContent='';e.style.display='none'},2500)};
-const snap=()=>({clients,prods,cbs,ins,orders,lanc,props,fr,cfg,producoes,meta:{seq,sv:4}});
-function apply(m){[['clients',clients],['prods',prods],['cbs',cbs],['ins',ins],['orders',orders],['lanc',lanc],['props',props],['producoes',producoes]].forEach(([k,a])=>{if(m[k])a.splice(0,a.length,...m[k])});if(m.fr)Object.assign(fr,m.fr);if(m.cfg){Object.assign(cfg,m.cfg);cfg.arqResp=cfg.arqResp||[];cfg.arqWeb=cfg.arqWeb||[];cfg.perfis=cfg.perfis||{};cfg.hist=Array.isArray(cfg.hist)?cfg.hist:[];cfg.assinResp=cfg.assinResp||{};cfg.assinWeb=cfg.assinWeb||{}}if(m.meta)seq=Math.max(seq,m.meta.seq||0)}
-/* So grava o que mudou de verdade. O selo so aparece quando ela altera algo e some depois de salvo:
-   renderizar, trocar de tela ou receber eco do realtime nao pode piscar "Salvando..." parado.
-   meta so grava quando o seq muda: se outro aparelho com versao antiga gravar meta com sv menor e o
-   mesmo seq, a gente nao grava de volta, e o vai-e-volta entre aparelhos morre aqui. */
+const snap=()=>({clients,prods,cbs,ins,orders,lanc,props,fr,cfg,producoes,tum,meta:{seq,sv:5}});
+const clone=v=>v===undefined?undefined:JSON.parse(JSON.stringify(v));
+const igual=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const semMt=x=>{if(!x||typeof x!=='object'||Array.isArray(x))return x;const c={...x};delete c._mt;return c};
+const tempoItem=x=>{if(!x||typeof x!=='object')return 0;let t=Number(x._mt)||0;if(x.assin)for(const c in x.assin)t=Math.max(t,Number(x.assin[c]&&x.assin[c].t)||0);return t};
+const idDe=(k,x)=>k=='ins'?String((x&&x.n)||''):String(x&&x.id);
+let baseCache={};
+function baseDe(k){const j=last[k];if(j===undefined)return undefined;if(baseCache[k]&&baseCache[k].j===j)return baseCache[k].v;let v;try{v=JSON.parse(j)}catch(e){v=undefined}baseCache[k]={j,v};return v}
+/* Renomeações pedidas pelo Lucas (21/12/2026): nome novo entra no seed e também é
+   aplicado sobre a lista que vem do banco, se ainda estiver com o nome antigo.
+   Pedido antigo guarda o nome da época e continua legível. */
+const RENOMES={'N1':['Almôndega de carne com molho purê de aipim','Almôndega de carne ao molho com purê de aipim'],'N3':['Risoto de abóbora cabotia carne de panela desfiada','Risoto de abóbora cabotiá com carne de panela desfiada'],'N4':['Carne em tiras arroz cremoso de abóbora cabotia','Carne em tiras com arroz cremoso de abóbora cabotiá'],'N7':['Sobrecoxa ao molho arroz e feijão vermelho','Sobrecoxa ao molho, arroz e feijão-vermelho'],'10':['Sobrecoxa ao molho de laranja assada e purê de batata inglesa','Sobrecoxa assada ao molho de laranja e purê de batata inglesa']};
+function aplicarRenomes(lista){(lista||[]).forEach(p=>{const r=p&&RENOMES[p.cod];if(r&&p.n===r[0])p.n=r[1]})}
+function aplicarLista(arr,nova,k){const atuais=new Map();arr.forEach(x=>atuais.set(idDe(k,x),x));
+ const resultado=(nova||[]).map(item=>{const chave=item&&item._reassignDe!==undefined?String(item._reassignDe):idDe(k,item);const atual=atuais.get(chave);const copia=clone(item);delete copia._reassignDe;
+  if(atual&&typeof atual==='object'){Object.keys(atual).forEach(c=>{if(!(c in copia))delete atual[c]});Object.assign(atual,copia);return atual}return copia});
+ arr.splice(0,arr.length,...resultado);if(k=='prods')aplicarRenomes(arr)}
+function aplicarObjeto(obj,novo){Object.keys(obj).forEach(c=>{if(!novo||!(c in novo))delete obj[c]});Object.assign(obj,clone(novo||{}))}
+function aplicarChave(k,valor){const listas={clients,prods,cbs,ins,orders,lanc,props,producoes};
+ if(listas[k]){aplicarLista(listas[k],valor||[],k);if(k=='lanc')seq=Math.max(seq,Math.max(0,...lanc.map(x=>Number(x.id)||0))+1)}
+ else if(k=='fr')aplicarObjeto(fr,valor);
+ else if(k=='tum')aplicarObjeto(tum,valor||{});
+ else if(k=='cfg'){aplicarObjeto(cfg,valor);cfg.arqResp=cfg.arqResp||[];cfg.arqWeb=cfg.arqWeb||[];cfg.perfis=cfg.perfis||{};cfg.hist=Array.isArray(cfg.hist)?cfg.hist:[];cfg.assinResp=cfg.assinResp||{};cfg.assinWeb=cfg.assinWeb||{}}
+ else if(k=='meta'&&valor)seq=Math.max(seq,valor.seq||0)}
+function apply(m){CHAVES.forEach(k=>{if(m[k]!==undefined)aplicarChave(k,m[k])})}
+/* Mescla de um valor qualquer comparando com a base (o que estava sincronizado):
+   mudou só de um lado, vale esse lado; mudou dos dois, junta campo a campo e no
+   mesmo campo vence o lado com carimbo mais recente (empate: este aparelho). */
+function mergeValor(base,local,remote,ctx){
+ if(igual(local,remote))return clone(local);
+ if(igual(local,base))return clone(remote);
+ if(igual(remote,base))return clone(local);
+ const obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+ if(obj(local)&&obj(remote)&&(base===undefined||obj(base))){
+  if(typeof local.t==='number'&&typeof remote.t==='number'&&'n' in local&&'n' in remote)return clone(local.t>=remote.t?local:remote);
+  const b=base||{},out={},chaves=new Set([...Object.keys(b),...Object.keys(local),...Object.keys(remote)]);
+  chaves.forEach(c=>{const v=mergeValor(b[c],local[c],remote[c],ctx);if(v!==undefined)out[c]=v});
+  return out}
+ return clone(ctx&&ctx.tl>=ctx.tr?local:remote)}
+function mergeItem(k,base,local,remote){
+ if(igual(local,remote))return clone(local);
+ if(igual(local,base))return clone(remote);
+ if(igual(remote,base))return clone(local);
+ const tl=tempoItem(local),tr=tempoItem(remote);
+ const r=mergeValor(base,local,remote,{tl,tr});
+ if(r&&typeof r==='object'){
+  /* Estoque e insumo somam os dois lados: base 10, aqui 8 (vendeu 2), lá 20
+     (produziu 10) = 18. Sem isso, um lado apagaria a conta do outro. */
+  const contador=k=='prods'?'est':k=='ins'?'q':null;
+  if(contador&&base&&typeof base[contador]==='number'&&typeof local[contador]==='number'&&typeof remote[contador]==='number'&&local[contador]!==base[contador]&&remote[contador]!==base[contador])
+   r[contador]=remote[contador]+(local[contador]-base[contador]);
+   if(k=='prods')r[contador]=Math.max(0,r[contador]);
+  if(tl||tr)r._mt=Math.max(tl,tr);
+  /* Arquivado/pausado não volta sozinho por cópia velha de outro aparelho:
+     desarquivar de verdade tem carimbo mais novo e passa. */
+  if(base&&local&&base.arq&&local.arq&&!r.arq&&tr<=tempoItem(base))r.arq=true;
+  if(k=='prods'){if(base&&local&&base.ativo===false&&local.ativo===false&&r.ativo!==false&&tr<=tempoItem(base))r.ativo=false;aplicarRenomes([r])}}
+ return r}
+function mergeLista(k,base,local,remote,tumL,tumR){
+ base=base||[];local=local||[];remote=remote||[];
+ const mapa=a=>new Map(a.map(x=>[idDe(k,x),x])),mb=mapa(base),ml=mapa(local),mr=mapa(remote),remap={},resultado=[];
+ let proximo=Math.max(0,...[...base,...local,...remote].map(x=>Number(x&&x.id)||0))+1;
+ const ids=[];[...local,...remote,...base].forEach(x=>{const id=idDe(k,x);if(!ids.includes(id))ids.push(id)});
+ ids.forEach(id=>{const b=mb.get(id),l=ml.get(id),r=mr.get(id);
+  if(l&&r){
+   if(!b&&!igual(semMt(l),semMt(r))){
+    if(k=='ins')resultado.push(mergeItem(k,{n:l.n,u:l.u,q:0,min:l.min,c:l.c},l,r));
+    else{resultado.push(clone(r));const novo=clone(l);novo.id=proximo++;novo._reassignDe=l.id;remap[String(l.id)]=novo.id;if(k=='orders'&&Array.isArray(novo.u)){const oks=novo.u.map(u=>u.ok);novo.u=mk(novo);novo.u.forEach((u,i)=>u.ok=!!oks[i])}resultado.push(novo)}}
+   else resultado.push(mergeItem(k,b,l,r))}
+  else if(l&&!r){
+   if(!b){const tt=(tumR||{})[k+':'+id]||0;if(!(tt&&tempoItem(l)&&tt>tempoItem(l)))resultado.push(clone(l))}
+   else if(!igual(l,b)){const tt=(tumR||{})[k+':'+id]||0;if(!(tt&&tt>=tempoItem(l)))resultado.push(clone(l))}}
+  else if(r&&!l){
+   if(!b){const tt=(tumL||{})[k+':'+id]||0;if(!(tt&&tempoItem(r)&&tt>tempoItem(r)))resultado.push(clone(r))}
+   else if(!igual(r,b)){const tt=(tumL||{})[k+':'+id]||0;if(!(tt&&tt>=tempoItem(r)))resultado.push(clone(r))}}});
+ if(k=='lanc'||k=='props')resultado.sort((a,b)=>(tempoItem(b)||Number(b.id)||0)-(tempoItem(a)||Number(a.id)||0));
+ if(k=='orders'||k=='producoes')resultado.sort((a,b)=>(Number(a.id)||0)-(Number(b.id)||0));
+ if(k=='prods')aplicarRenomes(resultado);
+ return{valor:resultado,remap}}
+function mergeCfg(base,local,remote){
+ const r=mergeValor(base||{},local||{},remote||{},{tl:0,tr:0})||{};
+ const uniaoHist=[...((local&&local.hist)||[]),...((remote&&remote.hist)||[])],vistos=new Set();
+ r.hist=uniaoHist.filter(h=>{const chave=(h&&h.t)+'|'+(h&&h.n)+'|'+(h&&h.a);if(vistos.has(chave))return false;vistos.add(chave);return true}).sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,200);
+ const mesclaConjunto=(b,l,rm)=>{const B=new Set(b||[]),L=new Set(l||[]),R=new Set(rm||[]),out=[];
+  [...L,...R].forEach(id=>{if(!out.includes(id)&&((L.has(id)&&R.has(id))||(L.has(id)&&!B.has(id))||(R.has(id)&&!B.has(id))))out.push(id)});return out};
+ r.arqResp=mesclaConjunto(base&&base.arqResp,local&&local.arqResp,remote&&remote.arqResp);
+ r.arqWeb=mesclaConjunto(base&&base.arqWeb,local&&local.arqWeb,remote&&remote.arqWeb);
+ const ucL=local&&local.ultimaCopia,ucR=remote&&remote.ultimaCopia;
+ if(ucL||ucR)r.ultimaCopia=clone((ucL&&ucL.t||0)>=(ucR&&ucR.t||0)?ucL:ucR);
+ return r}
+function mergeChave(k,base,local,remote,tumL,tumR){
+ if(LISTAS_K.includes(k))return mergeLista(k,base,local,remote,tumL||tum,tumR||tum);
+ if(k=='cfg')return{valor:mergeCfg(base,local,remote),remap:{}};
+ if(k=='meta')return{valor:{seq:Math.max((base&&base.seq)||0,(local&&local.seq)||0,(remote&&remote.seq)||0,seq),sv:Math.max((base&&base.sv)||0,(local&&local.sv)||0,(remote&&remote.sv)||0,5)},remap:{}};
+ if(k=='tum'){const out={},limite=Date.now()-180*24*60*60*1000;
+  [base,local,remote].forEach(m=>{if(m)for(const c in m)out[c]=Math.max(out[c]||0,Number(m[c])||0)});
+  for(const c in out)if(out[c]<limite)delete out[c];
+  return{valor:out,remap:{}}}
+ return{valor:mergeValor(base,local,remote,{tl:0,tr:0}),remap:{}}}
+/* Quando um item muda de número por colisão, as referências deste aparelho
+   acompanham: venda apontando para o cliente, combo com a marmita etc. */
+function renomearReferencias(dados,k,remap){
+ if(!remap||!Object.keys(remap).length)return;
+ const troca=(obj,campo)=>{if(obj&&remap[String(obj[campo])]!==undefined)obj[campo]=remap[String(obj[campo])]};
+ if(k=='clients')(dados.orders||[]).forEach(o=>troca(o,'cl'));
+ if(k=='orders'){(dados.props||[]).forEach(p=>troca(p,'orderId'))}
+ if(k=='cbs')(dados.orders||[]).forEach(o=>(o.it||[]).forEach(i=>{if(i.t=='c')troca(i,'id')}));
+ if(k=='prods'){(dados.orders||[]).forEach(o=>(o.it||[]).forEach(i=>{if(i.t=='p')troca(i,'id');troca(i,'pid')}));(dados.cbs||[]).forEach(c=>(c.it||[]).forEach(i=>troca(i,'p')));(dados.producoes||[]).forEach(r=>(r.it||[]).forEach(i=>troca(i,'p')))}}
+function renomearNoEstado(k,remap){
+ if(!remap||!Object.keys(remap).length)return;
+ const listas={clients,prods,cbs,orders,lanc,props,producoes};
+ if(listas[k])listas[k].forEach(x=>{if(remap[String(x.id)]!==undefined&&!x._renomeado){x.id=remap[String(x.id)];x._renomeado=1}});
+ listas[k]&&listas[k].forEach(x=>delete x._renomeado);
+ renomearReferencias(snap(),k,remap);
+ if(k=='clients'){if(remap[String(draft.cl)]!==undefined)draft.cl=remap[String(draft.cl)];if(remap[String(editCli)]!==undefined)editCli=remap[String(editCli)]}
+ if(k=='orders'){if(remap[String(draft.editId)]!==undefined)draft.editId=remap[String(draft.editId)];if(remap[String(ultEntrega)]!==undefined)ultEntrega=remap[String(ultEntrega)]}
+ if(k=='cbs'&&remap[String(cbf.id)]!==undefined)cbf.id=remap[String(cbf.id)]}
+/* Carimbo de alteração e túmulo de excluído, detectados comparando com a base:
+   vale para qualquer tela, sem precisar mexer em cada botão. */
+function prepararParaSalvar(){
+ LISTAS_K.forEach(k=>{const base=baseDe(k)||[],mapaBase=new Map(base.map(x=>[idDe(k,x),x])),vivos=new Set(),lista=snap()[k];
+  lista.forEach(x=>{const id=idDe(k,x);vivos.add(id);const b=mapaBase.get(id);
+   if(!b||!igual(semMt(x),semMt(b))){const h=JSON.stringify(semMt(x)),chave=k+':'+id;
+    if(carimbos[chave]!==h){x._mt=Date.now();carimbos[chave]=h}}});
+  base.forEach(x=>{const id=idDe(k,x),chave=k+':'+id;
+   if(!vivos.has(id)&&(!tum[chave]||tum[chave]<tempoItem(x)))tum[chave]=Date.now()})})}
+/* Só grava o que mudou de verdade. O selo só aparece quando ela altera algo e some
+   depois de salvo: renderizar, trocar de tela ou receber eco do realtime nao pode
+   piscar "Salvando..." parado. meta so grava quando o seq muda. */
 function diffs(){const s=snap(),out=[];for(const k in s){const j=JSON.stringify(s[k]);if(last[k]===j)continue;
- if(k=='meta'){let a={};try{a=JSON.parse(last[k]||'{}')}catch(e){}if(a.seq===s.meta.seq){last[k]=j;continue}}
+ if(k=='meta'){let a={};try{a=JSON.parse(last[k]||'{}')}catch(e){}if(a.seq===s.meta.seq&&(a.sv||0)>=(s.meta.sv||0)){last[k]=j;continue}}
  out.push([k,s[k],j])}return out}
-function persist(){if(!ready)return;clearTimeout(tmr);tmr=setTimeout(saveNow,500)}
-async function saveNow(){if(saving){again=true;return}const d=diffs();if(!d.length)return;
- saving=true;stat('Salvando...',true);let ok=true;
- for(const [k,v,j] of d){const {error}=await sb.from('kv').upsert({key:k,value:v,by:me,updated_at:new Date().toISOString()});
-  if(error){ok=false;break}last[k]=j}
- saving=false;
- if(!ok){stat('Sem conexão — tentando de novo',true);clearTimeout(tmr);tmr=setTimeout(saveNow,4000);return}
- stat('Salvo ✓');if(again||diffs().length){again=false;persist()}}
+function persist(){if(!ready)return;clearTimeout(tmr);tmr=setTimeout(()=>{saveNow()},500)}
+function mostrarAvisoNaoSalvo(){const e=$('avisoNaoSalvo');if(e)e.style.display='flex';stat('⚠️ Não salvo ainda',true)}
+function esconderAvisoNaoSalvo(){const e=$('avisoNaoSalvo');if(e)e.style.display='none'}
+const CHAVE_PENDENTE='lise_mudanca_nao_salva_v1';
+function guardarPendenteLocal(){try{const base={};CHAVES.forEach(k=>{const b=baseDe(k);if(b!==undefined)base[k]=clone(b)});localStorage.setItem(CHAVE_PENDENTE,JSON.stringify({t:Date.now(),email:euEmail,base,dados:clone(snap())}))}catch(e){}}
+function limparPendenteLocal(){try{localStorage.removeItem(CHAVE_PENDENTE)}catch(e){}}
+/* Se o sistema fechou com mudança não salva, ela volta na abertura e é mesclada
+   com o que estiver no banco: nada some e nada duplica. */
+function restaurarPendenteLocal(){
+ let p=null;try{p=JSON.parse(localStorage.getItem(CHAVE_PENDENTE)||'null')}catch(e){}
+ if(!p||!p.dados)return;
+ let mudou=false;
+ CHAVES.forEach(k=>{if(p.dados[k]===undefined)return;const atual=clone(snap()[k]);
+  if(igual(atual,p.dados[k]))return;
+  let baseP=p.base?p.base[k]:undefined;if(typeof baseP==='string'){try{baseP=JSON.parse(baseP)}catch(e){baseP=undefined}}
+  const m=mergeChave(k,baseP,p.dados[k],atual,tum,tum);
+  if(m.remap&&Object.keys(m.remap).length)renomearReferencias(p.dados,k,m.remap);
+  aplicarChave(k,m.valor);mudou=true});
+ if(mudou)stat('Mudança guardada neste aparelho recuperada — salvando...',true);else limparPendenteLocal()}
+async function gravarChave(k){
+ const snapshotLocal=clone(snap()[k]),base=clone(baseDe(k));
+ for(let tentativa=0;tentativa<4;tentativa++){
+  const {data,error}=await sb.from('kv').select('key,value,by,updated_at').in('key',k=='tum'?[k]:[k,'tum']);
+  if(error)throw error;
+  const linha=(data||[]).find(r=>r.key==k),linhaTum=(data||[]).find(r=>r.key=='tum');
+  const tumRemoto=linhaTum?linhaTum.value:tum;
+  if(linha&&igual(linha.value,snapshotLocal)){last[k]=JSON.stringify(snapshotLocal);lastUpd[k]=linha.updated_at;return true}
+  const m=linha?mergeChave(k,base,snapshotLocal,linha.value,tum,tumRemoto):{valor:snapshotLocal,remap:{}};
+  const valor=clone(m.valor);
+  if(Array.isArray(valor))valor.forEach(x=>{if(x&&typeof x==='object')delete x._reassignDe});
+  const agora=new Date().toISOString();
+  let gravou=false,upd=agora;
+  if(!linha){
+   const r=await sb.from('kv').insert({key:k,value:valor,by:me,updated_at:agora});
+   if(r.error){if(/duplicate|conflict|23505/i.test(String(r.error.message||r.error.code||'')))continue;throw r.error}
+   gravou=true}
+  else{
+   const r=await sb.from('kv').update({value:valor,by:me,updated_at:agora}).eq('key',k).eq('updated_at',linha.updated_at).select('key,updated_at').maybeSingle();
+   if(r.error)throw r.error;
+   if(r.data){gravou=true;upd=r.data.updated_at||agora}}
+  if(!gravou)continue; /* outra pessoa gravou entre a leitura e a gravação: mescla de novo */
+  last[k]=JSON.stringify(valor);lastUpd[k]=upd;
+  if(!igual(valor,snapshotLocal)){
+   if(m.remap&&Object.keys(m.remap).length){renomearNoEstado(k,m.remap);
+    if(Array.isArray(snapshotLocal))snapshotLocal.forEach(x=>{if(m.remap[String(x.id)]!==undefined)x.id=m.remap[String(x.id)]})}
+   const atual=clone(snap()[k]);
+   aplicarChave(k,mergeChave(k,snapshotLocal,atual,valor,tum,tum).valor)}
+  return true}
+ throw new Error('conflito ao salvar '+k)}
+function saveNow(){
+ if(!ready)return Promise.resolve(false);
+ if(saving){again=true;return salvandoPromise}
+ prepararParaSalvar();
+ const d=diffs();if(!d.length){esconderAvisoNaoSalvo();return Promise.resolve(true)}
+ saving=true;stat('Salvando...',true);guardarPendenteLocal();
+ const bases={};d.forEach(([k])=>bases[k]=clone(baseDe(k)));
+ salvandoPromise=(async()=>{
+  try{
+   for(const [k] of d)await gravarChave(k);
+   saving=false;tentativaSalvar=0;esconderAvisoNaoSalvo();stat('Salvo ✓');
+   if(!diffs().length)limparPendenteLocal();
+   reconciliarWebAposSalvar();
+   sombraGravar(d.map(([k])=>k),bases);
+   if(again||diffs().length){again=false;persist()}
+   return true}
+  catch(e){
+   saving=false;tentativaSalvar++;
+   mostrarAvisoNaoSalvo();guardarPendenteLocal();
+   clearTimeout(tmr);tmr=setTimeout(()=>{saveNow()},Math.min(30000,4000*Math.pow(2,Math.min(3,tentativaSalvar-1))));
+   return false}})();
+ return salvandoPromise}
+async function salvarAgora(){
+ clearTimeout(tmr);
+ let ok=await saveNow();
+ for(let i=0;i<3&&ok&&diffs().length;i++)ok=await saveNow();
+ return ok&&!diffs().length}
+/* Chegou mudança de outro aparelho (realtime ou busca periódica): mescla com a
+   edição daqui em vez de passar por cima dela. */
+function mergeRemote(k,valor,upd,by,semRender){
+ if(by&&by===me){if(upd)lastUpd[k]=upd;return false}
+ if(igual(valor,baseDe(k))){if(upd)lastUpd[k]=upd;return false}
+ prepararParaSalvar();
+ const base=clone(baseDe(k)),local=clone(snap()[k]);
+ if(igual(local,base)){aplicarChave(k,valor)}
+ else{const m=mergeChave(k,base,local,valor,tum,k=='tum'?valor:tum);
+  aplicarChave(k,m.valor);
+  if(m.remap&&Object.keys(m.remap).length)renomearReferencias(snap(),k,m.remap);
+  persist()}
+ last[k]=JSON.stringify(valor);if(upd)lastUpd[k]=upd;
+ if(!semRender){if(!busy())render();else persist()}
+ return true}
+async function atualizarDoBanco(){
+ if(!ready||atualizando||!sb)return;
+ const agora=Date.now();if(agora-ultimaAtualizacao<3000)return;
+ atualizando=true;ultimaAtualizacao=agora;
+ try{
+  const {data,error}=await sb.from('kv').select('key,updated_at,by');
+  if(error||!data)return;
+  const mudaram=data.filter(r=>CHAVES.includes(r.key)&&lastUpd[r.key]!==r.updated_at).map(r=>r.key);
+  if(!mudaram.length)return;
+  const r2=await sb.from('kv').select('key,value,by,updated_at').in('key',mudaram);
+  if(r2.error||!r2.data)return;
+  let mudou=false;
+  r2.data.forEach(r=>{if(mergeRemote(r.key,r.value,r.updated_at,r.by,true))mudou=true});
+  if(mudou){if(!busy())render();else persist()}}
+ catch(e){}
+ finally{atualizando=false}}
+function iniciarSincronizacao(){
+ if(sincIniciada)return;sincIniciada=true;
+ document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible'){atualizarDoBanco();loadWebs();loadResp();if(diffs().length)salvarAgora()}
+  else if(ready&&diffs().length)guardarPendenteLocal()});
+ window.addEventListener('focus',()=>{atualizarDoBanco()});
+ window.addEventListener('online',()=>{atualizarDoBanco();if(diffs().length)salvarAgora()});
+ window.addEventListener('offline',()=>{if(ready&&diffs().length){mostrarAvisoNaoSalvo();guardarPendenteLocal()}});
+ window.addEventListener('beforeunload',e=>{if(ready&&diffs().length){guardarPendenteLocal();e.preventDefault();e.returnValue=''}});
+ setInterval(()=>{if(document.visibilityState==='visible'&&navigator.onLine!==false)atualizarDoBanco()},45000);
+ sondarSombra()}
 const _render=render;render=function(){_render();persist()};
 function busy(){const a=document.activeElement;return modal.innerHTML!==''||(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))}
 /* Migração sv 2 -> 3 (12/12/2026): sincroniza pratos e preços com o cardápio sem apagar estoque, custos, clientes, pedidos nem financeiro.
@@ -1055,8 +1561,153 @@ function migra3(){SEED.forEach(s=>{const p=prods.find(x=>x.cod==s.cod);if(!p){co
    N13 (tilápia) é o mesmo prato do 27 e N6 (feijoada) é o mesmo do 31. O estoque lançado no código repetido
    soma no prato que fica e o repetido fica inativo (pedidos antigos continuam legíveis). Rodar de novo não muda nada. */
 function migra4(){[['N13','27'],['N6','31']].forEach(([dup,fica])=>{const d=prods.find(x=>x.cod==dup),k=prods.find(x=>x.cod==fica);if(!d)return;if(k&&d.est){k.est=(k.est||0)+d.est;d.est=0}d.ativo=false})}
-async function load(){const {data,error}=await sb.from('kv').select('key,value');if(error)throw error;const m={};data.forEach(r=>{m[r.key]=r.value;last[r.key]=JSON.stringify(r.value)});apply(m);if(!m.cfg)last.cfg=JSON.stringify(cfg);if(!m.producoes)last.producoes=JSON.stringify(producoes);const sv=(m.meta&&m.meta.sv)||0;if(sv<2){if(!m.prods||m.prods.every(p=>!p.p&&!p.c))prods.splice(0,prods.length,...JSON.parse(JSON.stringify(SEED)));Object.assign(fr,FR0)}if(sv<3)migra3();if(sv<4)migra4()}
-function live(){sb.channel('web').on('postgres_changes',{event:'*',schema:'public',table:'pedidos_web'},()=>loadWebs()).subscribe();sb.channel('resp').on('postgres_changes',{event:'*',schema:'public',table:'respostas'},()=>loadResp()).subscribe();sb.channel('kv').on('postgres_changes',{event:'*',schema:'public',table:'kv'},p=>{const r=p.new;if(!r||!r.key||r.by===me)return;const j=JSON.stringify(r.value);if(last[r.key]===j)return;last[r.key]=j;apply({[r.key]:r.value});if(!busy())render()}).subscribe()}
+/* Migração sv 4 -> 5 (27/12/2026), a pedido do Lucas: prato 01 de 22,90 para 12,90,
+   prato 09 de 28,90 para 23,90 e N18 (Carne desfiada com purê de batata) fora da venda.
+   Preço só muda se ainda estiver exatamente no valor antigo conhecido — mesmo critério
+   da migra3: preço mexido à mão pela equipe para outro valor é respeitado (se a equipe
+   tiver recolocado justamente o valor antigo, não dá para distinguir do preço velho
+   salvo, e ele é atualizado). O N18 pausa mesmo se estava ativo (ordem do Lucas), sem
+   apagar estoque nem histórico; depois da migração a equipe pode reativar na tela
+   Cardápio quando quiser. Combo que contém o 01 ou o 09 tem o preço recalculado.
+   Rodar de novo não muda nada. Como o sistema passa a divergir do banco até o
+   AJUSTES-2026-12-27-SQL.sql rodar (ou publicarem o cardápio), o aviso de pratos
+   diferentes na tela Cardápio mostra essa diferença — ele continua valendo. */
+function migra5(){const novo={'01':[22.9,12.9],'09':[28.9,23.9]};let mexeu=false;
+ prods.forEach(p=>{const m=novo[p.cod];if(m&&p.p==m[0]){p.p=m[1];mexeu=true}
+  if(p.cod=='N18'&&p.ativo!==false){p.ativo=false;mexeu=true}});
+ if(mexeu)cbs.forEach(c=>{if(c.it&&c.it.some(i=>i.p==1||i.p==9)&&c.it.every(i=>pr(i.p)))c.p=cbPrice(c)})}
+async function load(){const {data,error}=await sb.from('kv').select('key,value,by,updated_at');if(error)throw error;const m={};data.forEach(r=>{m[r.key]=r.value;last[r.key]=JSON.stringify(r.value);lastUpd[r.key]=r.updated_at});apply(m);['cfg','producoes','tum'].forEach(k=>{if(!m[k])last[k]=JSON.stringify(snap()[k])});const sv=(m.meta&&m.meta.sv)||0;if(sv<2){if(!m.prods||m.prods.every(p=>!p.p&&!p.c))prods.splice(0,prods.length,...JSON.parse(JSON.stringify(SEED)));Object.assign(fr,FR0)}if(sv<3)migra3();if(sv<4)migra4();if(sv<5)migra5();aplicarRenomes(prods)}
+function live(){sb.channel('web').on('postgres_changes',{event:'*',schema:'public',table:'pedidos_web'},()=>loadWebs()).subscribe();sb.channel('resp').on('postgres_changes',{event:'*',schema:'public',table:'respostas'},()=>loadResp()).subscribe();sb.channel('kv').on('postgres_changes',{event:'*',schema:'public',table:'kv'},p=>{const r=p.new;if(!r||!r.key)return;mergeRemote(r.key,r.value,r.updated_at,r.by)}).subscribe()}
+/* ===== Fase 2 preparada (opcional): cópia registro por registro =====
+   Se um dia o Lucas rodar o CONCORRENCIA-SQL.sql, o sistema passa a gravar também
+   cada item separado na tabela sistema_itens (gravação sombra). A leitura continua
+   sendo a de hoje (kv): se a tabela não existir ou der erro, nada muda e nada trava. */
+let sombraAtiva=null,sombraPromise=null;
+async function sondarSombra(){try{const {error}=await sb.from('sistema_itens').select('colecao').limit(1);sombraAtiva=!error}catch(e){sombraAtiva=false}}
+function sombraGravar(chaves,bases){
+ if(!sombraAtiva)return;
+ const agora=new Date().toISOString(),rows=[];
+ chaves.forEach(k=>{
+  if(LISTAS_K.includes(k)){
+   const base=bases[k]||[],mapaBase=new Map(base.map(x=>[idDe(k,x),x])),vistos=new Set();
+   snap()[k].forEach(x=>{const id=idDe(k,x);vistos.add(id);
+    if(!mapaBase.has(id)||!igual(mapaBase.get(id),x))rows.push({colecao:k,id,dados:clone(x),excluido:false,atualizado_por:euEmail||nomeAtual(),atualizado_em:agora})});
+   base.forEach(x=>{const id=idDe(k,x);if(!vistos.has(id))rows.push({colecao:k,id,dados:clone(x),excluido:true,atualizado_por:euEmail||nomeAtual(),atualizado_em:agora})})}
+  else rows.push({colecao:k,id:'_',dados:clone(snap()[k]),excluido:false,atualizado_por:euEmail||nomeAtual(),atualizado_em:agora})});
+ if(!rows.length)return;
+ sombraPromise=sb.from('sistema_itens').upsert(rows,{onConflict:'colecao,id'}).then(r=>{if(r&&r.error)sombraAtiva=false}).catch(()=>{sombraAtiva=false})}
+/* ===== Cópia de segurança (backup) =====
+   Baixar é só no toque dela: nada sai do aparelho sozinho. Restaurar é só Admin,
+   mostrando data e quantidades antes e exigindo digitar a palavra de confirmação. */
+let copiaPendente=null,copiaModo='mesclar';
+const fmtDataHora=t=>t?new Date(t).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'';
+function ultimaCopiaMs(){let local=0;try{local=Number(localStorage.getItem('lise_ultima_copia'))||0}catch(e){}
+ return Math.max(local,(cfg.ultimaCopia&&cfg.ultimaCopia.t)||0)}
+function diasSemCopia(){const u=ultimaCopiaMs();return u?Math.floor((Date.now()-u)/(24*60*60*1000)):null}
+function quantidadesCopia(dados){const n=k=>Array.isArray(dados&&dados[k])?dados[k].length:0;
+ return{clientes:n('clients'),marmitas:n('prods'),vendas:n('orders'),lancamentos:n('lanc'),propostas:n('props'),producoes:n('producoes'),combos:n('cbs'),insumos:n('ins')}}
+function baixarCopia(){
+ cfg.ultimaCopia={t:Date.now(),n:nomeAtual()};
+ registrar('baixou uma cópia de segurança dos dados');
+ const dados=clone(snap());
+ const pacote={app:'lise-cozinha',tipo:'copia-de-seguranca-do-sistema',versao:1,geradoEm:new Date().toISOString(),geradoPor:nomeAtual(),email:euEmail,quantidades:quantidadesCopia(dados),dados};
+ const d=new Date(),p=n=>String(n).padStart(2,'0');
+ const nome='lise-cozinha-copia-'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+'.json';
+ const blob=new Blob([JSON.stringify(pacote,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=nome;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),4000);
+ try{localStorage.setItem('lise_ultima_copia',String(cfg.ultimaCopia.t))}catch(e){}
+ render()}
+function lembreteCopiaHtml(){
+ let soneca=0;try{soneca=Number(localStorage.getItem('lise_copia_soneca'))||0}catch(e){}
+ if(soneca>Date.now())return '';
+ const dias=diasSemCopia();
+ if(dias!==null&&dias<=7)return '';
+ return `<div class="card alert"><b>💾 Cópia de segurança</b><div class="mut">${dias===null?'Ainda não foi baixada nenhuma cópia dos dados.':'Faz '+dias+' dias da última cópia dos dados.'} Baixar leva um toque e guarda tudo num arquivo.</div><div class="acts"><button class="sec" onclick="go('cfg')">Baixar cópia</button><button class="sec" onclick="try{localStorage.setItem('lise_copia_soneca',String(Date.now()+3*24*60*60*1000))}catch(e){};render()">Lembrar depois</button></div></div>`}
+function backupHtml(){
+ const u=ultimaCopiaMs(),dias=diasSemCopia();
+ return `<h2>💾 Cópia de segurança (backup)</h2>
+ <div class="card"><div class="mut">Um arquivo com <b>todos os dados do sistema</b> (clientes, vendas, estoque, financeiro, configurações), para guardar no celular ou mandar para o Lucas. Só baixa quando você toca no botão: nada sai do aparelho sozinho.</div>
+ <div style="margin:10px 0">${u?'Última cópia: <b>'+esc(fmtDataHora(u))+'</b>'+(cfg.ultimaCopia&&cfg.ultimaCopia.n?' · por '+esc(cfg.ultimaCopia.n):''):'<b>Nenhuma cópia baixada ainda.</b>'}</div>
+ ${dias===null||dias>7?'<div class="warnbox" style="margin:0 0 10px">⚠️ '+(dias===null?'Baixe a primeira cópia hoje.':'Faz '+dias+' dias sem baixar cópia.')+' O ideal é uma por semana.</div>':''}
+ <button onclick="baixarCopia()">💾 Baixar cópia dos dados</button>
+ ${ehAdmin()?`<div style="margin-top:16px"><b>Restaurar a partir de uma cópia</b><div class="mut" style="margin:4px 0 8px">Só o Admin restaura. Antes de mexer em qualquer coisa, o sistema mostra a data da cópia e as quantidades, e pede para digitar a palavra de confirmação.</div><label>Escolha o arquivo da cópia (.json)</label><input type="file" accept=".json,application/json" onchange="lerCopia(this)"></div>`
+ :'<div class="mut" style="margin-top:12px">Restaurar uma cópia é só com o Admin (Lucas). Baixar a cópia qualquer uma pode.</div>'}
+ <button class="sec" style="margin-top:12px" onclick="tutSel='backup';go('tut')">📖 Tutorial: cópia de segurança</button></div>`}
+async function lerCopia(input){
+ if(!ehAdmin())return alert('Só o Admin pode restaurar uma cópia.');
+ const f=input&&input.files&&input.files[0];if(!f)return;
+ try{
+  const texto=await f.text(),pacote=JSON.parse(texto);
+  if(!pacote||pacote.app!=='lise-cozinha'||!pacote.dados||!Array.isArray(pacote.dados.clients)||!Array.isArray(pacote.dados.orders))throw new Error('formato');
+  copiaPendente=pacote;copiaModo='mesclar';mostrarCopia()}
+ catch(e){alert('Este arquivo não é uma cópia do sistema da Lise Cozinha. Confira se escolheu o arquivo certo (lise-cozinha-copia-...json).')}
+ if(input)input.value=''}
+function mostrarCopia(){
+ const p=copiaPendente;if(!p)return;
+ const qc=quantidadesCopia(p.dados),qa=quantidadesCopia(snap());
+ const linha=(rotulo,c,a)=>`<div class="row" style="padding:4px 0"><span>${rotulo}</span><span>na cópia <b>${c}</b> · hoje <b>${a}</b></span></div>`;
+ const palavra=copiaModo=='mesclar'?'MESCLAR':'RESTAURAR';
+ modal.innerHTML=`<div class="modal"><div class="sheet2"><div class="row"><b style="font:600 19px Fredoka,Georgia,serif">💾 Restaurar cópia</b><button class="x" onclick="modal.innerHTML=''">×</button></div>
+ <div class="mut">Cópia de <b>${esc(fmtDataHora(Date.parse(p.geradoEm)||0)||'data desconhecida')}</b>${p.geradoPor?' · baixada por '+esc(p.geradoPor):''}</div>
+ <div class="card" style="box-shadow:none;margin-top:10px">${linha('Clientes',qc.clientes,qa.clientes)}${linha('Vendas',qc.vendas,qa.vendas)}${linha('Marmitas',qc.marmitas,qa.marmitas)}${linha('Lançamentos do financeiro',qc.lancamentos,qa.lancamentos)}${linha('Propostas',qc.propostas,qa.propostas)}${linha('Produções registradas',qc.producoes,qa.producoes)}</div>
+ <div style="display:grid;gap:8px">
+ <button class="${copiaModo=='mesclar'?'':'sec'}" onclick="copiaModo='mesclar';mostrarCopia()">🤝 Mesclar (recomendado)<div style="font-weight:500;font-size:14px">Junta a cópia com o que tem hoje: o que foi apagado volta, o que foi feito depois da cópia fica. Nada de hoje some.</div></button>
+ <button class="${copiaModo=='substituir'?'':'sec'}" onclick="copiaModo='substituir';mostrarCopia()">⚠️ Substituir tudo pela cópia<div style="font-weight:500;font-size:14px">Os dados voltam a ser exatamente os da cópia. O que foi feito depois dela sai do sistema. Os perfis de acesso (quem entra) são mantidos.</div></button></div>
+ <label style="display:block;margin-top:12px">Para confirmar, digite <b>${palavra}</b></label>
+ <input id="copiaDigitar" autocomplete="off" autocapitalize="characters" placeholder="${palavra}" oninput="document.getElementById('copiaConfirmar').disabled=this.value.trim().toUpperCase()!=='${palavra}'">
+ <div style="display:grid;gap:8px"><button id="copiaConfirmar" disabled onclick="confirmarRestaurar()">${copiaModo=='mesclar'?'🤝 Mesclar a cópia agora':'⚠️ Substituir tudo agora'}</button>
+ <button class="sec" onclick="modal.innerHTML=''">Cancelar, não mexer em nada</button></div></div></div>`}
+/* Mesclar cópia: união item por item; no mesmo item, vence o carimbo mais novo
+   (empate fica o de hoje). Item que só existe na cópia volta com carimbo de agora,
+   para não ser apagado de novo pelo túmulo da exclusão antiga. */
+function mesclarCopia(atual,copia){
+ const out={};
+ LISTAS_K.forEach(k=>{const mapa=new Map();
+  (copia[k]||[]).forEach(x=>mapa.set(idDe(k,x),clone(x)));
+  (atual[k]||[]).forEach(x=>{const id=idDe(k,x),daCopia=mapa.get(id);
+   if(!daCopia||tempoItem(x)>=tempoItem(daCopia))mapa.set(id,clone(x))});
+  const idsAtuais=new Set((atual[k]||[]).map(x=>idDe(k,x)));
+  out[k]=[...mapa.values()].map(x=>{if(!idsAtuais.has(idDe(k,x)))x._mt=Date.now();return x})});
+ out.fr={...(copia.fr||{}),...(atual.fr||{})};
+ const cfgAtual=atual.cfg||{},cfgCopia=copia.cfg||{};
+ out.cfg={...cfgCopia,...cfgAtual,
+  perfis:{...(cfgCopia.perfis||{}),...(cfgAtual.perfis||{})},
+  arqResp:[...new Set([...(cfgCopia.arqResp||[]),...(cfgAtual.arqResp||[])])],
+  arqWeb:[...new Set([...(cfgCopia.arqWeb||[]),...(cfgAtual.arqWeb||[])])],
+  ultimaCopia:(cfgAtual.ultimaCopia&&cfgAtual.ultimaCopia.t||0)>=(cfgCopia.ultimaCopia&&cfgCopia.ultimaCopia.t||0)?cfgAtual.ultimaCopia:cfgCopia.ultimaCopia};
+ const hist=[...(cfgAtual.hist||[]),...(cfgCopia.hist||[])],vistos=new Set();
+ out.cfg.hist=hist.filter(h=>{const chave=(h&&h.t)+'|'+(h&&h.n)+'|'+(h&&h.a);if(vistos.has(chave))return false;vistos.add(chave);return true}).sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,200);
+ out.tum={...(copia.tum||{}),...(atual.tum||{})};
+ LISTAS_K.forEach(k=>out[k].forEach(x=>delete out.tum[k+':'+idDe(k,x)]));
+ out.meta={seq:Math.max((atual.meta&&atual.meta.seq)||0,(copia.meta&&copia.meta.seq)||0,seq),sv:Math.max((atual.meta&&atual.meta.sv)||0,(copia.meta&&copia.meta.sv)||0,5)};
+ return out}
+function aplicarDados(dados){CHAVES.forEach(k=>{if(dados[k]!==undefined)aplicarChave(k,dados[k])});aplicarRenomes(prods)}
+async function confirmarRestaurar(){
+ if(!ehAdmin())return alert('Só o Admin pode restaurar uma cópia.');
+ const p=copiaPendente;if(!p)return;
+ const palavra=copiaModo=='mesclar'?'MESCLAR':'RESTAURAR';
+ const digitado=($('copiaDigitar')&&$('copiaDigitar').value||'').trim().toUpperCase();
+ if(digitado!==palavra)return alert('Digite '+palavra+' para confirmar.');
+ const dataCopia=fmtDataHora(Date.parse(p.geradoEm)||0)||'data desconhecida';
+ if(copiaModo=='mesclar'){
+  aplicarDados(mesclarCopia(clone(snap()),clone(p.dados)));
+  registrar('restaurou uma cópia de segurança mesclando com os dados atuais (cópia de '+dataCopia+')')}
+ else{
+  const atual=clone(snap()),dados=clone(p.dados);
+  LISTAS_K.forEach(k=>{const idsCopia=new Set((dados[k]||[]).map(x=>idDe(k,x)));
+   (atual[k]||[]).forEach(x=>{if(!idsCopia.has(idDe(k,x)))tum[k+':'+idDe(k,x)]=Date.now()})});
+  dados.tum={...(dados.tum||{}),...tum};
+  dados.cfg=dados.cfg||{};
+  dados.cfg.perfis={...((dados.cfg&&dados.cfg.perfis)||{}),...((atual.cfg&&atual.cfg.perfis)||{})};
+  dados.cfg.ultimaCopia=(atual.cfg&&atual.cfg.ultimaCopia&&atual.cfg.ultimaCopia.t||0)>=(dados.cfg.ultimaCopia&&dados.cfg.ultimaCopia.t||0)?atual.cfg.ultimaCopia:dados.cfg.ultimaCopia;
+  dados.meta={seq:Math.max((atual.meta&&atual.meta.seq)||0,(dados.meta&&dados.meta.seq)||0,seq),sv:Math.max((atual.meta&&atual.meta.sv)||0,(dados.meta&&dados.meta.sv)||0,5)};
+  aplicarDados(dados);
+  registrar('restaurou uma cópia de segurança substituindo todos os dados (cópia de '+dataCopia+')')}
+ copiaPendente=null;modal.innerHTML='';render();
+ const ok=await salvarAgora();
+ alert(ok?'Cópia restaurada e salva ✓':'A cópia foi restaurada neste aparelho, mas ainda não salvou no banco. Não feche o sistema: o aviso na tela mostra quando salvar.')}
 function sair(){sb.auth.signOut().then(()=>location.reload())}
 function loginUI(msg=''){nav.innerHTML='';$('sb').textContent='Entrar';app.innerHTML=`<div class="card" style="margin-top:30px"><img src="logo.png" alt="Lise Cozinha" style="height:72px;display:block;margin:0 auto 10px"><h2 style="margin-top:0;text-align:center">Bem-vinda</h2><div class="mut" style="text-align:center;margin-bottom:12px">Cada uma entra com o <b>seu</b> e-mail e senha, para o sistema assinar quem fez cada coisa.</div><label>E-mail</label><input id="em" type="email" autocomplete="username"><label>Senha</label><input id="pw" type="password" autocomplete="current-password" onkeydown="if(event.key=='Enter')entrar()"><div class="mut" id="lm" style="color:var(--r);margin-bottom:8px">${esc(msg)}</div><button onclick="entrar()">Entrar</button></div>`}
 async function entrar(){const {error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});if(error)return loginUI('E-mail ou senha incorretos.');boot()}
@@ -1065,7 +1716,7 @@ async function boot(){
  if(!SUPABASE_URL||!SUPABASE_KEY||!sb||!/^https:\/\/.+\.supabase\.co\/?$/.test(SUPABASE_URL)){app.innerHTML='<div class="card alert" style="margin-top:20px"><b>Falta configurar</b><div class="mut">Abra o arquivo config.js e cole a URL (começa com https:// e termina em .supabase.co) e a chave (começa com sb_publishable_), cada uma entre aspas.</div></div>';return}
  const {data:{session}}=await sb.auth.getSession();if(!session)return loginUI();
  euEmail=normEmail(session.user&&session.user.email);
- try{await load();registrarPresenca();ready=true;live();go('home');persist();loadResp();loadWebs()}catch(e){app.innerHTML='<div class="card alert"><b>Não consegui conectar ao banco</b><div class="mut">Confira a internet, a URL e a chave do Supabase, e se o arquivo schema.sql foi executado.</div></div>'}}
+ try{await load();restaurarPendenteLocal();registrarPresenca();ready=true;live();iniciarSincronizacao();go('home');persist();loadResp();loadWebs();checarCardapioSite()}catch(e){console.error(e);app.innerHTML='<div class="card alert"><b>Não consegui conectar ao banco</b><div class="mut">Confira a internet, a URL e a chave do Supabase, e se o arquivo schema.sql foi executado.</div></div>'}}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 boot();
 </script>

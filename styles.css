@@ -696,3 +696,19 @@ label{font-size:14px;color:var(--mut);font-weight:700}
 .cons-strip b{color:#C74E22}
 .flegal{border-top:1px solid rgba(255,255,255,.22);margin-top:26px;padding-top:16px;color:#C7DCCB;font-size:13px;line-height:1.6}
 .slogan{font-family:'Shantell Sans',cursive;color:#FFE3B3;font-size:17px;margin-top:14px}
+
+/* Privacidade (LGPD) + checkout discreto */
+.flegal a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.priv-mini{font-size:13px;line-height:1.5;color:var(--mut);text-align:center;margin:10px 0 0}
+.priv-mini a{color:var(--green-dark);font-weight:700}
+.ckmask{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ckmask .b2{min-height:44px;padding:10px 14px;font-size:14px}
+.priv{max-width:760px;margin:0 auto;padding:30px 0 44px}
+.priv h1{font-size:clamp(28px,6vw,40px);line-height:1.15;color:var(--green-dark);margin:10px 0 8px}
+.priv h2{font-size:20px;color:var(--green-dark);margin:26px 0 6px}
+.priv p,.priv li{color:#43584A;line-height:1.65}
+.priv ul{padding-left:20px;margin:6px 0}
+.priv a{color:var(--green-dark);font-weight:700}
+.priv h1 em{font-style:normal;font-weight:800;color:var(--orange)}
+.priv-ver{display:inline-block;line-height:1.4;text-align:center;background:var(--surface);border:1.5px solid var(--orange-border);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800;color:#C24E1B}
+.priv-card{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:20px;margin-top:18px;box-shadow:var(--shadow)}
